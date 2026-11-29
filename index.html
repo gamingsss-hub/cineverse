@@ -617,7 +617,8 @@ function render(){
     </p>
 
     <div class="movie-actions">
-     <button onclick="showDetails('${escapeHTML(movie.id)}')">Details</button>
+     
+     <button onclick="location.href='movie.html?id=${encodeURIComponent(movie.id)}'">Details</button>
      <button onclick="toggleList('${escapeHTML(movie.id)}')">
       ${watchlist.includes(movie.id) ? "✓ Saved" : "+ My List"}
      </button>
