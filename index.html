@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>CineVerse – Movies & Web Series</title>
+<meta name="description" content="Explore movies and web series on CineVerse. Discover your next favourite story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#080808;--card:#171717;--purple:#8b5cf6;--muted:#aaa}
+body{background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#080808f2;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff12}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:25px;color:#ccc;font-size:14px}
+nav a:hover{color:#fff}
+.actions{display:flex;gap:12px;align-items:center}
+.search{background:#191919;border:1px solid #333;padding:11px 14px;border-radius:8px;color:white;width:180px;outline:none}
+.btn{border:0;background:var(--purple);color:white;padding:11px 17px;border-radius:7px;font-weight:700;cursor:pointer}
+.hero{min-height:510px;padding:100px 7%;display:flex;align-items:center;background:linear-gradient(90deg,#080808 5%,#080808e8 40%,#08080830),linear-gradient(0deg,#080808,transparent 45%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1800') center/cover}
+.hero-content{max-width:590px}
+.tag{color:#c4a7ff;font-size:12px;font-weight:800;letter-spacing:3px}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:20px 0}
+.hero p{color:#ccc;line-height:1.8;max-width:490px;font-size:15px}
+.hero-buttons{display:flex;gap:12px;margin-top:28px}
+.secondary{background:#ffffff20;border:1px solid #ffffff35}
+.section{padding:35px 6%}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.section-head h2{font-size:22px}
+.section-head small{color:var(--muted)}
+.genres{display:flex;gap:10px;overflow-x:auto;padding:5px 0 20px}
+.genre{white-space:nowrap;padding:10px 17px;border:1px solid #333;border-radius:30px;background:#151515;color:#ccc;cursor:pointer}
+.genre.active,.genre:hover{background:var(--purple);border-color:var(--purple);color:white}
+.movies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.movie{min-width:0;cursor:pointer}
+.poster{height:245px;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#35215d,#111)}
+.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808a8,transparent 70%)}
+.poster span{font-size:62px;filter:drop-shadow(0 5px 15px #000);transition:.3s}
+.movie:hover .poster span{transform:scale(1.12)}
+.poster-label{position:absolute;bottom:12px;left:12px;font-size:11px;font-weight:800;letter-spacing:1px}
+.movie h3{font-size:14px;margin-top:12px}
+.movie p{font-size:12px;color:#999;margin-top:6px}
+.movie-actions{display:flex;gap:7px;margin-top:10px}
+.movie-actions button{font-size:11px;padding:8px 10px;border-radius:5px;border:1px solid #444;background:#191919;color:#fff;cursor:pointer}
+.movie-actions button:hover{border-color:var(--purple)}
+.empty{color:#aaa;padding:35px 0;display:none}
+footer{border-top:1px solid #222;padding:35px 6%;color:#888;font-size:13px;line-height:2}
+footer strong{color:white}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#242424;padding:13px 20px;border-radius:8px;display:none;z-index:20;box-shadow:0 5px 30px #000}
+@media(max-width:900px){.movies{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:12px}}
+@media(max-width:600px){
+ header{padding:0 4%;height:65px}.logo{font-size:21px}nav{display:none}
+ .search{width:125px;padding:10px;font-size:12px}.actions .btn{padding:10px}
+ .hero{min-height:440px;padding:75px 6%}
+ .section{padding:27px 5%}.movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+ .poster{height:220px}.section-head h2{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <a class="logo" href="#">CINE<span>VERSE</span></a>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#movies">Movies</a>
+  <a href="#series">Web Series</a>
+  <a href="#genres">Explore</a>
+ </nav>
+ <div class="actions">
+  <input class="search" id="search" placeholder="Search titles...">
+  <button class="btn" onclick="showWatchlist()">My List</button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="tag">CINEVERSE ORIGINAL EXPERIENCE</div>
+  <h1>Every story.<br>One universe.</h1>
+  <p>Discover incredible movies, unforgettable characters and extraordinary worlds. Your next favourite story starts here.</p>
+  <div class="hero-buttons">
+   <button class="btn" onclick="showMessage('Authorized playback will be available when a video source is added.')">▶ Explore Now</button>
+   <button class="btn secondary" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">Browse Movies</button>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="genres">
+ <div class="section-head"><h2>Explore Genres</h2><small>Find your mood</small></div>
+ <div class="genres">
+  <button class="genre active" onclick="filterGenre('All',this)">All</button>
+  <button class="genre" onclick="filterGenre('Action',this)">Action</button>
+  <button class="genre" onclick="filterGenre('Drama',this)">Drama</button>
+  <button class="genre" onclick="filterGenre('Sci-Fi',this)">Sci-Fi</button>
+  <button class="genre" onclick="filterGenre('Thriller',this)">Thriller</button>
+  <button class="genre" onclick="filterGenre('Adventure',this)">Adventure</button>
+  <button class="genre" onclick="filterGenre('Comedy',this)">Comedy</button>
+ </div>
+</section>
+
+<section class="section" id="movies">
+ <div class="section-head"><h2>Trending Now</h2><small>Discover popular titles</small></div>
+ <div class="movies" id="movieGrid"></div>
+ <div class="empty" id="empty">No titles found. Try another search.</div>
+</section>
+
+<section class="section" id="series">
+ <div class="section-head"><h2>Explore Web Series</h2><small>More stories coming soon</small></div>
+ <p style="color:#999;font-size:14px">Your series collection will appear here as we connect the catalogue.</p>
+</section>
+
+<footer>
+ <strong class="logo">CINE<span style="color:#8b5cf6">VERSE</span></strong>
+ <p>Every Story. One Universe.</p>
+ <p>Discover films and series. Streaming is available only for authorized content.</p>
+ <p>© 2026 CineVerse. All rights reserved.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const catalogue = [
+ {title:"The Dark Horizon",year:2025,genre:"Action",emoji:"🌌",color:"#39205b"},
+ {title:"Beyond The Stars",year:2025,genre:"Sci-Fi",emoji:"🚀",color:"#123d56"},
+ {title:"Silent Shadows",year:2024,genre:"Thriller",emoji:"🌑",color:"#3b2525"},
+ {title:"The Last Kingdom",year:2024,genre:"Drama",emoji:"🏰",color:"#59401e"},
+ {title:"Wild Adventures",year:2025,genre:"Adventure",emoji:"🌴",color:"#164b36"},
+ {title:"City Lights",year:2024,genre:"Drama",emoji:"🌃",color:"#4b315c"},
+ {title:"Final Mission",year:2025,genre:"Action",emoji:"⚡",color:"#5b2929"},
+ {title:"Cosmic Journey",year:2025,genre:"Sci-Fi",emoji:"🪐",color:"#263b69"},
+ {title:"Mystery Lane",year:2024,genre:"Thriller",emoji:"🔍",color:"#343434"},
+ {title:"Happy Hours",year:2025,genre:"Comedy",emoji:"🎭",color:"#76501d"}
+];
+let selectedGenre="All";
+let watchlist=JSON.parse(localStorage.getItem("cineverse-list")||"[]");
+let listMode=false;
+
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const items=catalogue.filter(m=>
+  (selectedGenre==="All"||m.genre===selectedGenre)&&
+  m.title.toLowerCase().includes(query)&&
+  (!listMode||watchlist.includes(m.title))
+ );
+ document.getElementById("movieGrid").innerHTML=items.map(m=>`
+  <article class="movie">
+   <div class="poster" style="background:linear-gradient(145deg,${m.color},#101010)">
+    <span>${m.emoji}</span><div class="poster-label">CINEVERSE</div>
+   </div>
+   <h3>${m.title}</h3>
+   <p>${m.year} · ${m.genre}</p>
+   <div class="movie-actions">
+    <button onclick="showMessage('Authorized video source not added yet.')">Details</button>
+    <button onclick="toggleList('${m.title.replace(/'/g,"\\'")}')">
+     ${watchlist.includes(m.title)?"✓ Saved":"+ My List"}
+    </button>
+   </div>
+  </article>`).join("");
+ document.getElementById("empty").style.display=items.length?"none":"block";
+}
+function filterGenre(genre,button){
+ selectedGenre=genre;listMode=false;
+ document.querySelectorAll(".genre").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");render();
+}
+function toggleList(title){
+ watchlist=watchlist.includes(title)?watchlist.filter(x=>x!==title):[...watchlist,title];
+ localStorage.setItem("cineverse-list",JSON.stringify(watchlist));
+ render();
+}
+function showWatchlist(){
+ listMode=true;selectedGenre="All";
+ document.querySelectorAll(".genre").forEach(b=>b.classList.remove("active"));
+ document.querySelector(".genre").classList.add("active");
+ document.getElementById("movies").scrollIntoView({behavior:"smooth"});
+ render();
+}
+function showMessage(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;toast.style.display="block";
+ setTimeout(()=>toast.style.display="none",3000);
+}
+document.getElementById("search").addEventListener("input",()=>{listMode=false;render()});
+render();
+</script>
+</body>
+</html>
