@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Web Series | CineVerse</title>
+<meta name="description" content="Explore web series, seasons and episodes on CineVerse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#080808;--card:#151515;--purple:#8b5cf6;--light:#a78bfa;--muted:#999;--border:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#fff;font-family:Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.nav{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#0c0c0c;border-bottom:1px solid var(--border)}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--light)}
+.back{color:#ccc;font-size:13px}.back:hover{color:white}
+.hero{min-height:390px;padding:65px 7%;display:flex;align-items:end;position:relative;background:linear-gradient(90deg,#080808 0%,rgba(8,8,8,.85) 48%,rgba(8,8,8,.3)),linear-gradient(0deg,#080808,transparent 65%);background-size:cover;background-position:center}
+.info{max-width:650px;position:relative}
+.tag{color:var(--light);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:15px}
+h1{font-size:clamp(32px,5vw,58px);font-weight:900;letter-spacing:-2px;margin-bottom:15px}
+.meta{display:flex;gap:15px;flex-wrap:wrap;color:#bbb;font-size:12px;margin-bottom:17px}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta i{color:#f6c85f}
+.overview{font-size:13px;line-height:1.9;color:#c2c2c2;max-width:570px}
+main{max-width:1400px;margin:auto;padding:35px 6% 70px}
+.section-title{font-size:21px;font-weight:800;margin-bottom:20px}
+.section-title span{color:var(--light)}
+.season-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.season-btn{padding:10px 17px;background:#171717;border:1px solid var(--border);border-radius:6px;color:#bbb;font-size:12px}
+.season-btn.active,.season-btn:hover{background:var(--purple);border-color:var(--purple);color:white}
+.episode-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:25px;align-items:start}
+.player-box{background:#111;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.player-info{padding:17px}
+.player-info h2{font-size:17px;margin-bottom:8px}
+.player-info p{color:#999;font-size:12px;line-height:1.7}
+.player-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.action{padding:10px 14px;border-radius:6px;border:1px solid var(--border);background:#202020;color:white;font-size:11px;font-weight:700}
+.action.primary{background:var(--purple);border-color:var(--purple)}
+.action:disabled{opacity:.4;cursor:not-allowed}
+.episode-panel{background:#121212;border:1px solid var(--border);border-radius:10px;padding:16px}
+.episode-panel h3{font-size:15px;margin-bottom:14px}
+.episode-list{display:flex;flex-direction:column;gap:8px;max-height:510px;overflow-y:auto}
+.episode{display:flex;gap:11px;align-items:center;text-align:left;width:100%;padding:11px;background:#1a1a1a;border:1px solid transparent;border-radius:7px;color:white}
+.episode.active{border-color:var(--purple);background:#241b36}
+.ep-number{width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;background:#29232f;border-radius:5px;color:var(--light);font-size:11px;font-weight:800}
+.ep-title{font-size:11px;font-weight:700;line-height:1.5}
+.ep-sub{font-size:10px;color:#888;margin-top:4px}
+.message{padding:30px 15px;text-align:center;color:#999;background:#121212;border:1px solid var(--border);border-radius:10px;font-size:13px;line-height:1.8}
+.message i{display:block;font-size:28px;color:var(--light);margin-bottom:12px}
+#status{font-size:12px;color:#aaa;margin-top:12px;line-height:1.7}
+footer{border-top:1px solid var(--border);padding:25px 6%;text-align:center;color:#666;font-size:11px}
+@media(max-width:850px){.episode-layout{grid-template-columns:1fr}.episode-panel{order:2}.hero{min-height:350px;padding:50px 6%}}
+@media(max-width:500px){.nav{height:62px;padding:0 4%}.logo{font-size:21px}main{padding:28px 4% 55px}.hero{min-height:330px;padding:45px 5%}h1{letter-spacing:-1px}.section-title{font-size:18px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="logo">CINE<span>VERSE</span></a>
+  <a href="index.html" class="back"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+</header>
+
+<section class="hero" id="hero">
+  <div class="info">
+    <div class="tag">CineVerse Series</div>
+    <h1 id="title">Loading series...</h1>
+    <div class="meta" id="meta"></div>
+    <p class="overview" id="overview"></p>
+  </div>
+</section>
+
+<main>
+  <h2 class="section-title">Episodes <span>& Seasons</span></h2>
+  <div class="season-tabs" id="seasonTabs"></div>
+
+  <div class="episode-layout">
+    <section class="player-box">
+      <video id="player" controls playsinline preload="metadata"></video>
+      <div class="player-info">
+        <h2 id="episodeTitle">Select an episode</h2>
+        <p id="episodeOverview">Choose an episode from the list to check its available video source.</p>
+        <div class="player-actions">
+          <button class="action primary" id="playButton">
+            <i class="fa-solid fa-play"></i> Load Episode
+          </button>
+          <a class="action" id="sourceButton" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Official Source
+          </a>
+        </div>
+        <div id="status">Choose an episode to begin.</div>
+      </div>
+    </section>
+
+    <aside class="episode-panel">
+      <h3 id="episodeHeading">Episode List</h3>
+      <div class="episode-list" id="episodeList">
+        <div class="message"><i class="fa-solid fa-spinner fa-spin"></i>Loading episodes...</div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>© <span id="year"></span> CineVerse. Every Story. One Universe.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="js/config.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const seriesId = params.get("id");
+
+let db = null;
+let currentSeries = null;
+let seasons = [];
+let episodes = [];
+let selectedSeason = null;
+let selectedEpisode = null;
+let hlsInstance = null;
+let currentSource = null;
+
+$("year").textContent = new Date().getFullYear();
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
+}
+
+function showMessage(element, message, icon="fa-circle-info") {
+  element.innerHTML = `<div class="message"><i class="fa-solid ${icon}"></i>${escapeHTML(message)}</div>`;
+}
+
+function sortByNumber(items, field) {
+  return [...items].sort((a,b) => {
+    const x = Number(a[field] ?? 0);
+    const y = Number(b[field] ?? 0);
+    return x-y;
+  });
+}
+
+function stopPlayer() {
+  if (hlsInstance) {
+    hlsInstance.destroy();
+    hlsInstance = null;
+  }
+  $("player").pause();
+  $("player").removeAttribute("src");
+  $("player").load();
+  currentSource = null;
+  $("sourceButton").hidden = true;
+}
+
+function displaySeries(series) {
+  $("title").textContent = series.title || "Untitled Series";
+  $("overview").textContent = series.overview || "Explore this series on CineVerse.";
+
+  const rating = series.rating ? Number(series.rating).toFixed(1) : "NR";
+  const items = [
+    series.release_year || "Year unknown",
+    series.language || "Language unknown",
+    rating !== "NR" ? "★ " + rating : "Not rated"
+  ];
+
+  $("meta").innerHTML = items.map((item,i) =>
+    `<span>${i===2 ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-circle"></i>'}${escapeHTML(item)}</span>`
+  ).join("");
+
+  if (series.backdrop_url && /^https:\/\//i.test(series.backdrop_url)) {
+    $("hero").style.backgroundImage =
+      `linear-gradient(90deg,#080808 0%,rgba(8,8,8,.85) 48%,rgba(8,8,8,.3)),linear-gradient(0deg,#080808,transparent 65%),url("${series.backdrop_url.replace(/["\\]/g,"")}")`;
+  }
+}
+
+function renderSeasons() {
+  const tabs = $("seasonTabs");
+  tabs.innerHTML = "";
+
+  if (!seasons.length) {
+    showMessage(tabs, "No seasons have been added to this series yet.");
+    return;
+  }
+
+  seasons.forEach((season,index) => {
+    const number = season.season_number ?? index+1;
+    const button = document.createElement("button");
+    button.className = "season-btn" + (season.id === selectedSeason?.id ? " active" : "");
+    button.textContent = season.title || `Season ${number}`;
+    button.addEventListener("click", () => selectSeason(season));
+    tabs.appendChild(button);
+  });
+}
+
+function renderEpisodes() {
+  const list = $("episodeList");
+  const seasonEpisodes = episodes.filter(ep => ep.season_id === selectedSeason?.id);
+
+  $("episodeHeading").textContent = selectedSeason?.title || "Episode List";
+
+  if (!seasonEpisodes.length) {
+    showMessage(list, "No episodes are available in this season yet.");
+    return;
+  }
+
+  list.innerHTML = "";
+
+  seasonEpisodes.forEach((ep,index) => {
+    const number = ep.episode_number ?? index+1;
+    const button = document.createElement("button");
+    button.className = "episode" + (ep.id === selectedEpisode?.id ? " active" : "");
+    button.innerHTML = `
+      <span class="ep-number">${escapeHTML(number)}</span>
+      <span>
+        <span class="ep-title">${escapeHTML(ep.title || `Episode ${number}`)}</span>
+        <span class="ep-sub">${escapeHTML(ep.runtime ? ep.runtime + " min" : "Episode")}</span>
+      </span>`;
+    button.addEventListener("click", () => selectEpisode(ep));
+    list.appendChild(button);
+  });
+}
+
+function selectSeason(season) {
+  selectedSeason = season;
+  selectedEpisode = null;
+  stopPlayer();
+  $("episodeTitle").textContent = "Select an episode";
+  $("episodeOverview").textContent = "Choose an episode from the list.";
+  $("status").textContent = "Select an episode to check its video source.";
+  $("playButton").disabled = true;
+  renderSeasons();
+  renderEpisodes();
+}
+
+function selectEpisode(ep) {
+  selectedEpisode = ep;
+  stopPlayer();
+  $("episodeTitle").textContent = ep.title || "Episode " + (ep.episode_number || "");
+  $("episodeOverview").textContent = ep.overview || "No episode description available.";
+  $("status").textContent = "Episode selected. Press Load Episode to check for a source.";
+  $("playButton").disabled = false;
+  renderEpisodes();
+}
+
+async function loadEpisode() {
+  if (!selectedEpisode) return;
+
+  $("playButton").disabled = true;
+  $("status").textContent = "Checking available video sources...";
+  stopPlayer();
+
+  const {data,error} = await db
+    .from("video_sources")
+    .select("*")
+    .eq("episode_id", selectedEpisode.id)
+    .eq("is_active", true)
+    .limit(1);
+
+  if (error) {
+    console.error(error);
+    $("status").textContent = "Could not check video sources. Please check video_sources permissions.";
+    $("playButton").disabled = false;
+    return;
+  }
+
+  const source = data?.[0];
+
+  if (!source || !source.playback_url) {
+    $("status").textContent = "No active video source is available for this episode yet.";
+    $("playButton").disabled = false;
+    return;
+  }
+
+  if (!/^https:\/\//i.test(source.playback_url)) {
+    $("status").textContent = "This video source is not a valid secure HTTPS URL.";
+    $("playButton").disabled = false;
+    return;
+  }
+
+  currentSource = source;
+  const video = $("player");
+  const url = source.playback_url;
+  const isHLS = /\.m3u8($|\?)/i.test(url);
+
+  if (source.source_url && /^https:\/\//i.test(source.source_url)) {
+    $("sourceButton").href = source.source_url;
+    $("sourceButton").hidden = false;
+  }
+
+  if (isHLS && window.Hls && Hls.isSupported()) {
+    hlsInstance = new Hls();
+    hlsInstance.loadSource(url);
+    hlsInstance.attachMedia(video);
+    hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+      video.play().catch(() => {});
+    });
+    hlsInstance.on(Hls.Events.ERROR, (event,data) => {
+      if (data.fatal) $("status").textContent = "Unable to load this HLS stream. Check the source URL and its access settings.";
+    });
+  } else if (isHLS && video.canPlayType("application/vnd.apple.mpegurl")) {
+    video.src = url;
+  } else {
+    video.src = url;
+  }
+
+  $("status").textContent =
+    "Source: " + (source.provider || "Video") +
+    (source.quality ? " · Quality: " + source.quality : "") +
+    ". If playback does not start, the source may not support browser playback.";
+  video.play().catch(() => {});
+  $("playButton").disabled = false;
+}
+
+async function init() {
+  if (!seriesId) {
+    $("title").textContent = "Series not found";
+    showMessage($("episodeList"), "No series ID was provided.");
+    return;
+  }
+
+  if (!window.supabase || typeof SUPABASE_URL === "undefined" ||
+      typeof SUPABASE_ANON_KEY === "undefined" ||
+      !SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    $("title").textContent = "Configuration missing";
+    showMessage($("episodeList"), "Check your js/config.js Supabase settings.");
+    return;
+  }
+
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const {data:series,error:seriesError} = await db
+    .from("series")
+    .select("*")
+    .eq("id",seriesId)
+    .eq("status","published")
+    .maybeSingle();
+
+  if (seriesError || !series) {
+    console.error(seriesError);
+    $("title").textContent = "Series unavailable";
+    showMessage($("episodeList"), "This series could not be found or has not been published.");
+    return;
+  }
+
+  currentSeries = series;
+  displaySeries(series);
+
+  const {data:seasonData,error:seasonError} = await db
+    .from("seasons")
+    .select("*")
+    .eq("series_id",seriesId);
+
+  if (seasonError) {
+    console.error(seasonError);
+    showMessage($("seasonTabs"), "Could not load seasons. Check the seasons table permissions.");
+    return;
+  }
+
+  seasons = sortByNumber(seasonData || [], "season_number");
+
+  if (!seasons.length) {
+    renderSeasons();
+    showMessage($("episodeList"), "No seasons have been added yet.");
+    return;
+  }
+
+  const seasonIds = seasons.map(s => s.id);
+
+  const {data:episodeData,error:episodeError} = await db
+    .from("episodes")
+    .select("*")
+    .in("season_id",seasonIds);
+
+  if (episodeError) {
+    console.error(episodeError);
+    showMessage($("episodeList"), "Could not load episodes. Check the episodes table permissions.");
+    return;
+  }
+
+  episodes = sortByNumber(episodeData || [], "episode_number");
+  selectSeason(seasons[0]);
+
+  $("playButton").addEventListener("click",loadEpisode);
+}
+
+init();
+</script>
+</body>
+</html>
