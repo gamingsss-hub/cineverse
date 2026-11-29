@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVerse Connection Test</title>
+</head>
+<body style="background:#080A12;color:white;font-family:Arial;text-align:center;padding:60px 20px">
+
+  <h1>🎬 CineVerse</h1>
+  <h2 id="status">Connecting to database...</h2>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+
+  <script>
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    async function testConnection() {
+      const { error } = await client
+        .from("genres")
+        .select("id")
+        .limit(1);
+
+      document.getElementById("status").textContent =
+        error ? "Connection error: " + error.message
+              : "✅ CineVerse Database Connected!";
+    }
+
+    testConnection();
+  </script>
+
+</body>
+</html>
