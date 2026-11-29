@@ -5,742 +5,252 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-
 <title>CineVerse – Discover Movies & Web Series</title>
 <meta name="description" content="Discover movies and web series on CineVerse. Explore stories, browse titles and create your personal watchlist.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
-:root{
- --bg:#080808;
- --card:#151515;
- --purple:#8b5cf6;
- --purple2:#a78bfa;
- --muted:#999;
- --border:#ffffff16;
-}
-
-html{scroll-behavior:smooth}
-
-body{
- background:var(--bg);
- color:white;
- font-family:Inter,Arial,sans-serif;
- overflow-x:hidden;
-}
-
+:root{--bg:#080808;--purple:#8b5cf6;--muted:#999}
+body{background:var(--bg);color:white;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
-button,input{font-family:inherit}
-
-header{
- height:75px;
- padding:0 6%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- background:#080808f2;
- backdrop-filter:blur(15px);
- position:sticky;
- top:0;
- z-index:100;
- border-bottom:1px solid var(--border);
-}
-
-.logo{
- font-size:25px;
- font-weight:900;
- letter-spacing:-1px;
-}
-
+button,input{font:inherit}
+header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#080808f2;position:sticky;top:0;z-index:100;border-bottom:1px solid #ffffff16}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--purple)}
-
-nav{
- display:flex;
- gap:27px;
- color:#bbb;
- font-size:14px;
-}
-
-nav a:hover{color:white}
-
-.actions{
- display:flex;
- align-items:center;
- gap:12px;
-}
-
-.search{
- background:#191919;
- border:1px solid #333;
- padding:11px 14px;
- border-radius:8px;
- color:white;
- width:190px;
- outline:none;
-}
-
-.search:focus{border-color:var(--purple)}
-
-.btn{
- border:0;
- background:var(--purple);
- color:white;
- padding:12px 18px;
- border-radius:7px;
- font-weight:700;
- cursor:pointer;
- transition:.2s;
-}
-
-.btn:hover{
- background:#7544db;
- transform:translateY(-1px);
-}
-
-.hero{
- min-height:520px;
- padding:100px 7%;
- display:flex;
- align-items:center;
- background:
- linear-gradient(90deg,#080808 5%,#080808e8 40%,#08080830),
- linear-gradient(0deg,#080808,transparent 45%),
- url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1800') center/cover;
-}
-
+nav{display:flex;gap:25px;color:#bbb;font-size:14px}
+.actions{display:flex;align-items:center;gap:12px}
+.search{background:#191919;border:1px solid #333;padding:11px 14px;border-radius:8px;color:white;width:190px;outline:none}
+.btn{border:0;background:var(--purple);color:white;padding:12px 18px;border-radius:7px;font-weight:700;cursor:pointer}
+.btn:hover{background:#7544db}
+.hero{min-height:520px;padding:100px 7%;display:flex;align-items:center;background:linear-gradient(90deg,#080808 5%,#080808e8 40%,#08080830),linear-gradient(0deg,#080808,transparent 45%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1800') center/cover}
 .hero-content{max-width:600px}
-
-.tag{
- color:#c4a7ff;
- font-size:12px;
- font-weight:800;
- letter-spacing:3px;
-}
-
-.hero h1{
- font-size:clamp(43px,7vw,78px);
- line-height:1.05;
- margin:20px 0;
- letter-spacing:-3px;
-}
-
-.hero p{
- color:#ccc;
- line-height:1.8;
- max-width:490px;
- font-size:15px;
-}
-
-.hero-buttons{
- display:flex;
- gap:12px;
- margin-top:28px;
-}
-
-.secondary{
- background:#ffffff18;
- border:1px solid #ffffff35;
-}
-
+.tag{color:#c4a7ff;font-size:12px;font-weight:800;letter-spacing:3px}
+.hero h1{font-size:clamp(43px,7vw,78px);line-height:1.05;margin:20px 0;letter-spacing:-3px}
+.hero p{color:#ccc;line-height:1.8;max-width:490px;font-size:15px}
+.hero-buttons{display:flex;gap:12px;margin-top:28px}
+.secondary{background:#ffffff18;border:1px solid #ffffff35}
 .section{padding:38px 6%}
-
-.section-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:24px;
-}
-
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .section-head h2{font-size:22px}
 .section-head small{color:var(--muted)}
-
-.genres{
- display:flex;
- gap:10px;
- overflow-x:auto;
- padding:5px 0 15px;
-}
-
-.genre{
- white-space:nowrap;
- padding:10px 18px;
- border:1px solid #333;
- border-radius:30px;
- background:#151515;
- color:#ccc;
- cursor:pointer;
-}
-
-.genre.active,.genre:hover{
- background:var(--purple);
- border-color:var(--purple);
- color:white;
-}
-
-.movies{
- display:grid;
- grid-template-columns:repeat(5,minmax(0,1fr));
- gap:22px;
-}
-
-.movie{
- min-width:0;
- cursor:pointer;
- transition:.25s;
-}
-
+.genres{display:flex;gap:10px;overflow-x:auto;padding:5px 0 15px}
+.genre{white-space:nowrap;padding:10px 18px;border:1px solid #333;border-radius:30px;background:#151515;color:#ccc;cursor:pointer}
+.genre.active,.genre:hover{background:var(--purple);border-color:var(--purple);color:white}
+.movies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.movie{min-width:0;cursor:pointer;transition:.25s}
 .movie:hover{transform:translateY(-5px)}
-
-.poster{
- height:270px;
- border-radius:11px;
- overflow:hidden;
- position:relative;
- background:linear-gradient(145deg,#35215d,#111);
- border:1px solid #ffffff12;
-}
-
-.poster img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
-}
-
-.poster:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(0deg,#080808a8,transparent 55%);
- pointer-events:none;
-}
-
-.poster-fallback{
- position:absolute;
- inset:0;
- display:flex;
- justify-content:center;
- align-items:center;
- font-size:60px;
-}
-
-.poster-label{
- position:absolute;
- z-index:2;
- bottom:12px;
- left:12px;
- font-size:11px;
- font-weight:800;
- letter-spacing:1px;
-}
-
-.movie h3{
- font-size:14px;
- margin-top:13px;
- white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
-}
-
-.movie p{
- font-size:12px;
- color:#999;
- margin-top:7px;
-}
-
-.movie-actions{
- display:flex;
- gap:7px;
- margin-top:11px;
-}
-
-.movie-actions button{
- font-size:11px;
- padding:9px 11px;
- border-radius:5px;
- border:1px solid #444;
- background:#191919;
- color:white;
- cursor:pointer;
-}
-
+.poster{height:270px;border-radius:11px;overflow:hidden;position:relative;background:linear-gradient(145deg,#35215d,#111);border:1px solid #ffffff12}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808a8,transparent 55%);pointer-events:none}
+.poster-fallback{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;font-size:60px}
+.poster-label{position:absolute;z-index:2;bottom:12px;left:12px;font-size:11px;font-weight:800;letter-spacing:1px}
+.movie h3{font-size:14px;margin-top:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.movie p{font-size:12px;color:#999;margin-top:7px}
+.movie-actions{display:flex;gap:7px;margin-top:11px}
+.movie-actions button{font-size:11px;padding:9px 11px;border-radius:5px;border:1px solid #444;background:#191919;color:white;cursor:pointer}
 .movie-actions button:hover{border-color:var(--purple)}
-
-.empty{
- color:#aaa;
- padding:35px 0;
- display:none;
-}
-
-.status{
- color:#aaa;
- padding:35px 0;
- text-align:center;
-}
-
-.series-box{
- padding:35px;
- background:linear-gradient(120deg,#19112b,#10101a);
- border:1px solid #ffffff12;
- border-radius:13px;
-}
-
-.series-box h3{margin-bottom:10px}
-.series-box p{color:#aaa;font-size:14px;line-height:1.7}
-
-footer{
- border-top:1px solid #222;
- padding:40px 6%;
- color:#888;
- font-size:13px;
- line-height:2;
-}
-
-footer strong{color:white}
-
-.toast{
- position:fixed;
- bottom:25px;
- left:50%;
- transform:translateX(-50%);
- background:#242424;
- padding:13px 20px;
- border-radius:8px;
- display:none;
- z-index:200;
- box-shadow:0 5px 30px #000;
- max-width:90%;
- text-align:center;
- font-size:13px;
-}
-
-.modal{
- position:fixed;
- inset:0;
- background:#000d;
- z-index:150;
- display:none;
- align-items:center;
- justify-content:center;
- padding:20px;
-}
-
-.modal-box{
- width:100%;
- max-width:520px;
- background:#171717;
- border:1px solid #ffffff20;
- border-radius:14px;
- overflow:hidden;
-}
-
-.modal-poster{
- height:230px;
- background:#282039;
-}
-
-.modal-poster img{
- width:100%;
- height:100%;
- object-fit:cover;
-}
-
-.modal-content{padding:23px}
-.modal-content h2{margin-bottom:10px}
-.modal-content p{
- color:#aaa;
- font-size:14px;
- line-height:1.7;
-}
-
-.modal-meta{
- color:#b99cff;
- font-size:12px;
- margin-bottom:14px;
-}
-
-.modal-actions{
- display:flex;
- gap:10px;
- margin-top:22px;
-}
-
-.close{
- background:#292929;
- border:1px solid #444;
- color:white;
- padding:11px 17px;
- border-radius:7px;
- cursor:pointer;
-}
-
-@media(max-width:1000px){
- .movies{grid-template-columns:repeat(4,minmax(0,1fr))}
- nav{gap:15px}
-}
-
-@media(max-width:750px){
- header{padding:0 4%}
- nav{display:none}
- .movies{grid-template-columns:repeat(3,minmax(0,1fr))}
- .poster{height:235px}
-}
-
-@media(max-width:520px){
- header{height:65px}
- .logo{font-size:21px}
- .search{width:125px;padding:10px;font-size:12px}
- .actions{gap:7px}
- .actions .btn{padding:10px;font-size:12px}
- .hero{min-height:440px;padding:75px 6%}
- .hero h1{letter-spacing:-2px}
- .section{padding:28px 5%}
- .movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
- .poster{height:220px}
- .section-head h2{font-size:19px}
- .series-box{padding:23px}
-}
+.empty,.status{color:#aaa;padding:35px 0;text-align:center}
+.empty{display:none}
+.series-box{padding:35px;background:linear-gradient(120deg,#19112b,#10101a);border:1px solid #ffffff12;border-radius:13px}
+.series-box p{color:#aaa;font-size:14px;line-height:1.7;margin-top:10px}
+footer{border-top:1px solid #222;padding:40px 6%;color:#888;font-size:13px;line-height:2}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#242424;padding:13px 20px;border-radius:8px;display:none;z-index:200;max-width:90%;text-align:center}
+@media(max-width:1000px){.movies{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:750px){header{padding:0 4%}nav{display:none}.movies{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:235px}}
+@media(max-width:520px){header{height:65px}.logo{font-size:21px}.search{width:125px;padding:10px;font-size:12px}.actions{gap:7px}.actions .btn{padding:10px;font-size:12px}.hero{min-height:440px;padding:75px 6%}.hero h1{letter-spacing:-2px}.section{padding:28px 5%}.movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.poster{height:220px}.section-head h2{font-size:19px}.series-box{padding:23px}}
 </style>
 </head>
 
 <body>
 
 <header>
- <a class="logo" href="#">CINE<span>VERSE</span></a>
-
- <nav>
-  <a href="#">Home</a>
-  <a href="#movies">Movies</a>
-  <a href="#series">Web Series</a>
-  <a href="#genres">Explore</a>
- </nav>
-
- <div class="actions">
-  <input class="search" id="search" type="search" placeholder="Search titles..." aria-label="Search movies">
-  <button class="btn" onclick="showWatchlist()">My List</button>
- </div>
+<a class="logo" href="index.html">CINE<span>VERSE</span></a>
+<nav>
+<a href="index.html">Home</a>
+<a href="#movies">Movies</a>
+<a href="#series">Web Series</a>
+<a href="#genres">Explore</a>
+</nav>
+<div class="actions">
+<input class="search" id="search" type="search" placeholder="Search titles...">
+<button class="btn" onclick="showWatchlist()">My List</button>
+</div>
 </header>
 
 <section class="hero">
- <div class="hero-content">
-  <div class="tag">CINEVERSE ORIGINAL EXPERIENCE</div>
-  <h1>Every story.<br>One universe.</h1>
-  <p>
-   Discover incredible movies, unforgettable characters and extraordinary worlds.
-   Your next favourite story starts here.
-  </p>
-
-  <div class="hero-buttons">
-   <button class="btn" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">
-    ▶ Explore Now
-   </button>
-
-   <button class="btn secondary" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">
-    Browse Movies
-   </button>
-  </div>
- </div>
+<div class="hero-content">
+<div class="tag">CINEVERSE ORIGINAL EXPERIENCE</div>
+<h1>Every story.<br>One universe.</h1>
+<p>Discover incredible movies, unforgettable characters and extraordinary worlds. Your next favourite story starts here.</p>
+<div class="hero-buttons">
+<button class="btn" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">▶ Explore Now</button>
+<button class="btn secondary" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">Browse Movies</button>
+</div>
+</div>
 </section>
 
 <section class="section" id="genres">
- <div class="section-head">
-  <h2>Explore Genres</h2>
-  <small>Find your mood</small>
- </div>
-
- <div class="genres">
-  <button class="genre active" onclick="filterGenre('All',this)">All</button>
-  <button class="genre" onclick="filterGenre('Action',this)">Action</button>
-  <button class="genre" onclick="filterGenre('Drama',this)">Drama</button>
-  <button class="genre" onclick="filterGenre('Science Fiction',this)">Sci-Fi</button>
-  <button class="genre" onclick="filterGenre('Thriller',this)">Thriller</button>
-  <button class="genre" onclick="filterGenre('Adventure',this)">Adventure</button>
-  <button class="genre" onclick="filterGenre('Comedy',this)">Comedy</button>
-  <button class="genre" onclick="filterGenre('Horror',this)">Horror</button>
- </div>
+<div class="section-head"><h2>Explore Genres</h2><small>Find your mood</small></div>
+<div class="genres">
+<button class="genre active" onclick="filterGenre('All',this)">All</button>
+<button class="genre" onclick="filterGenre('Action',this)">Action</button>
+<button class="genre" onclick="filterGenre('Drama',this)">Drama</button>
+<button class="genre" onclick="filterGenre('Science Fiction',this)">Sci-Fi</button>
+<button class="genre" onclick="filterGenre('Thriller',this)">Thriller</button>
+<button class="genre" onclick="filterGenre('Adventure',this)">Adventure</button>
+<button class="genre" onclick="filterGenre('Comedy',this)">Comedy</button>
+<button class="genre" onclick="filterGenre('Horror',this)">Horror</button>
+</div>
 </section>
 
 <section class="section" id="movies">
- <div class="section-head">
-  <h2 id="movieHeading">Trending Now</h2>
-  <small>Discover your next story</small>
- </div>
-
- <div class="status" id="loading">Loading CineVerse catalogue...</div>
- <div class="movies" id="movieGrid"></div>
- <div class="empty" id="empty">No titles found. Try another search.</div>
+<div class="section-head"><h2 id="movieHeading">Trending Now</h2><small>Discover your next story</small></div>
+<div class="status" id="loading">Loading CineVerse catalogue...</div>
+<div class="movies" id="movieGrid"></div>
+<div class="empty" id="empty">No titles found. Try another search.</div>
 </section>
 
 <section class="section" id="series">
- <div class="section-head">
-  <h2>Explore Web Series</h2>
-  <small>Coming soon</small>
- </div>
-
- <div class="series-box">
-  <h3>Your next binge starts here.</h3>
-  <p>
-   The CineVerse series catalogue is being developed.
-   Authorized series will appear here when added to the database.
-  </p>
- </div>
+<div class="section-head"><h2>Explore Web Series</h2><small>Coming soon</small></div>
+<div class="series-box">
+<h3>Your next binge starts here.</h3>
+<p>The CineVerse series catalogue is being developed. Authorized series will appear here when added to the database.</p>
+</div>
 </section>
 
 <footer>
- <strong class="logo">CINE<span style="color:#8b5cf6">VERSE</span></strong>
- <p>Every Story. One Universe.</p>
- <p>Discover films and series. Streaming is available only for authorized content.</p>
- <p>© 2026 CineVerse. All rights reserved.</p>
+<strong class="logo">CINE<span>VERSE</span></strong>
+<p>Every Story. One Universe.</p>
+<p>Streaming is available only for authorized content.</p>
+<p>© 2026 CineVerse. All rights reserved.</p>
 </footer>
 
-<div class="toast" id="toast" role="status"></div>
-
-<div class="modal" id="movieModal" onclick="closeModal(event)">
- <div class="modal-box">
-  <div class="modal-poster" id="modalPoster"></div>
-  <div class="modal-content">
-   <h2 id="modalTitle"></h2>
-   <div class="modal-meta" id="modalMeta"></div>
-   <p id="modalOverview"></p>
-   <div class="modal-actions">
-    <button class="btn" id="modalSave">+ My List</button>
-    <button class="close" onclick="closeModal()">Close</button>
-   </div>
-  </div>
- </div>
-</div>
+<div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 
 <script>
-const client = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_ANON_KEY
-);
+const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-let catalogue = [];
-let selectedGenre = "All";
-let listMode = false;
-let activeMovie = null;
-
-let watchlist = JSON.parse(
- localStorage.getItem("cineverse-list") || "[]"
-);
+let catalogue=[];
+let listMode=false;
+let watchlist=JSON.parse(localStorage.getItem("cineverse-list")||"[]");
 
 async function loadMovies(){
- const grid = document.getElementById("movieGrid");
- const loading = document.getElementById("loading");
+const loading=document.getElementById("loading");
+loading.style.display="block";
 
- loading.style.display = "block";
- loading.textContent = "Loading CineVerse catalogue...";
+try{
+const {data,error}=await client.from("movies")
+.select("id,title,overview,poster_url,backdrop_url,release_year,language,rating")
+.order("release_year",{ascending:false});
 
- const {data,error} = await client
-  .from("movies")
-  .select("id,title,overview,poster_url,backdrop_url,release_year,language,rating")
-  .order("release_year",{ascending:false});
-
- loading.style.display = "none";
-
- if(error){
-  console.error("Supabase error:",error);
-  grid.innerHTML = "";
-  loading.style.display = "block";
-  loading.textContent = "Unable to load movies. Check database access and try again.";
-  return;
- }
-
- catalogue = data || [];
- render();
+if(error)throw error;
+catalogue=data||[];
+loading.style.display="none";
+render();
+}catch(error){
+console.error(error);
+loading.textContent="Unable to load movies. Please check your database connection.";
+}
 }
 
 function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[char]);
 }
 
 function safeImageURL(value){
- try{
-  const url = new URL(value);
-  return ["https:","http:"].includes(url.protocol) ? url.href : "";
- }catch{
-  return "";
- }
+try{
+const url=new URL(value);
+return ["https:","http:"].includes(url.protocol)?url.href:"";
+}catch{return "";}
+}
+
+/* Opens the dedicated movie details page */
+function openMovie(id){
+window.location.href="movie.html?id="+encodeURIComponent(id);
 }
 
 function render(){
- const query = document.getElementById("search").value.toLowerCase().trim();
+const query=document.getElementById("search").value.toLowerCase().trim();
 
- const items = catalogue.filter(movie=>{
-  const title = (movie.title || "").toLowerCase();
-  const overview = (movie.overview || "").toLowerCase();
+const items=catalogue.filter(movie=>{
+const title=(movie.title||"").toLowerCase();
+const overview=(movie.overview||"").toLowerCase();
+return (title.includes(query)||overview.includes(query))&&
+(!listMode||watchlist.includes(movie.id));
+});
 
-  const matchesSearch = title.includes(query) || overview.includes(query);
-  const matchesList = !listMode || watchlist.includes(movie.id);
+document.getElementById("movieHeading").textContent=listMode?"My Watchlist":"Trending Now";
 
-  // Genre filtering will be enabled after genre relationships are connected.
-  return matchesSearch && matchesList;
- });
+document.getElementById("movieGrid").innerHTML=items.map(movie=>{
+const poster=safeImageURL(movie.poster_url);
+const id=escapeHTML(movie.id);
 
- document.getElementById("movieHeading").textContent =
-  listMode ? "My Watchlist" : "Trending Now";
+return `
+<article class="movie" role="link" tabindex="0"
+onclick="openMovie('${id}')"
+onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMovie('${id}')}">
 
- document.getElementById("movieGrid").innerHTML = items.map(movie=>{
-  const poster = safeImageURL(movie.poster_url);
+<div class="poster">
+${poster?`<img src="${escapeHTML(poster)}" alt="${escapeHTML(movie.title)} poster" loading="lazy" onerror="this.style.display='none'">`:`<div class="poster-fallback">🎬</div>`}
+<div class="poster-label">CINEVERSE</div>
+</div>
 
-  return `
-   <article class="movie">
-    <div class="poster">
-     ${poster
-      ? `<img src="${escapeHTML(poster)}" alt="${escapeHTML(movie.title)} poster" loading="lazy" onerror="this.style.display='none'">`
-      : `<div class="poster-fallback">🎬</div>`
-     }
-     <div class="poster-label">CINEVERSE</div>
-    </div>
+<h3>${escapeHTML(movie.title)}</h3>
+<p>${escapeHTML(movie.release_year||"Year unknown")} · ${escapeHTML(movie.language||"Unknown")}${movie.rating!=null?" · ★ "+escapeHTML(movie.rating):""}</p>
 
-    <h3 title="${escapeHTML(movie.title)}">${escapeHTML(movie.title)}</h3>
+<div class="movie-actions">
+<button onclick="event.stopPropagation();openMovie('${id}')">Details</button>
+<button onclick="event.stopPropagation();toggleList('${id}')">${watchlist.includes(movie.id)?"✓ Saved":"+ My List"}</button>
+</div>
+</article>`;
+}).join("");
 
-    <p>
-     ${escapeHTML(movie.release_year || "Year unknown")}
-     · ${escapeHTML(movie.language || "Unknown")}
-     ${movie.rating != null ? " · ★ " + escapeHTML(movie.rating) : ""}
-    </p>
-
-    <div class="movie-actions">
-     
-     <button onclick="location.href='movie.html?id=${encodeURIComponent(movie.id)}'">Details</button>
-     <button onclick="toggleList('${escapeHTML(movie.id)}')">
-      ${watchlist.includes(movie.id) ? "✓ Saved" : "+ My List"}
-     </button>
-    </div>
-   </article>
-  `;
- }).join("");
-
- document.getElementById("empty").style.display =
-  items.length ? "none" : "block";
-}
-
-function filterGenre(genre,button){
- selectedGenre = genre;
- listMode = false;
-
- document.querySelectorAll(".genre").forEach(item=>{
-  item.classList.remove("active");
- });
-
- button.classList.add("active");
-
- if(genre !== "All"){
-  showMessage("Genre filters will work after movie genres are linked in the database.");
- }
-
- render();
+document.getElementById("empty").style.display=items.length?"none":"block";
 }
 
 function toggleList(id){
- watchlist = watchlist.includes(id)
-  ? watchlist.filter(item=>item !== id)
-  : [...watchlist,id];
-
- localStorage.setItem("cineverse-list",JSON.stringify(watchlist));
- render();
-
- if(activeMovie && activeMovie.id === id){
-  updateModalSave();
- }
+watchlist=watchlist.includes(id)?watchlist.filter(item=>item!==id):[...watchlist,id];
+localStorage.setItem("cineverse-list",JSON.stringify(watchlist));
+render();
+showMessage(watchlist.includes(id)?"Added to My List":"Removed from My List");
 }
 
 function showWatchlist(){
- listMode = true;
- selectedGenre = "All";
-
- document.querySelectorAll(".genre").forEach(item=>{
-  item.classList.remove("active");
- });
-
- document.querySelector(".genre").classList.add("active");
-
- document.getElementById("movies").scrollIntoView({
-  behavior:"smooth"
- });
-
- render();
+listMode=true;
+document.getElementById("movies").scrollIntoView({behavior:"smooth"});
+render();
 }
 
-function showDetails(id){
- const movie = catalogue.find(item=>item.id === id);
- if(!movie) return;
-
- activeMovie = movie;
-
- const poster = safeImageURL(movie.backdrop_url || movie.poster_url);
-
- document.getElementById("modalPoster").innerHTML = poster
-  ? `<img src="${escapeHTML(poster)}" alt="${escapeHTML(movie.title)}">`
-  : `<div class="poster-fallback">🎬</div>`;
-
- document.getElementById("modalTitle").textContent = movie.title;
-
- document.getElementById("modalMeta").textContent =
-  `${movie.release_year || "Year unknown"} · ${movie.language || "Unknown language"}` +
-  (movie.rating != null ? ` · ★ ${movie.rating}` : "");
-
- document.getElementById("modalOverview").textContent =
-  movie.overview || "No description available.";
-
- updateModalSave();
-
- document.getElementById("movieModal").style.display = "flex";
-}
-
-function updateModalSave(){
- if(!activeMovie) return;
-
- const button = document.getElementById("modalSave");
-
- button.textContent = watchlist.includes(activeMovie.id)
-  ? "✓ Saved to My List"
-  : "+ Add to My List";
-
- button.onclick = ()=>toggleList(activeMovie.id);
-}
-
-function closeModal(event){
- if(!event || event.target.id === "movieModal"){
-  document.getElementById("movieModal").style.display = "none";
-  activeMovie = null;
- }
+function filterGenre(genre,button){
+listMode=false;
+document.querySelectorAll(".genre").forEach(item=>item.classList.remove("active"));
+button.classList.add("active");
+if(genre!=="All")showMessage("Genre filtering will be connected with the database next.");
+render();
 }
 
 function showMessage(message){
- const toast = document.getElementById("toast");
-
- toast.textContent = message;
- toast.style.display = "block";
-
- setTimeout(()=>{
-  toast.style.display = "none";
- },3500);
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.style.display="block";
+clearTimeout(showMessage.timer);
+showMessage.timer=setTimeout(()=>toast.style.display="none",3000);
 }
 
 document.getElementById("search").addEventListener("input",()=>{
- listMode = false;
- render();
+listMode=false;
+render();
 });
 
 loadMovies();
 </script>
-
 </body>
 </html>
