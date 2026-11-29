@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#080808">
 
 <title>Movie Details | CineVerse</title>
-<meta name="description" content="Explore movie details, ratings and information on CineVerse.">
+<meta name="description" content="Explore movie details and watch authorized movies on CineVerse.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -130,14 +130,14 @@ h1{
  cursor:pointer;
 }
 
+.btn:hover{background:#7545df}
+
 .secondary{
  background:#ffffff18;
  border:1px solid #ffffff40;
 }
 
-.section{
- padding:45px 7%;
-}
+.section{padding:45px 7%}
 
 .section h2{
  font-size:23px;
@@ -163,9 +163,7 @@ h1{
  margin-bottom:10px;
 }
 
-.info-card strong{
- font-size:18px;
-}
+.info-card strong{font-size:18px}
 
 .poster{
  width:180px;
@@ -192,6 +190,39 @@ h1{
  color:#aaa;
 }
 
+.player-section{display:none}
+
+.player-box{
+ background:#000;
+ border:1px solid #ffffff20;
+ border-radius:12px;
+ overflow:hidden;
+}
+
+.player-box video{
+ width:100%;
+ max-height:650px;
+ display:block;
+ background:#000;
+}
+
+.player-message{
+ color:#aaa;
+ font-size:13px;
+ line-height:1.7;
+ margin-top:14px;
+}
+
+.source-credit{
+ margin-top:10px;
+ font-size:13px;
+}
+
+.source-credit a{
+ color:#b99aff;
+ text-decoration:underline;
+}
+
 footer{
  border-top:1px solid #222;
  padding:30px 7%;
@@ -210,6 +241,8 @@ footer{
  border-radius:8px;
  display:none;
  z-index:20;
+ max-width:90%;
+ text-align:center;
 }
 
 @media(max-width:600px){
@@ -220,6 +253,7 @@ footer{
  .details-layout{flex-direction:column}
  .info-grid{grid-template-columns:1fr}
  .poster{width:145px;height:215px}
+ .player-box video{max-height:350px}
 }
 </style>
 </head>
@@ -238,7 +272,9 @@ footer{
 <main id="movieContent" style="display:none">
 
 <section class="hero" id="hero">
+
  <div class="content">
+
   <div class="tag">CINEVERSE MOVIE EXPERIENCE</div>
 
   <h1 id="title">Movie Title</h1>
@@ -252,33 +288,75 @@ footer{
   <p class="overview" id="overview"></p>
 
   <div class="buttons">
-   <button class="btn" onclick="showMessage('Authorized video source is not available yet.')">
+
+   <button class="btn" id="watchButton" onclick="playMovie()">
     ▶ Watch Now
    </button>
 
    <button class="btn secondary" id="saveButton">
     + My List
    </button>
+
   </div>
+
  </div>
 </section>
 
+<!-- VIDEO PLAYER -->
+
+<section class="section player-section" id="playerSection">
+
+ <h2>▶ Now Playing</h2>
+
+ <div class="player-box">
+
+  <video
+   id="moviePlayer"
+   controls
+   playsinline
+   preload="metadata">
+  </video>
+
+ </div>
+
+ <p class="player-message" id="playerMessage">
+  Your authorized video will appear here.
+ </p>
+
+ <p class="source-credit" id="sourceCredit"></p>
+
+</section>
+
+<!-- MOVIE INFORMATION -->
+
 <section class="section">
+
  <h2>Movie Information</h2>
 
  <div class="details-layout">
-  <img id="poster" class="poster" alt="Movie poster" style="display:none">
+
+  <img
+   id="poster"
+   class="poster"
+   alt="Movie poster"
+   style="display:none">
 
   <div style="flex:1">
    <p class="description" id="description"></p>
   </div>
+
  </div>
+
 </section>
 
+<!-- MOVIE OVERVIEW -->
+
 <section class="section">
+
  <h2>Movie Overview</h2>
 
  <div class="info-grid">
+
   <div class="info-card">
    <small>Release Year</small>
    <strong id="infoYear">—</strong>
@@ -293,16 +371,23 @@ footer{
    <small>Rating</small>
    <strong id="infoRating">—</strong>
   </div>
+
  </div>
+
 </section>
 
 </main>
 
 <footer>
- <strong class="logo">CINE<span style="color:#8b5cf6">VERSE</span></strong>
+
+ <strong class="logo">
+  CINE<span>VERSE</span>
+ </strong>
+
  <p>Every Story. One Universe.</p>
  <p>Streaming is available only for authorized content.</p>
  <p>© 2026 CineVerse. All rights reserved.</p>
+
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
@@ -311,6 +396,9 @@ footer{
 <script src="js/config.js"></script>
 
 <script>
+
+// SUPABASE CONNECTION
+
 const client = window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_ANON_KEY
@@ -318,18 +406,42 @@ const client = window.supabase.createClient(
 
 let currentMovie = null;
 
-let watchlist = JSON.parse(
- localStorage.getItem("cineverse-list") || "[]"
-);
+let watchlist = [];
+
+try{
+ watchlist = JSON.parse(
+  localStorage.getItem("cineverse-list") || "[]"
+ );
+
+ if(!Array.isArray(watchlist)) watchlist = [];
+
+}catch{
+ watchlist = [];
+}
+
+
+// SAFE IMAGE URL
 
 function safeImageURL(value){
+
  try{
+
   const url = new URL(value);
-  return ["https:","http:"].includes(url.protocol) ? url.href : "";
+
+  return url.protocol === "https:"
+   ? url.href
+   : "";
+
  }catch{
+
   return "";
+
  }
+
 }
+
+
+// LOAD MOVIE
 
 async function loadMovie(){
 
@@ -343,123 +455,330 @@ async function loadMovie(){
 
  const {data,error} = await client
   .from("movies")
-  .select("id,title,overview,poster_url,backdrop_url,release_year,language,rating")
+  .select("id,title,overview,poster_url,backdrop_url,release_year,language,rating,status")
   .eq("id",id)
   .maybeSingle();
 
  if(error){
+
   console.error(error);
   showError("Unable to load movie details.");
   return;
+
  }
 
  if(!data){
+
   showError("Movie not found.");
   return;
+
  }
 
  currentMovie = data;
+
  displayMovie(data);
+
 }
+
+
+// DISPLAY MOVIE
 
 function displayMovie(movie){
 
  document.getElementById("loading").style.display="none";
+
  document.getElementById("movieContent").style.display="block";
 
  document.title = movie.title + " | CineVerse";
 
- document.getElementById("title").textContent=movie.title;
- document.getElementById("year").textContent=movie.release_year || "Year unknown";
- document.getElementById("language").textContent=movie.language || "Unknown language";
- document.getElementById("rating").textContent=
-  movie.rating != null ? "★ "+movie.rating : "Not rated";
+ document.getElementById("title").textContent =
+  movie.title || "Untitled Movie";
 
- document.getElementById("overview").textContent=
+ document.getElementById("year").textContent =
+  movie.release_year || "Year unknown";
+
+ document.getElementById("language").textContent =
+  movie.language || "Unknown language";
+
+ document.getElementById("rating").textContent =
+  movie.rating != null ? "★ " + movie.rating : "Not rated";
+
+ document.getElementById("overview").textContent =
   movie.overview || "No description available.";
 
- document.getElementById("description").textContent=
+ document.getElementById("description").textContent =
   movie.overview || "No description available.";
 
- document.getElementById("infoYear").textContent=
+ document.getElementById("infoYear").textContent =
   movie.release_year || "—";
 
- document.getElementById("infoLanguage").textContent=
+ document.getElementById("infoLanguage").textContent =
   movie.language || "—";
 
- document.getElementById("infoRating").textContent=
-  movie.rating != null ? "★ "+movie.rating : "—";
+ document.getElementById("infoRating").textContent =
+  movie.rating != null ? "★ " + movie.rating : "—";
 
- const backdrop=safeImageURL(movie.backdrop_url);
- const poster=safeImageURL(movie.poster_url);
+
+ const backdrop = safeImageURL(movie.backdrop_url);
+ const poster = safeImageURL(movie.poster_url);
 
  if(backdrop){
-  document.getElementById("hero").style.backgroundImage=
+
+  document.getElementById("hero").style.backgroundImage =
    `url("${backdrop}")`;
+
  }
 
  if(poster){
-  const image=document.getElementById("poster");
-  image.src=poster;
-  image.style.display="block";
+
+  const image = document.getElementById("poster");
+
+  image.src = poster;
+  image.style.display = "block";
+
  }
 
  updateSaveButton();
+
 }
+
+
+// WATCHLIST
 
 function updateSaveButton(){
 
- const button=document.getElementById("saveButton");
+ const button = document.getElementById("saveButton");
 
- button.textContent=watchlist.includes(currentMovie.id)
+ button.textContent = watchlist.includes(currentMovie.id)
   ? "✓ Saved to My List"
   : "+ My List";
 
- button.onclick=toggleWatchlist;
+ button.onclick = toggleWatchlist;
+
 }
+
 
 function toggleWatchlist(){
 
- if(!currentMovie)return;
+ if(!currentMovie) return;
 
- watchlist=watchlist.includes(currentMovie.id)
-  ? watchlist.filter(id=>id!==currentMovie.id)
+ watchlist = watchlist.includes(currentMovie.id)
+  ? watchlist.filter(id => id !== currentMovie.id)
   : [...watchlist,currentMovie.id];
 
- localStorage.setItem("cineverse-list",JSON.stringify(watchlist));
+ localStorage.setItem(
+  "cineverse-list",
+  JSON.stringify(watchlist)
+ );
 
  updateSaveButton();
 
  showMessage("Watchlist updated!");
+
 }
+
+
+// PLAY MOVIE
+
+async function playMovie(){
+
+ if(!currentMovie) return;
+
+ const section = document.getElementById("playerSection");
+ const video = document.getElementById("moviePlayer");
+ const message = document.getElementById("playerMessage");
+ const credit = document.getElementById("sourceCredit");
+
+ section.style.display = "block";
+
+ section.scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+
+ credit.replaceChildren();
+
+ message.textContent = "Checking authorized video sources...";
+
+ // Only published movies can be played.
+
+ if(currentMovie.status !== "published"){
+
+  message.textContent =
+   "This movie is not published yet.";
+
+  return;
+
+ }
+
+ // FETCH ACTIVE VIDEO SOURCE
+
+ const {data,error} = await client
+  .from("video_sources")
+  .select("playback_url,source_url,provider,quality")
+  .eq("movie_id",currentMovie.id)
+  .eq("is_active",true)
+  .limit(1);
+
+ if(error){
+
+  console.error(error);
+
+  message.textContent =
+   "Unable to load video source. Please try again later.";
+
+  return;
+
+ }
+
+ if(!data || data.length === 0){
+
+  message.textContent =
+   "No active authorized video source is available.";
+
+  return;
+
+ }
+
+ const source = data[0];
+
+ // VALIDATE VIDEO URL
+
+ let playbackURL;
+
+ try{
+
+  playbackURL = new URL(source.playback_url);
+
+  if(playbackURL.protocol !== "https:"){
+   throw new Error("HTTPS required");
+  }
+
+ }catch{
+
+  message.textContent =
+   "Invalid or unavailable video URL.";
+
+  return;
+
+ }
+
+ // SET VIDEO SOURCE
+
+ video.src = playbackURL.href;
+
+ message.textContent =
+  "Video source loaded. Press Play to start watching.";
+
+ // VIDEO EVENTS
+
+ video.onerror = () => {
+
+  message.textContent =
+   "Video could not be played. Check the video format and authorized source.";
+
+ };
+
+ video.onloadedmetadata = () => {
+
+  message.textContent =
+   "Ready to watch!";
+
+ };
+
+ // SOURCE INFORMATION
+
+ if(source.source_url){
+
+  try{
+
+   const sourceURL = new URL(source.source_url);
+
+   if(sourceURL.protocol === "https:"){
+
+    const link = document.createElement("a");
+
+    link.href = sourceURL.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Official video source";
+
+    credit.appendChild(link);
+
+   }
+
+  }catch{}
+
+ }
+
+ if(source.quality || source.provider){
+
+  const details = document.createElement("p");
+
+  details.style.color = "#888";
+  details.style.marginTop = "8px";
+
+  details.textContent = [
+   source.quality,
+   source.provider
+  ].filter(Boolean).join(" • ");
+
+  credit.appendChild(details);
+
+ }
+
+ video.load();
+
+}
+
+
+// ERROR MESSAGE
 
 function showError(message){
 
- document.getElementById("loading").textContent=message;
+ const loading = document.getElementById("loading");
 
- const button=document.createElement("a");
- button.href="index.html";
- button.textContent="← Back to CineVerse";
- button.style.display="inline-block";
- button.style.marginTop="20px";
- button.style.color="#a78bfa";
+ loading.textContent = message;
 
- document.getElementById("loading").appendChild(button);
+ const button = document.createElement("a");
+
+ button.href = "index.html";
+ button.textContent = "← Back to CineVerse";
+ button.style.display = "inline-block";
+ button.style.marginTop = "20px";
+ button.style.color = "#a78bfa";
+
+ loading.appendChild(button);
+
 }
+
+
+// TOAST MESSAGE
 
 function showMessage(message){
 
- const toast=document.getElementById("toast");
+ const toast = document.getElementById("toast");
 
- toast.textContent=message;
- toast.style.display="block";
+ toast.textContent = message;
+ toast.style.display = "block";
 
- setTimeout(()=>{
-  toast.style.display="none";
+ setTimeout(() => {
+
+  toast.style.display = "none";
+
  },3000);
+
 }
 
+
+// START
+
 loadMovie();
+
 </script>
 
 </body>
