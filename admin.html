@@ -13,13 +13,14 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.topbar{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#101010;border-bottom:1px solid var(--border)}
+.topbar{min-height:68px;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;background:#101010;border-bottom:1px solid var(--border)}
 .logo{font-size:21px;font-weight:800}.logo span{color:var(--purple)}
 .top-actions{display:flex;gap:12px;align-items:center}
 .wrap{width:min(1150px,92%);margin:32px auto}
 h1{font-size:30px;margin:0 0 8px}
 h2{font-size:18px;margin:0 0 18px}
-.sub{color:var(--muted);font-size:13px;margin:0 0 25px}
+h3{font-size:14px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 20px;line-height:1.6}
 .panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .field{display:flex;flex-direction:column;gap:8px}
@@ -33,16 +34,16 @@ textarea{min-height:85px;resize:vertical}
 .btn.danger{background:#a52e3b}
 .btn.small{padding:8px 10px;font-size:11px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.form-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.actions,.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.form-actions{margin-top:18px}
 .notice{font-size:13px;color:#c4b5fd;min-height:18px;margin-top:12px;overflow-wrap:anywhere}
 #loginBox{max-width:420px;margin:90px auto}
 #dashboard{display:none}
 #userEmail{font-size:11px;color:var(--muted)}
 .toolbar{display:flex;gap:10px;margin-bottom:15px}
 .toolbar input{flex:1}
-.movie-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.movie{display:flex;gap:12px;padding:13px;background:#0c0c0c;border:1px solid var(--border);border-radius:11px;min-width:0}
+.movie-list,.item-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.movie,.record{display:flex;gap:12px;padding:13px;background:#0c0c0c;border:1px solid var(--border);border-radius:11px;min-width:0}
 .poster{width:78px;height:112px;object-fit:cover;border-radius:7px;background:#252525;flex-shrink:0}
 .movie-info{min-width:0;flex:1}
 .movie-info h3{font-size:14px;margin:3px 0 8px;overflow-wrap:anywhere}
@@ -54,8 +55,12 @@ textarea{min-height:85px;resize:vertical}
 .source-url{font-size:11px;color:#aaa;overflow-wrap:anywhere;margin:7px 0}
 .checkbox{display:flex;align-items:center;gap:9px}
 .checkbox input{width:auto}
-#sourceList{margin-top:15px}
-@media(max-width:720px){.movie-list{grid-template-columns:1fr}.wrap{margin:23px auto}.panel{padding:16px}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button{background:#1b1b1b;border:1px solid #333;color:#ddd;border-radius:9px;padding:10px 14px}
+.tabs button.active{background:#39256a;border-color:var(--purple);color:white}
+.section-note{font-size:12px;color:#aaa;margin-top:-8px;margin-bottom:16px}
+hr{border:0;border-top:1px solid var(--border);margin:24px 0}
+@media(max-width:720px){.movie-list,.item-list{grid-template-columns:1fr}.wrap{margin:23px auto}.panel{padding:16px}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.topbar{padding:0 4%}.logo{font-size:17px}.top-actions{gap:6px}.btn{padding:10px 12px}#userEmail{max-width:100px;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
@@ -74,12 +79,10 @@ textarea{min-height:85px;resize:vertical}
   <p class="sub">Sign in with your registered admin account.</p>
   <form id="loginForm">
     <div class="field" style="margin-bottom:14px">
-      <label>Email</label>
-      <input id="email" type="email" required autocomplete="username">
+      <label>Email</label><input id="email" type="email" required autocomplete="username">
     </div>
     <div class="field">
-      <label>Password</label>
-      <input id="password" type="password" required autocomplete="current-password">
+      <label>Password</label><input id="password" type="password" required autocomplete="current-password">
     </div>
     <button class="btn" style="width:100%;margin-top:18px">Sign In</button>
     <div class="notice" id="loginNotice"></div>
@@ -88,124 +91,179 @@ textarea{min-height:85px;resize:vertical}
 
 <main class="wrap" id="dashboard">
   <h1>Dashboard</h1>
-  <p class="sub">Manage your CineVerse catalogue and authorized video sources.</p>
+  <p class="sub">Manage movies, series, seasons, episodes and authorized video sources.</p>
 
-  <section class="panel">
-    <h2 id="movieFormTitle">Add New Movie</h2>
-    <form id="movieForm">
-      <input type="hidden" id="movieId">
-      <div class="grid">
-        <div class="field">
-          <label>Movie Title *</label>
-          <input id="title" required maxlength="180">
-        </div>
-        <div class="field">
-          <label>Slug *</label>
-          <input id="slug" required maxlength="200">
-        </div>
-        <div class="field full">
-          <label>Overview</label>
-          <textarea id="overview"></textarea>
-        </div>
-        <div class="field">
-          <label>Poster Image URL</label>
-          <input id="poster" type="url">
-        </div>
-        <div class="field">
-          <label>Backdrop Image URL</label>
-          <input id="backdrop" type="url">
-        </div>
-        <div class="field">
-          <label>Release Year</label>
-          <input id="year" type="number" min="1888" max="2100">
-        </div>
-        <div class="field">
-          <label>Language</label>
-          <input id="language" maxlength="60">
-        </div>
-        <div class="field">
-          <label>Rating (0–10)</label>
-          <input id="rating" type="number" min="0" max="10" step="0.1">
-        </div>
-        <div class="field">
-          <label>Runtime (minutes)</label>
-          <input id="runtime" type="number" min="1" max="1000">
-        </div>
-        <div class="field full">
-          <label>Trailer URL</label>
-          <input id="trailer" type="url">
-        </div>
-        <div class="field">
-          <label>Publication Status</label>
-          <select id="status">
-            <option value="draft">Draft</option>
-            <option value="published">Published</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button class="btn" id="saveMovieBtn">Save Movie</button>
-        <button class="btn secondary" type="button" id="cancelEditBtn" hidden>Cancel Edit</button>
-      </div>
-      <div class="notice" id="movieNotice"></div>
-    </form>
-  </section>
+  <div class="tabs">
+    <button class="active" data-tab="moviesTab">Movies</button>
+    <button data-tab="seriesTab">Series</button>
+    <button data-tab="seasonsTab">Seasons</button>
+    <button data-tab="episodesTab">Episodes</button>
+    <button data-tab="sourcesTab">Video Sources</button>
+  </div>
 
-  <section class="panel">
-    <h2>Movie Library</h2>
-    <div class="toolbar">
-      <input id="searchMovies" placeholder="Search movies...">
-      <button class="btn secondary" id="refreshMoviesBtn">Refresh</button>
-    </div>
-    <div class="movie-list" id="movieList">Loading...</div>
-  </section>
+  <!-- MOVIES -->
+  <div id="moviesTab" class="tab-content">
+    <section class="panel">
+      <h2 id="movieFormTitle">Add New Movie</h2>
+      <form id="movieForm">
+        <input type="hidden" id="movieId">
+        <div class="grid">
+          <div class="field"><label>Movie Title *</label><input id="title" required maxlength="180"></div>
+          <div class="field"><label>Slug *</label><input id="slug" required maxlength="200"></div>
+          <div class="field full"><label>Overview</label><textarea id="overview"></textarea></div>
+          <div class="field"><label>Poster Image URL</label><input id="poster" type="url"></div>
+          <div class="field"><label>Backdrop Image URL</label><input id="backdrop" type="url"></div>
+          <div class="field"><label>Release Year</label><input id="year" type="number" min="1888" max="2100"></div>
+          <div class="field"><label>Language</label><input id="language" maxlength="60"></div>
+          <div class="field"><label>Rating (0–10)</label><input id="rating" type="number" min="0" max="10" step="0.1"></div>
+          <div class="field"><label>Runtime (minutes)</label><input id="runtime" type="number" min="1"></div>
+          <div class="field full"><label>Trailer URL</label><input id="trailer" type="url"></div>
+          <div class="field"><label>Publication Status</label><select id="status"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="saveMovieBtn">Save Movie</button>
+          <button class="btn secondary" type="button" id="cancelEditBtn" hidden>Cancel Edit</button>
+        </div>
+        <div class="notice" id="movieNotice"></div>
+      </form>
+    </section>
 
-  <section class="panel">
-    <h2>Video Source Manager</h2>
-    <p class="sub">Add direct video URLs that you own or are authorized to stream.</p>
-    <form id="sourceForm">
-      <div class="grid">
-        <div class="field full">
-          <label>Select Movie *</label>
-          <select id="sourceMovie" required>
-            <option value="">Select a movie</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Provider</label>
-          <input id="sourceProvider" value="Direct MP4" required>
-        </div>
-        <div class="field">
-          <label>Quality</label>
-          <select id="sourceQuality">
-            <option>480p</option>
-            <option selected>720p</option>
-            <option>1080p</option>
-            <option>4K</option>
-          </select>
-        </div>
-        <div class="field full">
-          <label>Playback URL *</label>
-          <input id="playbackUrl" type="url" placeholder="https://example.com/video.mp4" required>
-        </div>
-        <div class="field full">
-          <label>Official Source URL (optional)</label>
-          <input id="officialUrl" type="url" placeholder="https://official-source.com">
-        </div>
-        <div class="field full">
-          <label class="checkbox">
-            <input id="sourceActive" type="checkbox">
-            Activate this source
-          </label>
-        </div>
+    <section class="panel">
+      <h2>Movie Library</h2>
+      <div class="toolbar">
+        <input id="searchMovies" placeholder="Search movies...">
+        <button class="btn secondary" id="refreshMoviesBtn">Refresh</button>
       </div>
-      <button class="btn" style="margin-top:18px">Add Video Source</button>
-      <div class="notice" id="sourceNotice"></div>
-    </form>
-    <hr style="border:0;border-top:1px solid #292929;margin:25px 0">
-    <h2>Existing Video Sources</h2>
-    <div id="sourceList">Loading...</div>
-  </section>
+      <div class="movie-list" id="movieList">Loading...</div>
+    </section>
+  </div>
+
+  <!-- SERIES -->
+  <div id="seriesTab" class="tab-content" hidden>
+    <section class="panel">
+      <h2 id="seriesFormTitle">Add New Series</h2>
+      <form id="seriesForm">
+        <input type="hidden" id="seriesId">
+        <div class="grid">
+          <div class="field"><label>Series Title *</label><input id="seriesTitle" required maxlength="180"></div>
+          <div class="field"><label>Slug *</label><input id="seriesSlug" required maxlength="200"></div>
+          <div class="field full"><label>Overview</label><textarea id="seriesOverview"></textarea></div>
+          <div class="field"><label>Poster URL</label><input id="seriesPoster" type="url"></div>
+          <div class="field"><label>Backdrop URL</label><input id="seriesBackdrop" type="url"></div>
+          <div class="field"><label>Release Year</label><input id="seriesYear" type="number" min="1888" max="2100"></div>
+          <div class="field"><label>Language</label><input id="seriesLanguage"></div>
+          <div class="field"><label>Rating</label><input id="seriesRating" type="number" min="0" max="10" step="0.1"></div>
+          <div class="field"><label>TMDB ID (optional)</label><input id="seriesTmdb" type="number"></div>
+          <div class="field"><label>Status</label><select id="seriesStatus"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="saveSeriesBtn">Save Series</button>
+          <button class="btn secondary" type="button" id="cancelSeriesBtn" hidden>Cancel Edit</button>
+        </div>
+        <div class="notice" id="seriesNotice"></div>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Series Library</h2>
+      <div class="toolbar">
+        <input id="searchSeries" placeholder="Search series...">
+        <button class="btn secondary" id="refreshSeriesBtn">Refresh</button>
+      </div>
+      <div class="item-list" id="seriesList">Loading...</div>
+    </section>
+  </div>
+
+  <!-- SEASONS -->
+  <div id="seasonsTab" class="tab-content" hidden>
+    <section class="panel">
+      <h2 id="seasonFormTitle">Add Season</h2>
+      <p class="section-note">Select a series first, then add its season.</p>
+      <form id="seasonForm">
+        <input type="hidden" id="seasonId">
+        <div class="grid">
+          <div class="field full"><label>Select Series *</label><select id="seasonSeries" required><option value="">Select series</option></select></div>
+          <div class="field"><label>Season Number *</label><input id="seasonNumber" type="number" min="1" required></div>
+          <div class="field"><label>Season Title</label><input id="seasonTitle"></div>
+          <div class="field full"><label>Overview</label><textarea id="seasonOverview"></textarea></div>
+          <div class="field full"><label>Poster URL</label><input id="seasonPoster" type="url"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="saveSeasonBtn">Save Season</button>
+          <button class="btn secondary" type="button" id="cancelSeasonBtn" hidden>Cancel Edit</button>
+        </div>
+        <div class="notice" id="seasonNotice"></div>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Season Library</h2>
+      <div class="toolbar">
+        <select id="filterSeasonSeries"><option value="">All series</option></select>
+        <button class="btn secondary" id="refreshSeasonsBtn">Refresh</button>
+      </div>
+      <div class="item-list" id="seasonList">Loading...</div>
+    </section>
+  </div>
+
+  <!-- EPISODES -->
+  <div id="episodesTab" class="tab-content" hidden>
+    <section class="panel">
+      <h2 id="episodeFormTitle">Add Episode</h2>
+      <form id="episodeForm">
+        <input type="hidden" id="episodeId">
+        <div class="grid">
+          <div class="field full"><label>Select Series *</label><select id="episodeSeries" required><option value="">Select series</option></select></div>
+          <div class="field full"><label>Select Season *</label><select id="episodeSeason" required><option value="">Select season</option></select></div>
+          <div class="field"><label>Episode Number *</label><input id="episodeNumber" type="number" min="1" required></div>
+          <div class="field"><label>Episode Title *</label><input id="episodeTitle" required></div>
+          <div class="field full"><label>Overview</label><textarea id="episodeOverview"></textarea></div>
+          <div class="field"><label>Still Image URL</label><input id="episodeStill" type="url"></div>
+          <div class="field"><label>Runtime (minutes)</label><input id="episodeRuntime" type="number" min="1"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="saveEpisodeBtn">Save Episode</button>
+          <button class="btn secondary" type="button" id="cancelEpisodeBtn" hidden>Cancel Edit</button>
+        </div>
+        <div class="notice" id="episodeNotice"></div>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Episode Library</h2>
+      <div class="toolbar">
+        <select id="filterEpisodeSeries"><option value="">All series</option></select>
+        <select id="filterEpisodeSeason"><option value="">All seasons</option></select>
+        <button class="btn secondary" id="refreshEpisodesBtn">Refresh</button>
+      </div>
+      <div class="item-list" id="episodeList">Loading...</div>
+    </section>
+  </div>
+
+  <!-- VIDEO SOURCES -->
+  <div id="sourcesTab" class="tab-content" hidden>
+    <section class="panel">
+      <h2>Video Source Manager</h2>
+      <p class="sub">Only add video URLs you own or are authorized to stream.</p>
+      <form id="sourceForm">
+        <div class="grid">
+          <div class="field">
+            <label>Source Type *</label>
+            <select id="sourceType"><option value="movie">Movie</option><option value="episode">Episode</option></select>
+          </div>
+          <div class="field"><label>Quality</label><select id="sourceQuality"><option>480p</option><option selected>720p</option><option>1080p</option><option>4K</option></select></div>
+          <div class="field full" id="sourceMovieWrap"><label>Select Movie *</label><select id="sourceMovie"><option value="">Select movie</option></select></div>
+          <div class="field full" id="sourceEpisodeWrap" hidden><label>Select Episode *</label><select id="sourceEpisode"><option value="">Select episode</option></select></div>
+          <div class="field"><label>Provider</label><input id="sourceProvider" value="Direct MP4" required></div>
+          <div class="field full"><label>Playback URL *</label><input id="playbackUrl" type="url" placeholder="https://example.com/video.mp4" required></div>
+          <div class="field full"><label>Official Source URL (optional)</label><input id="officialUrl" type="url"></div>
+          <div class="field full"><label class="checkbox"><input id="sourceActive" type="checkbox"> Activate this source</label></div>
+        </div>
+        <button class="btn" style="margin-top:18px">Add Video Source</button>
+        <div class="notice" id="sourceNotice"></div>
+      </form>
+      <hr>
+      <h2>Existing Video Sources</h2>
+      <div id="sourceList">Loading...</div>
+    </section>
+  </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -216,433 +274,544 @@ textarea{min-height:85px;resize:vertical}
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   let currentUser = null;
-  let movies = [];
-  let sources = [];
+  let movies = [], series = [], seasons = [], episodes = [], sources = [];
 
-  const message = (id, text) => $(id).textContent = text;
-  const nullable = value => value === "" ? null : value;
+  const msg = (id,text) => $(id).textContent = text;
+  const nullable = v => v === "" ? null : v;
+  const num = v => v === "" ? null : Number(v);
+  const slugify = v => v.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const safeURL = value => {
+    if (!value) return true;
+    try { return new URL(value).protocol === "https:"; }
+    catch { return false; }
+  };
 
-  function slugify(value) {
-    return value.toLowerCase().trim()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
+  function fillSelect(id, items, placeholder, labelFn) {
+    const el = $(id), previous = el.value;
+    el.replaceChildren(new Option(placeholder,""));
+    items.forEach(item => el.add(new Option(labelFn(item),item.id)));
+    if (items.some(item => item.id === previous)) el.value = previous;
   }
 
-  $("title").addEventListener("input", () => {
-    if (!$("movieId").value) $("slug").value = slugify($("title").value);
+  // Tabs
+  document.querySelectorAll("[data-tab]").forEach(button => {
+    button.addEventListener("click",() => {
+      document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b===button));
+      document.querySelectorAll(".tab-content").forEach(section=>section.hidden=section.id!==button.dataset.tab);
+    });
   });
 
   async function verifyAdmin(user) {
-    const {data, error} = await client
-      .from("admin_users")
-      .select("user_id")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (error) throw error;
-    if (!data) throw new Error("This account is not registered as an admin.");
-  }
-
-  async function login(email, password) {
-    const {data, error} = await client.auth.signInWithPassword({email, password});
-    if (error) throw error;
-
-    try {
-      await verifyAdmin(data.user);
-      showDashboard(data.user);
-    } catch (err) {
-      await client.auth.signOut();
-      throw err;
-    }
+    const {data,error} = await client.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+    if(error) throw error;
+    if(!data) throw new Error("This account is not registered as an admin.");
   }
 
   function showDashboard(user) {
-    currentUser = user;
-    $("loginBox").style.display = "none";
-    $("dashboard").style.display = "block";
-    $("logoutBtn").hidden = false;
-    $("userEmail").textContent = user.email || "Admin";
+    currentUser=user;
+    $("loginBox").style.display="none";
+    $("dashboard").style.display="block";
+    $("logoutBtn").hidden=false;
+    $("userEmail").textContent=user.email||"Admin";
     refreshAll();
   }
 
-  $("loginForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    message("loginNotice", "Signing in...");
+  $("loginForm").addEventListener("submit",async e=>{
+    e.preventDefault(); msg("loginNotice","Signing in...");
     try {
-      await login($("email").value.trim(), $("password").value);
-      message("loginNotice", "");
-    } catch (err) {
-      message("loginNotice", err.message);
-    }
+      const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+      if(error) throw error;
+      await verifyAdmin(data.user);
+      showDashboard(data.user);
+      msg("loginNotice","");
+    } catch(err){msg("loginNotice",err.message);}
   });
 
-  $("logoutBtn").addEventListener("click", async () => {
-    await client.auth.signOut();
-    location.reload();
-  });
+  $("logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();location.reload();});
 
-  async function restoreSession() {
-    const {data, error} = await client.auth.getSession();
-    if (error) throw error;
-    if (!data.session) return;
-
-    try {
-      await verifyAdmin(data.session.user);
-      showDashboard(data.session.user);
-    } catch (err) {
-      await client.auth.signOut();
-      message("loginNotice", err.message);
+  async function restoreSession(){
+    const {data,error}=await client.auth.getSession();
+    if(error) throw error;
+    if(data.session){
+      try{await verifyAdmin(data.session.user);showDashboard(data.session.user);}
+      catch(err){await client.auth.signOut();msg("loginNotice",err.message);}
     }
   }
 
-  async function refreshAll() {
+  async function refreshAll(){
     await loadMovies();
+    await loadSeries();
+    await loadSeasons();
+    await loadEpisodes();
     await loadSources();
+    refreshSelects();
   }
 
-  async function loadMovies() {
-    const list = $("movieList");
-    list.textContent = "Loading movies...";
+  // MOVIES
+  $("title").addEventListener("input",()=>{if(!$("movieId").value)$("slug").value=slugify($("title").value);});
 
-    const {data, error} = await client
-      .from("movies")
+  async function loadMovies(){
+    $("movieList").textContent="Loading movies...";
+    const {data,error}=await client.from("movies")
       .select("id,title,slug,overview,poster_url,backdrop_url,release_year,language,rating,runtime,trailer_url,status")
-      .order("created_at", {ascending:false});
-
-    if (error) {
-      list.textContent = "Error loading movies: " + error.message;
-      return;
-    }
-
-    movies = data || [];
+      .order("created_at",{ascending:false});
+    if(error){$("movieList").textContent="Error: "+error.message;return;}
+    movies=data||[];
     populateMovieSelect();
     renderMovies();
   }
 
-  function populateMovieSelect() {
-    const select = $("sourceMovie");
-    const selected = select.value;
-    select.replaceChildren(new Option("Select a movie", ""));
-
-    movies.forEach(movie => {
-      select.add(new Option(movie.title, movie.id));
-    });
-
-    if (movies.some(movie => movie.id === selected)) select.value = selected;
+  function populateMovieSelect(){
+    fillSelect("sourceMovie",movies,"Select movie",m=>m.title);
   }
 
-  function renderMovies() {
-    const list = $("movieList");
-    list.replaceChildren();
-
-    const q = $("searchMovies").value.toLowerCase().trim();
-    const filtered = movies.filter(movie =>
-      (movie.title || "").toLowerCase().includes(q)
-    );
-
-    if (!filtered.length) {
-      list.textContent = "No movies found.";
-      return;
-    }
-
-    filtered.forEach(movie => {
-      const card = document.createElement("article");
-      card.className = "movie";
-
-      const poster = document.createElement("img");
-      poster.className = "poster";
-      poster.alt = movie.title + " poster";
-      poster.loading = "lazy";
-      poster.src = movie.poster_url || "";
-      poster.onerror = () => { poster.style.display = "none"; };
-
-      const info = document.createElement("div");
-      info.className = "movie-info";
-
-      const title = document.createElement("h3");
-      title.textContent = movie.title;
-
-      const status = document.createElement("span");
-      status.className = "status " + (movie.status === "published" ? "published" : "");
-      status.textContent = movie.status || "draft";
-
-      const meta = document.createElement("div");
-      meta.className = "meta";
-      meta.textContent = [
-        movie.release_year,
-        movie.language,
-        movie.rating ? "★ " + movie.rating : ""
-      ].filter(Boolean).join(" • ");
-
-      const actions = document.createElement("div");
-      actions.className = "actions";
-
-      const edit = document.createElement("button");
-      edit.className = "btn secondary small";
-      edit.textContent = "Edit";
-      edit.addEventListener("click", () => editMovie(movie));
-
-      const toggle = document.createElement("button");
-      toggle.className = "btn small";
-      toggle.textContent = movie.status === "published" ? "Unpublish" : "Publish";
-      toggle.addEventListener("click", () => toggleMovie(movie));
-
-      const del = document.createElement("button");
-      del.className = "btn danger small";
-      del.textContent = "Delete";
-      del.addEventListener("click", () => deleteMovie(movie));
-
-      actions.append(edit, toggle, del);
-      info.append(title, status, meta, actions);
-      card.append(poster, info);
-      list.append(card);
+  function renderMovies(){
+    const list=$("movieList");list.replaceChildren();
+    const q=$("searchMovies").value.toLowerCase().trim();
+    const filtered=movies.filter(m=>(m.title||"").toLowerCase().includes(q));
+    if(!filtered.length){list.textContent="No movies found.";return;}
+    filtered.forEach(movie=>{
+      const card=document.createElement("article");card.className="movie";
+      if(movie.poster_url){
+        const img=document.createElement("img");img.className="poster";img.src=movie.poster_url;img.alt="";img.loading="lazy";
+        img.onerror=()=>img.style.display="none";card.append(img);
+      }
+      const info=document.createElement("div");info.className="movie-info";
+      const title=document.createElement("h3");title.textContent=movie.title;
+      const status=document.createElement("span");status.className="status "+(movie.status==="published"?"published":"");status.textContent=movie.status||"draft";
+      const meta=document.createElement("div");meta.className="meta";
+      meta.textContent=[movie.release_year,movie.language,movie.rating?"★ "+movie.rating:""].filter(Boolean).join(" • ");
+      const actions=document.createElement("div");actions.className="actions";
+      actions.append(
+        makeButton("Edit","secondary",()=>editMovie(movie)),
+        makeButton(movie.status==="published"?"Unpublish":"Publish","",()=>toggleMovie(movie)),
+        makeButton("Delete","danger",()=>deleteMovie(movie))
+      );
+      info.append(title,status,meta,actions);card.append(info);list.append(card);
     });
   }
 
-  function editMovie(movie) {
-    $("movieId").value = movie.id;
-    $("title").value = movie.title || "";
-    $("slug").value = movie.slug || "";
-    $("overview").value = movie.overview || "";
-    $("poster").value = movie.poster_url || "";
-    $("backdrop").value = movie.backdrop_url || "";
-    $("year").value = movie.release_year ?? "";
-    $("language").value = movie.language || "";
-    $("rating").value = movie.rating ?? "";
-    $("runtime").value = movie.runtime ?? "";
-    $("trailer").value = movie.trailer_url || "";
-    $("status").value = movie.status || "draft";
-
-    $("movieFormTitle").textContent = "Edit Movie";
-    $("saveMovieBtn").textContent = "Update Movie";
-    $("cancelEditBtn").hidden = false;
-    message("movieNotice", "Editing " + movie.title);
-    window.scrollTo({top:0, behavior:"smooth"});
+  function makeButton(text,style,fn){
+    const b=document.createElement("button");b.className="btn small "+style;b.textContent=text;b.addEventListener("click",fn);return b;
   }
 
-  function resetMovieForm() {
-    $("movieForm").reset();
-    $("movieId").value = "";
-    $("movieFormTitle").textContent = "Add New Movie";
-    $("saveMovieBtn").textContent = "Save Movie";
-    $("cancelEditBtn").hidden = true;
-    message("movieNotice", "");
+  function editMovie(m){
+    $("movieId").value=m.id;$("title").value=m.title||"";$("slug").value=m.slug||"";
+    $("overview").value=m.overview||"";$("poster").value=m.poster_url||"";
+    $("backdrop").value=m.backdrop_url||"";$("year").value=m.release_year??"";
+    $("language").value=m.language||"";$("rating").value=m.rating??"";
+    $("runtime").value=m.runtime??"";$("trailer").value=m.trailer_url||"";
+    $("status").value=m.status||"draft";
+    $("movieFormTitle").textContent="Edit Movie";$("saveMovieBtn").textContent="Update Movie";
+    $("cancelEditBtn").hidden=false;msg("movieNotice","Editing "+m.title);
+    window.scrollTo({top:0,behavior:"smooth"});
   }
 
-  $("cancelEditBtn").addEventListener("click", resetMovieForm);
+  function resetMovie(){
+    $("movieForm").reset();$("movieId").value="";
+    $("movieFormTitle").textContent="Add New Movie";$("saveMovieBtn").textContent="Save Movie";
+    $("cancelEditBtn").hidden=true;msg("movieNotice","");
+  }
+  $("cancelEditBtn").addEventListener("click",resetMovie);
 
-  $("movieForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    if (!currentUser) return;
-
-    const id = $("movieId").value;
-    const record = {
-      title: $("title").value.trim(),
-      slug: slugify($("slug").value),
-      overview: nullable($("overview").value.trim()),
-      poster_url: nullable($("poster").value.trim()),
-      backdrop_url: nullable($("backdrop").value.trim()),
-      release_year: nullable($("year").value) ? Number($("year").value) : null,
-      language: nullable($("language").value.trim()),
-      rating: nullable($("rating").value) ? Number($("rating").value) : null,
-      runtime: nullable($("runtime").value) ? Number($("runtime").value) : null,
-      trailer_url: nullable($("trailer").value.trim()),
-      status: $("status").value
+  $("movieForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const id=$("movieId").value;
+    const record={
+      title:$("title").value.trim(),slug:slugify($("slug").value),
+      overview:nullable($("overview").value.trim()),poster_url:nullable($("poster").value.trim()),
+      backdrop_url:nullable($("backdrop").value.trim()),release_year:num($("year").value),
+      language:nullable($("language").value.trim()),rating:num($("rating").value),
+      runtime:num($("runtime").value),trailer_url:nullable($("trailer").value.trim()),status:$("status").value
     };
-
-    if (!record.slug) {
-      message("movieNotice", "Please enter a valid title and slug.");
-      return;
-    }
-
-    $("saveMovieBtn").disabled = true;
-    message("movieNotice", "Saving movie...");
-
-    const result = id
-      ? await client.from("movies").update(record).eq("id", id)
-      : await client.from("movies").insert(record);
-
-    $("saveMovieBtn").disabled = false;
-
-    if (result.error) {
-      message("movieNotice", "Error: " + result.error.message);
-      return;
-    }
-
-    message("movieNotice", "Movie saved successfully!");
-    resetMovieForm();
-    await loadMovies();
+    if(!record.slug){msg("movieNotice","Please enter a valid title and slug.");return;}
+    $("saveMovieBtn").disabled=true;msg("movieNotice","Saving...");
+    const result=id?await client.from("movies").update(record).eq("id",id):await client.from("movies").insert(record);
+    $("saveMovieBtn").disabled=false;
+    if(result.error){msg("movieNotice",result.error.message);return;}
+    resetMovie();msg("movieNotice","Movie saved successfully.");await loadMovies();
   });
 
-  async function toggleMovie(movie) {
-    const next = movie.status === "published" ? "draft" : "published";
-    const {error} = await client.from("movies")
-      .update({status:next}).eq("id", movie.id);
-
-    if (error) {
-      message("movieNotice", error.message);
-      return;
-    }
-
-    message("movieNotice", movie.title + " is now " + next + ".");
-    await loadMovies();
+  async function toggleMovie(m){
+    const next=m.status==="published"?"draft":"published";
+    const {error}=await client.from("movies").update({status:next}).eq("id",m.id);
+    if(error){msg("movieNotice",error.message);return;}
+    msg("movieNotice",m.title+" is now "+next+".");await loadMovies();
   }
 
-  async function deleteMovie(movie) {
-    if (!confirm("Delete " + movie.title + "? This cannot be undone.")) return;
-
-    const {error} = await client.from("movies").delete().eq("id", movie.id);
-
-    if (error) {
-      message("movieNotice", "Delete failed: " + error.message);
-      return;
-    }
-
-    message("movieNotice", "Movie deleted.");
-    await refreshAll();
+  async function deleteMovie(m){
+    if(!confirm("Delete "+m.title+"?"))return;
+    const {error}=await client.from("movies").delete().eq("id",m.id);
+    if(error){msg("movieNotice",error.message);return;}
+    msg("movieNotice","Movie deleted.");await refreshAll();
   }
 
-  async function loadSources() {
-    const list = $("sourceList");
-    list.textContent = "Loading sources...";
+  // SERIES
+  $("seriesTitle").addEventListener("input",()=>{if(!$("seriesId").value)$("seriesSlug").value=slugify($("seriesTitle").value);});
 
-    const {data, error} = await client
-      .from("video_sources")
-      .select("id,movie_id,provider,playback_url,source_url,quality,is_active")
-      .order("id", {ascending:false});
-
-    if (error) {
-      list.textContent = "Could not load sources: " + error.message;
-      return;
-    }
-
-    sources = data || [];
-    renderSources();
+  async function loadSeries(){
+    $("seriesList").textContent="Loading series...";
+    const {data,error}=await client.from("series")
+      .select("id,title,slug,overview,poster_url,backdrop_url,release_year,language,rating,tmdb_id,status")
+      .order("created_at",{ascending:false});
+    if(error){$("seriesList").textContent="Error: "+error.message;return;}
+    series=data||[];renderSeries();refreshSelects();
   }
 
-  function renderSources() {
-    const list = $("sourceList");
-    list.replaceChildren();
-
-    if (!sources.length) {
-      list.textContent = "No video sources found.";
-      return;
-    }
-
-    sources.forEach(source => {
-      const movie = movies.find(m => m.id === source.movie_id);
-      const item = document.createElement("div");
-      item.className = "source-item";
-
-      const heading = document.createElement("h3");
-      heading.textContent = movie ? movie.title : "Unknown movie";
-
-      const meta = document.createElement("div");
-      meta.className = "meta";
-      meta.textContent = source.provider + " • " + source.quality + " • " +
-        (source.is_active ? "Active" : "Inactive");
-
-      const url = document.createElement("div");
-      url.className = "source-url";
-      url.textContent = source.playback_url;
-
-      const actions = document.createElement("div");
-      actions.className = "actions";
-
-      const toggle = document.createElement("button");
-      toggle.className = "btn secondary small";
-      toggle.textContent = source.is_active ? "Deactivate" : "Activate";
-      toggle.addEventListener("click", () => toggleSource(source));
-
-      const del = document.createElement("button");
-      del.className = "btn danger small";
-      del.textContent = "Delete Source";
-      del.addEventListener("click", () => deleteSource(source));
-
-      actions.append(toggle, del);
-      item.append(heading, meta, url, actions);
-      list.append(item);
+  function renderSeries(){
+    const list=$("seriesList");list.replaceChildren();
+    const q=$("searchSeries").value.toLowerCase().trim();
+    const filtered=series.filter(s=>(s.title||"").toLowerCase().includes(q));
+    if(!filtered.length){list.textContent="No series found.";return;}
+    filtered.forEach(s=>{
+      const card=document.createElement("article");card.className="record";
+      if(s.poster_url){const img=document.createElement("img");img.className="poster";img.src=s.poster_url;img.alt="";img.onerror=()=>img.style.display="none";card.append(img);}
+      const info=document.createElement("div");info.className="movie-info";
+      const title=document.createElement("h3");title.textContent=s.title;
+      const status=document.createElement("span");status.className="status "+(s.status==="published"?"published":"");status.textContent=s.status||"draft";
+      const meta=document.createElement("div");meta.className="meta";meta.textContent=[s.release_year,s.language,s.rating?"★ "+s.rating:""].filter(Boolean).join(" • ");
+      const actions=document.createElement("div");actions.className="actions";
+      actions.append(
+        makeButton("Edit","secondary",()=>editSeries(s)),
+        makeButton(s.status==="published"?"Unpublish":"Publish","",()=>toggleSeries(s)),
+        makeButton("Delete","danger",()=>deleteSeries(s))
+      );
+      info.append(title,status,meta,actions);card.append(info);list.append(card);
     });
   }
 
-  $("sourceForm").addEventListener("submit", async event => {
-    event.preventDefault();
+  function editSeries(s){
+    $("seriesId").value=s.id;$("seriesTitle").value=s.title||"";$("seriesSlug").value=s.slug||"";
+    $("seriesOverview").value=s.overview||"";$("seriesPoster").value=s.poster_url||"";
+    $("seriesBackdrop").value=s.backdrop_url||"";$("seriesYear").value=s.release_year??"";
+    $("seriesLanguage").value=s.language||"";$("seriesRating").value=s.rating??"";
+    $("seriesTmdb").value=s.tmdb_id??"";$("seriesStatus").value=s.status||"draft";
+    $("seriesFormTitle").textContent="Edit Series";$("saveSeriesBtn").textContent="Update Series";
+    $("cancelSeriesBtn").hidden=false;msg("seriesNotice","Editing "+s.title);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
 
-    try {
-      const movieId = $("sourceMovie").value;
-      const playback = $("playbackUrl").value.trim();
-      const official = $("officialUrl").value.trim();
+  function resetSeries(){
+    $("seriesForm").reset();$("seriesId").value="";
+    $("seriesFormTitle").textContent="Add New Series";$("saveSeriesBtn").textContent="Save Series";
+    $("cancelSeriesBtn").hidden=true;msg("seriesNotice","");
+  }
+  $("cancelSeriesBtn").addEventListener("click",resetSeries);
 
-      if (!movieId) throw new Error("Select a movie.");
+  $("seriesForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const id=$("seriesId").value;
+    const record={
+      title:$("seriesTitle").value.trim(),slug:slugify($("seriesSlug").value),
+      overview:nullable($("seriesOverview").value.trim()),poster_url:nullable($("seriesPoster").value.trim()),
+      backdrop_url:nullable($("seriesBackdrop").value.trim()),release_year:num($("seriesYear").value),
+      language:nullable($("seriesLanguage").value.trim()),rating:num($("seriesRating").value),
+      tmdb_id:num($("seriesTmdb").value),status:$("seriesStatus").value
+    };
+    if(!record.slug){msg("seriesNotice","Please enter a valid title and slug.");return;}
+    $("saveSeriesBtn").disabled=true;msg("seriesNotice","Saving series...");
+    const result=id?await client.from("series").update(record).eq("id",id):await client.from("series").insert(record);
+    $("saveSeriesBtn").disabled=false;
+    if(result.error){msg("seriesNotice",result.error.message);return;}
+    resetSeries();msg("seriesNotice","Series saved successfully.");
+    await loadSeries();refreshSelects();
+  });
 
-      const playbackURL = new URL(playback);
-      if (playbackURL.protocol !== "https:") {
-        throw new Error("Playback URL must use HTTPS.");
-      }
+  async function toggleSeries(s){
+    const next=s.status==="published"?"draft":"published";
+    const {error}=await client.from("series").update({status:next}).eq("id",s.id);
+    if(error){msg("seriesNotice",error.message);return;}
+    msg("seriesNotice",s.title+" is now "+next+".");await loadSeries();
+  }
 
-      if (official && new URL(official).protocol !== "https:") {
-        throw new Error("Official source URL must use HTTPS.");
-      }
+  async function deleteSeries(s){
+    if(!confirm("Delete "+s.title+"? Delete its seasons and episodes first if your database does not cascade deletes."))return;
+    const {error}=await client.from("series").delete().eq("id",s.id);
+    if(error){msg("seriesNotice","Delete failed: "+error.message);return;}
+    msg("seriesNotice","Series deleted.");await refreshAll();
+  }
 
-      const record = {
-        movie_id:movieId,
+  // SEASONS
+  async function loadSeasons(){
+    $("seasonList").textContent="Loading seasons...";
+    const {data,error}=await client.from("seasons")
+      .select("id,series_id,season_number,title,overview,poster_url")
+      .order("season_number",{ascending:true});
+    if(error){$("seasonList").textContent="Error: "+error.message;return;}
+    seasons=data||[];renderSeasons();refreshSelects();
+  }
+
+  function renderSeasons(){
+    const list=$("seasonList");list.replaceChildren();
+    const filter=$("filterSeasonSeries").value;
+    const rows=seasons.filter(s=>!filter||s.series_id===filter);
+    if(!rows.length){list.textContent="No seasons found.";return;}
+    rows.forEach(s=>{
+      const parent=series.find(x=>x.id===s.series_id);
+      const item=document.createElement("div");item.className="record";
+      const info=document.createElement("div");info.className="movie-info";
+      const title=document.createElement("h3");title.textContent=(parent?parent.title:"Unknown series")+" — Season "+s.season_number;
+      const meta=document.createElement("div");meta.className="meta";meta.textContent=s.title||"No season title";
+      const actions=document.createElement("div");actions.className="actions";
+      actions.append(makeButton("Edit","secondary",()=>editSeason(s)),makeButton("Delete","danger",()=>deleteSeason(s)));
+      info.append(title,meta,actions);item.append(info);list.append(item);
+    });
+  }
+
+  function editSeason(s){
+    $("seasonId").value=s.id;$("seasonSeries").value=s.series_id;
+    $("seasonNumber").value=s.season_number;$("seasonTitle").value=s.title||"";
+    $("seasonOverview").value=s.overview||"";$("seasonPoster").value=s.poster_url||"";
+    $("seasonFormTitle").textContent="Edit Season";$("saveSeasonBtn").textContent="Update Season";
+    $("cancelSeasonBtn").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function resetSeason(){
+    $("seasonForm").reset();$("seasonId").value="";
+    $("seasonFormTitle").textContent="Add Season";$("saveSeasonBtn").textContent="Save Season";
+    $("cancelSeasonBtn").hidden=true;msg("seasonNotice","");
+  }
+  $("cancelSeasonBtn").addEventListener("click",resetSeason);
+
+  $("seasonForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const id=$("seasonId").value;
+    const record={
+      series_id:$("seasonSeries").value,season_number:num($("seasonNumber").value),
+      title:nullable($("seasonTitle").value.trim()),overview:nullable($("seasonOverview").value.trim()),
+      poster_url:nullable($("seasonPoster").value.trim())
+    };
+    if(!record.series_id){msg("seasonNotice","Select a series.");return;}
+    $("saveSeasonBtn").disabled=true;msg("seasonNotice","Saving season...");
+    const result=id?await client.from("seasons").update(record).eq("id",id):await client.from("seasons").insert(record);
+    $("saveSeasonBtn").disabled=false;
+    if(result.error){msg("seasonNotice",result.error.message);return;}
+    resetSeason();msg("seasonNotice","Season saved successfully.");await loadSeasons();await loadEpisodes();
+  });
+
+  async function deleteSeason(s){
+    if(!confirm("Delete this season? Delete its episodes first if your database does not cascade deletes."))return;
+    const {error}=await client.from("seasons").delete().eq("id",s.id);
+    if(error){msg("seasonNotice",error.message);return;}
+    msg("seasonNotice","Season deleted.");await loadSeasons();await loadEpisodes();
+  }
+
+  // EPISODES
+  function seasonOptionsForSeries(seriesId,selectId){
+    const rows=seasons.filter(s=>s.series_id===seriesId);
+    fillSelect(selectId,rows,"Select season",s=>"Season "+s.season_number+(s.title?" — "+s.title:""));
+  }
+
+  $("episodeSeries").addEventListener("change",()=>{
+    seasonOptionsForSeries($("episodeSeries").value,"episodeSeason");
+  });
+
+  async function loadEpisodes(){
+    $("episodeList").textContent="Loading episodes...";
+    const {data,error}=await client.from("episodes")
+      .select("id,season_id,episode_number,title,overview,still_url,runtime")
+      .order("episode_number",{ascending:true});
+    if(error){$("episodeList").textContent="Error: "+error.message;return;}
+    episodes=data||[];renderEpisodes();refreshSelects();
+  }
+
+  function renderEpisodes(){
+    const list=$("episodeList");list.replaceChildren();
+    const seriesFilter=$("filterEpisodeSeries").value;
+    const seasonFilter=$("filterEpisodeSeason").value;
+    const rows=episodes.filter(ep=>{
+      const season=seasons.find(s=>s.id===ep.season_id);
+      return season&&(!seriesFilter||season.series_id===seriesFilter)&&(!seasonFilter||ep.season_id===seasonFilter);
+    });
+    if(!rows.length){list.textContent="No episodes found.";return;}
+    rows.forEach(ep=>{
+      const season=seasons.find(s=>s.id===ep.season_id);
+      const parent=season?series.find(s=>s.id===season.series_id):null;
+      const item=document.createElement("div");item.className="record";
+      if(ep.still_url){const img=document.createElement("img");img.className="poster";img.src=ep.still_url;img.alt="";img.onerror=()=>img.style.display="none";item.append(img);}
+      const info=document.createElement("div");info.className="movie-info";
+      const title=document.createElement("h3");title.textContent="E"+ep.episode_number+" — "+ep.title;
+      const meta=document.createElement("div");meta.className="meta";
+      meta.textContent=(parent?parent.title:"Series")+" • Season "+(season?season.season_number:"?")+" • "+(ep.runtime?ep.runtime+" min":"Runtime not set");
+      const actions=document.createElement("div");actions.className="actions";
+      actions.append(makeButton("Edit","secondary",()=>editEpisode(ep)),makeButton("Delete","danger",()=>deleteEpisode(ep)));
+      info.append(title,meta,actions);item.append(info);list.append(item);
+    });
+  }
+
+  function editEpisode(ep){
+    const season=seasons.find(s=>s.id===ep.season_id);
+    $("episodeId").value=ep.id;
+    $("episodeSeries").value=season?season.series_id:"";
+    seasonOptionsForSeries($("episodeSeries").value,"episodeSeason");
+    $("episodeSeason").value=ep.season_id;
+    $("episodeNumber").value=ep.episode_number;$("episodeTitle").value=ep.title||"";
+    $("episodeOverview").value=ep.overview||"";$("episodeStill").value=ep.still_url||"";
+    $("episodeRuntime").value=ep.runtime??"";
+    $("episodeFormTitle").textContent="Edit Episode";$("saveEpisodeBtn").textContent="Update Episode";
+    $("cancelEpisodeBtn").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function resetEpisode(){
+    $("episodeForm").reset();$("episodeId").value="";
+    $("episodeSeason").replaceChildren(new Option("Select season",""));
+    $("episodeFormTitle").textContent="Add Episode";$("saveEpisodeBtn").textContent="Save Episode";
+    $("cancelEpisodeBtn").hidden=true;msg("episodeNotice","");
+  }
+  $("cancelEpisodeBtn").addEventListener("click",resetEpisode);
+
+  $("episodeForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const id=$("episodeId").value;
+    const record={
+      season_id:$("episodeSeason").value,episode_number:num($("episodeNumber").value),
+      title:$("episodeTitle").value.trim(),overview:nullable($("episodeOverview").value.trim()),
+      still_url:nullable($("episodeStill").value.trim()),runtime:num($("episodeRuntime").value)
+    };
+    if(!record.season_id){msg("episodeNotice","Select a season.");return;}
+    $("saveEpisodeBtn").disabled=true;msg("episodeNotice","Saving episode...");
+    const result=id?await client.from("episodes").update(record).eq("id",id):await client.from("episodes").insert(record);
+    $("saveEpisodeBtn").disabled=false;
+    if(result.error){msg("episodeNotice",result.error.message);return;}
+    resetEpisode();msg("episodeNotice","Episode saved successfully.");await loadEpisodes();
+  });
+
+  async function deleteEpisode(ep){
+    if(!confirm("Delete episode "+ep.title+"?"))return;
+    const {error}=await client.from("episodes").delete().eq("id",ep.id);
+    if(error){msg("episodeNotice",error.message);return;}
+    msg("episodeNotice","Episode deleted.");await loadEpisodes();await loadSources();
+  }
+
+  // SELECT MENUS
+  function refreshSelects(){
+    fillSelect("seasonSeries",series,"Select series",s=>s.title);
+    fillSelect("filterSeasonSeries",series,"All series",s=>s.title);
+    fillSelect("episodeSeries",series,"Select series",s=>s.title);
+    fillSelect("filterEpisodeSeries",series,"All series",s=>s.title);
+    fillSelect("sourceMovie",movies,"Select movie",m=>m.title);
+
+    const episodeLabels=episodes.map(ep=>{
+      const season=seasons.find(s=>s.id===ep.season_id);
+      const parent=season?series.find(s=>s.id===season.series_id):null;
+      return {...ep,label:(parent?parent.title:"Series")+" • S"+(season?season.season_number:"?")+" • E"+ep.episode_number+" "+ep.title};
+    });
+    fillSelect("sourceEpisode",episodeLabels,"Select episode",ep=>ep.label);
+
+    const selectedSeries=$("episodeSeries").value;
+    seasonOptionsForSeries(selectedSeries,"episodeSeason");
+
+    const filterSeries=$("filterEpisodeSeries").value;
+    const filterSeasons=seasons.filter(s=>!filterSeries||s.series_id===filterSeries);
+    fillSelect("filterEpisodeSeason",filterSeasons,"All seasons",s=>{
+      const parent=series.find(x=>x.id===s.series_id);
+      return (parent?parent.title+" • ":"")+"Season "+s.season_number;
+    });
+  }
+
+  $("filterSeasonSeries").addEventListener("change",renderSeasons);
+  $("filterEpisodeSeries").addEventListener("change",()=>{
+    const rows=seasons.filter(s=>!$("filterEpisodeSeries").value||s.series_id===$("filterEpisodeSeries").value);
+    fillSelect("filterEpisodeSeason",rows,"All seasons",s=>"Season "+s.season_number);
+    renderEpisodes();
+  });
+  $("filterEpisodeSeason").addEventListener("change",renderEpisodes);
+
+  // VIDEO SOURCES
+  $("sourceType").addEventListener("change",()=>{
+    const isMovie=$("sourceType").value==="movie";
+    $("sourceMovieWrap").hidden=!isMovie;
+    $("sourceEpisodeWrap").hidden=isMovie;
+  });
+
+  async function loadSources(){
+    $("sourceList").textContent="Loading sources...";
+    const {data,error}=await client.from("video_sources")
+      .select("id,movie_id,episode_id,provider,playback_url,source_url,quality,is_active")
+      .order("id",{ascending:false});
+    if(error){$("sourceList").textContent="Could not load sources: "+error.message;return;}
+    sources=data||[];renderSources();
+  }
+
+  function sourceName(source){
+    if(source.movie_id){
+      const m=movies.find(x=>x.id===source.movie_id);
+      return m?m.title:"Unknown movie";
+    }
+    if(source.episode_id){
+      const ep=episodes.find(x=>x.id===source.episode_id);
+      const season=ep?seasons.find(x=>x.id===ep.season_id):null;
+      const parent=season?series.find(x=>x.id===season.series_id):null;
+      return (parent?parent.title:"Series")+" • S"+(season?season.season_number:"?")+" E"+(ep?ep.episode_number:"?");
+    }
+    return "Unassigned source";
+  }
+
+  function renderSources(){
+    const list=$("sourceList");list.replaceChildren();
+    if(!sources.length){list.textContent="No video sources found.";return;}
+    sources.forEach(source=>{
+      const item=document.createElement("div");item.className="source-item";
+      const heading=document.createElement("h3");heading.textContent=sourceName(source);
+      const meta=document.createElement("div");meta.className="meta";
+      meta.textContent=(source.provider||"Provider")+" • "+(source.quality||"Quality")+" • "+(source.is_active?"Active":"Inactive");
+      const url=document.createElement("div");url.className="source-url";url.textContent=source.playback_url||"No playback URL";
+      const actions=document.createElement("div");actions.className="actions";
+      actions.append(makeButton(source.is_active?"Deactivate":"Activate","secondary",()=>toggleSource(source)),makeButton("Delete Source","danger",()=>deleteSource(source)));
+      item.append(heading,meta,url,actions);list.append(item);
+    });
+  }
+
+  $("sourceForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    try{
+      const playback=$("playbackUrl").value.trim();
+      const official=$("officialUrl").value.trim();
+      if(!safeURL(playback))throw new Error("Playback URL must be a valid HTTPS URL.");
+      if(!safeURL(official))throw new Error("Official source URL must be a valid HTTPS URL.");
+
+      const record={
+        movie_id:$("sourceType").value==="movie"?$("sourceMovie").value||null:null,
+        episode_id:$("sourceType").value==="episode"?$("sourceEpisode").value||null:null,
         provider:$("sourceProvider").value.trim(),
         quality:$("sourceQuality").value,
         playback_url:playback,
-        source_url:official || null,
+        source_url:official||null,
         is_active:$("sourceActive").checked
       };
-
-      const {error} = await client.from("video_sources").insert(record);
-      if (error) throw error;
-
-      message("sourceNotice", "Video source added successfully!");
-      $("sourceForm").reset();
-      $("sourceProvider").value = "Direct MP4";
-      await loadSources();
-
-    } catch (err) {
-      message("sourceNotice", err.message);
-    }
+      if(!record.movie_id&&!record.episode_id)throw new Error("Select a movie or episode.");
+      const {error}=await client.from("video_sources").insert(record);
+      if(error)throw error;
+      msg("sourceNotice","Video source added successfully.");
+      $("sourceForm").reset();$("sourceProvider").value="Direct MP4";
+      $("sourceType").dispatchEvent(new Event("change"));await loadSources();
+    }catch(err){msg("sourceNotice",err.message);}
   });
 
-  async function toggleSource(source) {
-    const {error} = await client.from("video_sources")
-      .update({is_active:!source.is_active})
-      .eq("id", source.id);
-
-    if (error) {
-      message("sourceNotice", error.message);
-      return;
-    }
-
-    message("sourceNotice", "Source status updated.");
-    await loadSources();
+  async function toggleSource(source){
+    const {error}=await client.from("video_sources").update({is_active:!source.is_active}).eq("id",source.id);
+    if(error){msg("sourceNotice",error.message);return;}
+    msg("sourceNotice","Source status updated.");await loadSources();
   }
 
-  async function deleteSource(source) {
-    if (!confirm("Delete this video source?")) return;
-
-    const {error} = await client.from("video_sources")
-      .delete().eq("id", source.id);
-
-    if (error) {
-      message("sourceNotice", error.message);
-      return;
-    }
-
-    message("sourceNotice", "Video source deleted.");
-    await loadSources();
+  async function deleteSource(source){
+    if(!confirm("Delete this video source?"))return;
+    const {error}=await client.from("video_sources").delete().eq("id",source.id);
+    if(error){msg("sourceNotice",error.message);return;}
+    msg("sourceNotice","Video source deleted.");await loadSources();
   }
 
-  $("searchMovies").addEventListener("input", renderMovies);
-  $("refreshMoviesBtn").addEventListener("click", refreshAll);
+  // SEARCH + REFRESH
+  $("searchMovies").addEventListener("input",renderMovies);
+  $("searchSeries").addEventListener("input",renderSeries);
+  $("refreshMoviesBtn").addEventListener("click",refreshAll);
+  $("refreshSeriesBtn").addEventListener("click",refreshAll);
+  $("refreshSeasonsBtn").addEventListener("click",refreshAll);
+  $("refreshEpisodesBtn").addEventListener("click",refreshAll);
 
-  client.auth.onAuthStateChange((event) => {
-    if (event === "SIGNED_OUT") location.reload();
-  });
-
-  restoreSession().catch(err => message("loginNotice", err.message));
+  $("sourceType").dispatchEvent(new Event("change"));
+  client.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")location.reload();});
+  restoreSession().catch(err=>msg("loginNotice",err.message));
 })();
 </script>
 </body>
