@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>Movie Details | CineVerse</title>
+<meta name="description" content="Explore movie details, ratings and information on CineVerse.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#080808;
+ --purple:#8b5cf6;
+ --muted:#aaa;
+}
+
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Inter,Arial,sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+
+header{
+ height:72px;
+ padding:0 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#080808ee;
+ border-bottom:1px solid #ffffff15;
+ position:relative;
+ z-index:10;
+}
+
+.logo{
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+
+.logo span{color:var(--purple)}
+
+.back{
+ background:#ffffff15;
+ border:1px solid #ffffff25;
+ color:white;
+ padding:10px 16px;
+ border-radius:7px;
+ cursor:pointer;
+}
+
+.hero{
+ min-height:550px;
+ padding:70px 7%;
+ display:flex;
+ align-items:center;
+ position:relative;
+ background:#14111e;
+ background-position:center;
+ background-size:cover;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,#080808 5%,#080808dc 45%,#08080865),
+ linear-gradient(0deg,#080808,transparent 70%);
+}
+
+.content{
+ position:relative;
+ z-index:2;
+ max-width:650px;
+}
+
+.tag{
+ color:#c4a7ff;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:3px;
+}
+
+h1{
+ font-size:clamp(40px,7vw,72px);
+ line-height:1.08;
+ margin:20px 0;
+ letter-spacing:-2px;
+}
+
+.meta{
+ color:#c4a7ff;
+ font-size:14px;
+ margin-bottom:22px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:13px;
+}
+
+.overview{
+ color:#ccc;
+ font-size:15px;
+ line-height:1.9;
+ max-width:560px;
+}
+
+.buttons{
+ display:flex;
+ gap:12px;
+ margin-top:30px;
+ flex-wrap:wrap;
+}
+
+.btn{
+ background:var(--purple);
+ border:0;
+ padding:14px 22px;
+ border-radius:7px;
+ color:white;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.secondary{
+ background:#ffffff18;
+ border:1px solid #ffffff40;
+}
+
+.section{
+ padding:45px 7%;
+}
+
+.section h2{
+ font-size:23px;
+ margin-bottom:18px;
+}
+
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+
+.info-card{
+ background:#151515;
+ border:1px solid #ffffff12;
+ border-radius:10px;
+ padding:22px;
+}
+
+.info-card small{
+ color:#999;
+ display:block;
+ margin-bottom:10px;
+}
+
+.info-card strong{
+ font-size:18px;
+}
+
+.poster{
+ width:180px;
+ height:260px;
+ object-fit:cover;
+ border-radius:10px;
+}
+
+.details-layout{
+ display:flex;
+ align-items:flex-start;
+ gap:30px;
+}
+
+.description{
+ color:#aaa;
+ line-height:1.9;
+ font-size:14px;
+}
+
+.status{
+ text-align:center;
+ padding:120px 20px;
+ color:#aaa;
+}
+
+footer{
+ border-top:1px solid #222;
+ padding:30px 7%;
+ color:#888;
+ font-size:13px;
+ line-height:2;
+}
+
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#242424;
+ padding:13px 20px;
+ border-radius:8px;
+ display:none;
+ z-index:20;
+}
+
+@media(max-width:600px){
+ header{padding:0 5%;height:65px}
+ .logo{font-size:21px}
+ .hero{min-height:550px;padding:65px 6%}
+ .section{padding:32px 6%}
+ .details-layout{flex-direction:column}
+ .info-grid{grid-template-columns:1fr}
+ .poster{width:145px;height:215px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a class="logo" href="index.html">CINE<span>VERSE</span></a>
+ <button class="back" onclick="history.back()">← Back</button>
+</header>
+
+<div id="loading" class="status">
+ Loading movie details...
+</div>
+
+<main id="movieContent" style="display:none">
+
+<section class="hero" id="hero">
+ <div class="content">
+  <div class="tag">CINEVERSE MOVIE EXPERIENCE</div>
+
+  <h1 id="title">Movie Title</h1>
+
+  <div class="meta">
+   <span id="year"></span>
+   <span id="language"></span>
+   <span id="rating"></span>
+  </div>
+
+  <p class="overview" id="overview"></p>
+
+  <div class="buttons">
+   <button class="btn" onclick="showMessage('Authorized video source is not available yet.')">
+    ▶ Watch Now
+   </button>
+
+   <button class="btn secondary" id="saveButton">
+    + My List
+   </button>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <h2>Movie Information</h2>
+
+ <div class="details-layout">
+  <img id="poster" class="poster" alt="Movie poster" style="display:none">
+
+  <div style="flex:1">
+   <p class="description" id="description"></p>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <h2>Movie Overview</h2>
+
+ <div class="info-grid">
+  <div class="info-card">
+   <small>Release Year</small>
+   <strong id="infoYear">—</strong>
+  </div>
+
+  <div class="info-card">
+   <small>Language</small>
+   <strong id="infoLanguage">—</strong>
+  </div>
+
+  <div class="info-card">
+   <small>Rating</small>
+   <strong id="infoRating">—</strong>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <strong class="logo">CINE<span style="color:#8b5cf6">VERSE</span></strong>
+ <p>Every Story. One Universe.</p>
+ <p>Streaming is available only for authorized content.</p>
+ <p>© 2026 CineVerse. All rights reserved.</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+
+<script>
+const client = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
+
+let currentMovie = null;
+
+let watchlist = JSON.parse(
+ localStorage.getItem("cineverse-list") || "[]"
+);
+
+function safeImageURL(value){
+ try{
+  const url = new URL(value);
+  return ["https:","http:"].includes(url.protocol) ? url.href : "";
+ }catch{
+  return "";
+ }
+}
+
+async function loadMovie(){
+
+ const params = new URLSearchParams(location.search);
+ const id = params.get("id");
+
+ if(!id){
+  showError("No movie selected. Please return to CineVerse.");
+  return;
+ }
+
+ const {data,error} = await client
+  .from("movies")
+  .select("id,title,overview,poster_url,backdrop_url,release_year,language,rating")
+  .eq("id",id)
+  .maybeSingle();
+
+ if(error){
+  console.error(error);
+  showError("Unable to load movie details.");
+  return;
+ }
+
+ if(!data){
+  showError("Movie not found.");
+  return;
+ }
+
+ currentMovie = data;
+ displayMovie(data);
+}
+
+function displayMovie(movie){
+
+ document.getElementById("loading").style.display="none";
+ document.getElementById("movieContent").style.display="block";
+
+ document.title = movie.title + " | CineVerse";
+
+ document.getElementById("title").textContent=movie.title;
+ document.getElementById("year").textContent=movie.release_year || "Year unknown";
+ document.getElementById("language").textContent=movie.language || "Unknown language";
+ document.getElementById("rating").textContent=
+  movie.rating != null ? "★ "+movie.rating : "Not rated";
+
+ document.getElementById("overview").textContent=
+  movie.overview || "No description available.";
+
+ document.getElementById("description").textContent=
+  movie.overview || "No description available.";
+
+ document.getElementById("infoYear").textContent=
+  movie.release_year || "—";
+
+ document.getElementById("infoLanguage").textContent=
+  movie.language || "—";
+
+ document.getElementById("infoRating").textContent=
+  movie.rating != null ? "★ "+movie.rating : "—";
+
+ const backdrop=safeImageURL(movie.backdrop_url);
+ const poster=safeImageURL(movie.poster_url);
+
+ if(backdrop){
+  document.getElementById("hero").style.backgroundImage=
+   `url("${backdrop}")`;
+ }
+
+ if(poster){
+  const image=document.getElementById("poster");
+  image.src=poster;
+  image.style.display="block";
+ }
+
+ updateSaveButton();
+}
+
+function updateSaveButton(){
+
+ const button=document.getElementById("saveButton");
+
+ button.textContent=watchlist.includes(currentMovie.id)
+  ? "✓ Saved to My List"
+  : "+ My List";
+
+ button.onclick=toggleWatchlist;
+}
+
+function toggleWatchlist(){
+
+ if(!currentMovie)return;
+
+ watchlist=watchlist.includes(currentMovie.id)
+  ? watchlist.filter(id=>id!==currentMovie.id)
+  : [...watchlist,currentMovie.id];
+
+ localStorage.setItem("cineverse-list",JSON.stringify(watchlist));
+
+ updateSaveButton();
+
+ showMessage("Watchlist updated!");
+}
+
+function showError(message){
+
+ document.getElementById("loading").textContent=message;
+
+ const button=document.createElement("a");
+ button.href="index.html";
+ button.textContent="← Back to CineVerse";
+ button.style.display="inline-block";
+ button.style.marginTop="20px";
+ button.style.color="#a78bfa";
+
+ document.getElementById("loading").appendChild(button);
+}
+
+function showMessage(message){
+
+ const toast=document.getElementById("toast");
+
+ toast.textContent=message;
+ toast.style.display="block";
+
+ setTimeout(()=>{
+  toast.style.display="none";
+ },3000);
+}
+
+loadMovie();
+</script>
+
+</body>
+</html>
