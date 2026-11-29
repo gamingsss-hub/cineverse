@@ -5,252 +5,844 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>CineVerse – Discover Movies & Web Series</title>
-<meta name="description" content="Discover movies and web series on CineVerse. Explore stories, browse titles and create your personal watchlist.">
+
+<title>CineVerse — Movies, Series & Anime</title>
+<meta name="description" content="Explore movies and entertainment on CineVerse. Discover your next favorite story.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#080808;--purple:#8b5cf6;--muted:#999}
-body{background:var(--bg);color:white;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
+:root{
+ --bg:#080808;
+ --card:#151515;
+ --purple:#8b5cf6;
+ --light:#b99aff;
+ --muted:#999;
+}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden;
+}
 button,input{font:inherit}
-header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#080808f2;position:sticky;top:0;z-index:100;border-bottom:1px solid #ffffff16}
-.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+header{
+ height:76px;
+ padding:0 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+ background:#080808f5;
+ border-bottom:1px solid #ffffff12;
+ position:sticky;
+ top:0;
+ z-index:100;
+}
+.logo{
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:-1.5px;
+ white-space:nowrap;
+}
 .logo span{color:var(--purple)}
-nav{display:flex;gap:25px;color:#bbb;font-size:14px}
-.actions{display:flex;align-items:center;gap:12px}
-.search{background:#191919;border:1px solid #333;padding:11px 14px;border-radius:8px;color:white;width:190px;outline:none}
-.btn{border:0;background:var(--purple);color:white;padding:12px 18px;border-radius:7px;font-weight:700;cursor:pointer}
-.btn:hover{background:#7544db}
-.hero{min-height:520px;padding:100px 7%;display:flex;align-items:center;background:linear-gradient(90deg,#080808 5%,#080808e8 40%,#08080830),linear-gradient(0deg,#080808,transparent 45%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1800') center/cover}
-.hero-content{max-width:600px}
-.tag{color:#c4a7ff;font-size:12px;font-weight:800;letter-spacing:3px}
-.hero h1{font-size:clamp(43px,7vw,78px);line-height:1.05;margin:20px 0;letter-spacing:-3px}
-.hero p{color:#ccc;line-height:1.8;max-width:490px;font-size:15px}
-.hero-buttons{display:flex;gap:12px;margin-top:28px}
-.secondary{background:#ffffff18;border:1px solid #ffffff35}
-.section{padding:38px 6%}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-.section-head h2{font-size:22px}
-.section-head small{color:var(--muted)}
-.genres{display:flex;gap:10px;overflow-x:auto;padding:5px 0 15px}
-.genre{white-space:nowrap;padding:10px 18px;border:1px solid #333;border-radius:30px;background:#151515;color:#ccc;cursor:pointer}
-.genre.active,.genre:hover{background:var(--purple);border-color:var(--purple);color:white}
-.movies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
-.movie{min-width:0;cursor:pointer;transition:.25s}
-.movie:hover{transform:translateY(-5px)}
-.poster{height:270px;border-radius:11px;overflow:hidden;position:relative;background:linear-gradient(145deg,#35215d,#111);border:1px solid #ffffff12}
-.poster img{width:100%;height:100%;object-fit:cover;display:block}
-.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808a8,transparent 55%);pointer-events:none}
-.poster-fallback{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;font-size:60px}
-.poster-label{position:absolute;z-index:2;bottom:12px;left:12px;font-size:11px;font-weight:800;letter-spacing:1px}
-.movie h3{font-size:14px;margin-top:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.movie p{font-size:12px;color:#999;margin-top:7px}
-.movie-actions{display:flex;gap:7px;margin-top:11px}
-.movie-actions button{font-size:11px;padding:9px 11px;border-radius:5px;border:1px solid #444;background:#191919;color:white;cursor:pointer}
-.movie-actions button:hover{border-color:var(--purple)}
-.empty,.status{color:#aaa;padding:35px 0;text-align:center}
-.empty{display:none}
-.series-box{padding:35px;background:linear-gradient(120deg,#19112b,#10101a);border:1px solid #ffffff12;border-radius:13px}
-.series-box p{color:#aaa;font-size:14px;line-height:1.7;margin-top:10px}
-footer{border-top:1px solid #222;padding:40px 6%;color:#888;font-size:13px;line-height:2}
-.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#242424;padding:13px 20px;border-radius:8px;display:none;z-index:200;max-width:90%;text-align:center}
-@media(max-width:1000px){.movies{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:750px){header{padding:0 4%}nav{display:none}.movies{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:235px}}
-@media(max-width:520px){header{height:65px}.logo{font-size:21px}.search{width:125px;padding:10px;font-size:12px}.actions{gap:7px}.actions .btn{padding:10px;font-size:12px}.hero{min-height:440px;padding:75px 6%}.hero h1{letter-spacing:-2px}.section{padding:28px 5%}.movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.poster{height:220px}.section-head h2{font-size:19px}.series-box{padding:23px}}
+nav{
+ display:flex;
+ gap:25px;
+ align-items:center;
+}
+nav a{
+ color:#bbb;
+ font-size:13px;
+ font-weight:600;
+ transition:.2s;
+}
+nav a:hover{color:white}
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.search-box{
+ display:flex;
+ align-items:center;
+ background:#171717;
+ border:1px solid #ffffff18;
+ border-radius:8px;
+ padding:0 12px;
+}
+.search-box input{
+ width:155px;
+ background:none;
+ border:0;
+ outline:0;
+ color:white;
+ padding:11px 5px;
+ font-size:12px;
+}
+.search-icon{color:#aaa}
+.login-btn{
+ background:var(--purple);
+ color:white;
+ border:0;
+ padding:11px 18px;
+ border-radius:7px;
+ font-size:12px;
+ font-weight:800;
+}
+
+.hero{
+ min-height:490px;
+ padding:75px 7%;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 80% 30%,#56318b55,transparent 50%),
+ linear-gradient(120deg,#171020,#090909 70%);
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,#080808 0%,#080808d9 40%,transparent 100%),
+ linear-gradient(0deg,#080808,transparent 40%);
+}
+.hero-content{
+ max-width:650px;
+ position:relative;
+ z-index:2;
+}
+.hero-label{
+ color:var(--light);
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:4px;
+}
+.hero h1{
+ font-size:clamp(42px,7vw,76px);
+ line-height:1.05;
+ margin:20px 0;
+ letter-spacing:-3px;
+}
+.hero h1 span{color:var(--light)}
+.hero p{
+ color:#bbb;
+ line-height:1.9;
+ max-width:480px;
+ font-size:14px;
+}
+.hero-actions{
+ display:flex;
+ gap:12px;
+ margin-top:27px;
+ flex-wrap:wrap;
+}
+.primary-btn,.outline-btn{
+ border:0;
+ border-radius:7px;
+ padding:14px 22px;
+ font-weight:800;
+ font-size:13px;
+}
+.primary-btn{
+ background:var(--purple);
+ color:white;
+}
+.outline-btn{
+ background:#ffffff12;
+ color:white;
+ border:1px solid #ffffff30;
+}
+.hero-glow{
+ position:absolute;
+ width:350px;
+ height:350px;
+ right:13%;
+ top:50%;
+ transform:translateY(-50%);
+ border-radius:50%;
+ background:#8b5cf622;
+ filter:blur(65px);
+}
+
+.quick-categories{
+ padding:24px 6%;
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ border-bottom:1px solid #ffffff0d;
+}
+.category{
+ border:1px solid #ffffff20;
+ color:#bbb;
+ background:#141414;
+ padding:10px 17px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:700;
+}
+.category.active,.category:hover{
+ background:var(--purple);
+ color:white;
+ border-color:var(--purple);
+}
+
+.section{
+ padding:35px 6%;
+}
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:22px;
+}
+.section-heading h2{
+ font-size:22px;
+ letter-spacing:-.6px;
+}
+.section-heading p{
+ color:#888;
+ font-size:12px;
+ margin-top:6px;
+}
+.view-all{
+ color:var(--light);
+ font-size:12px;
+ font-weight:700;
+}
+
+.movie-grid{
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:19px;
+}
+.movie-card{
+ min-width:0;
+ background:var(--card);
+ border:1px solid #ffffff0c;
+ border-radius:10px;
+ overflow:hidden;
+ transition:.25s;
+ cursor:pointer;
+}
+.movie-card:hover{
+ transform:translateY(-6px);
+ border-color:#8b5cf677;
+ box-shadow:0 15px 35px #0008;
+}
+.poster-wrap{
+ position:relative;
+ width:100%;
+ aspect-ratio:2/3;
+ background:linear-gradient(145deg,#241b36,#101010);
+ overflow:hidden;
+}
+.poster-wrap img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ transition:.3s;
+}
+.movie-card:hover .poster-wrap img{transform:scale(1.04)}
+.poster-placeholder{
+ width:100%;
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:12px;
+ text-align:center;
+ color:#b99aff;
+ font-size:14px;
+ font-weight:800;
+ background:linear-gradient(145deg,#2b1c43,#101010);
+}
+.rating{
+ position:absolute;
+ top:9px;
+ left:9px;
+ background:#080808dd;
+ padding:6px 8px;
+ border-radius:5px;
+ font-size:10px;
+ font-weight:800;
+}
+.card-info{padding:12px}
+.card-info h3{
+ font-size:13px;
+ line-height:1.5;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.card-meta{
+ color:#999;
+ font-size:10px;
+ margin-top:6px;
+}
+.card-buttons{
+ display:flex;
+ gap:7px;
+ margin-top:12px;
+}
+.card-buttons button{
+ flex:1;
+ padding:8px 5px;
+ border-radius:5px;
+ border:0;
+ font-size:10px;
+ font-weight:800;
+}
+.details-btn{background:var(--purple);color:white}
+.list-btn{background:#ffffff14;color:#ddd}
+
+.empty{
+ padding:55px 15px;
+ text-align:center;
+ background:#111;
+ border:1px dashed #ffffff20;
+ border-radius:12px;
+ color:#aaa;
+}
+.empty strong{
+ display:block;
+ color:white;
+ font-size:18px;
+ margin-bottom:9px;
+}
+.empty p{font-size:13px;line-height:1.7}
+
+.promo{
+ margin:15px 6% 45px;
+ padding:35px;
+ border-radius:13px;
+ border:1px solid #8b5cf644;
+ background:linear-gradient(110deg,#211436,#111);
+}
+.promo h2{font-size:23px;margin-bottom:10px}
+.promo p{color:#aaa;font-size:13px;line-height:1.8}
+
+footer{
+ border-top:1px solid #ffffff15;
+ padding:40px 6%;
+ display:flex;
+ justify-content:space-between;
+ gap:25px;
+ flex-wrap:wrap;
+ color:#888;
+ font-size:12px;
+ line-height:2;
+}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a:hover{color:white}
+
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#292929;
+ padding:13px 20px;
+ border-radius:8px;
+ display:none;
+ z-index:200;
+ font-size:13px;
+}
+
+.loading{
+ color:#999;
+ padding:35px 10px;
+ text-align:center;
+ font-size:13px;
+}
+
+@media(max-width:1050px){
+ .movie-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ nav{gap:13px}
+}
+@media(max-width:700px){
+ header{
+  height:auto;
+  min-height:65px;
+  padding:12px 5%;
+  flex-wrap:wrap;
+ }
+ .logo{font-size:23px}
+ nav{
+  order:3;
+  width:100%;
+  overflow-x:auto;
+  padding:8px 0 3px;
+  gap:22px;
+ }
+ nav a{white-space:nowrap}
+ .header-right{margin-left:auto}
+ .search-box input{width:105px}
+ .login-btn{display:none}
+ .hero{min-height:410px;padding:65px 7%}
+ .hero h1{font-size:47px}
+ .hero-glow{right:-100px}
+ .quick-categories{padding:18px 5%;flex-wrap:nowrap;overflow-x:auto}
+ .category{white-space:nowrap}
+ .section{padding:28px 5%}
+ .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .section-heading h2{font-size:19px}
+ .card-info{padding:10px}
+ .card-info h3{font-size:12px}
+ .promo{margin:10px 5% 30px;padding:25px}
+ footer{padding:30px 5%}
+}
+@media(min-width:701px) and (max-width:900px){
+ .movie-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<a class="logo" href="index.html">CINE<span>VERSE</span></a>
+
+<a href="index.html" class="logo">CINE<span>VERSE</span></a>
+
 <nav>
-<a href="index.html">Home</a>
-<a href="#movies">Movies</a>
-<a href="#series">Web Series</a>
-<a href="#genres">Explore</a>
+ <a href="index.html">Home</a>
+ <a href="#movies">Movies</a>
+ <a href="#series">Web Series</a>
+ <a href="#anime">Anime</a>
+ <a href="#mylist">My List</a>
 </nav>
-<div class="actions">
-<input class="search" id="search" type="search" placeholder="Search titles...">
-<button class="btn" onclick="showWatchlist()">My List</button>
+
+<div class="header-right">
+
+ <div class="search-box">
+  <span class="search-icon">⌕</span>
+  <input id="searchInput" type="search" placeholder="Search movies...">
+ </div>
+
+ <button class="login-btn" onclick="showMessage('Login and signup are coming in the next update.')">
+  Sign In
+ </button>
+
 </div>
+
 </header>
 
 <section class="hero">
-<div class="hero-content">
-<div class="tag">CINEVERSE ORIGINAL EXPERIENCE</div>
-<h1>Every story.<br>One universe.</h1>
-<p>Discover incredible movies, unforgettable characters and extraordinary worlds. Your next favourite story starts here.</p>
-<div class="hero-buttons">
-<button class="btn" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">▶ Explore Now</button>
-<button class="btn secondary" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">Browse Movies</button>
-</div>
-</div>
+
+ <div class="hero-glow"></div>
+
+ <div class="hero-content">
+
+  <div class="hero-label">WELCOME TO CINEVERSE</div>
+
+  <h1>Every Story.<br><span>One Universe.</span></h1>
+
+  <p>
+   Discover movies, explore new worlds and find your next favorite story.
+   Your entertainment universe starts here.
+  </p>
+
+  <div class="hero-actions">
+   <button class="primary-btn" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">
+    Explore Movies →
+   </button>
+
+   <button class="outline-btn" onclick="showMessage('Only authorized content will be available for streaming.')">
+    ▶ Explore Cinema
+   </button>
+  </div>
+
+ </div>
+
 </section>
 
-<section class="section" id="genres">
-<div class="section-head"><h2>Explore Genres</h2><small>Find your mood</small></div>
-<div class="genres">
-<button class="genre active" onclick="filterGenre('All',this)">All</button>
-<button class="genre" onclick="filterGenre('Action',this)">Action</button>
-<button class="genre" onclick="filterGenre('Drama',this)">Drama</button>
-<button class="genre" onclick="filterGenre('Science Fiction',this)">Sci-Fi</button>
-<button class="genre" onclick="filterGenre('Thriller',this)">Thriller</button>
-<button class="genre" onclick="filterGenre('Adventure',this)">Adventure</button>
-<button class="genre" onclick="filterGenre('Comedy',this)">Comedy</button>
-<button class="genre" onclick="filterGenre('Horror',this)">Horror</button>
+<div class="quick-categories">
+
+ <button class="category active" data-filter="all">All</button>
+ <button class="category" data-filter="Hindi">Hindi</button>
+ <button class="category" data-filter="English">English</button>
+ <button class="category" data-filter="South">South Indian</button>
+ <button class="category" data-filter="Anime">Anime</button>
+ <button class="category" data-filter="Series">Web Series</button>
+
 </div>
-</section>
+
+<main>
 
 <section class="section" id="movies">
-<div class="section-head"><h2 id="movieHeading">Trending Now</h2><small>Discover your next story</small></div>
-<div class="status" id="loading">Loading CineVerse catalogue...</div>
-<div class="movies" id="movieGrid"></div>
-<div class="empty" id="empty">No titles found. Try another search.</div>
+
+ <div class="section-heading">
+  <div>
+   <h2>Latest Movies</h2>
+   <p>Discover movies available in CineVerse</p>
+  </div>
+  <a href="#movies" class="view-all">Explore all →</a>
+ </div>
+
+ <div id="movieStatus" class="loading">Loading movies...</div>
+
+ <div id="movieGrid" class="movie-grid"></div>
+
+</section>
+
+<section class="section" id="mylist">
+
+ <div class="section-heading">
+  <div>
+   <h2>My List</h2>
+   <p>Your saved movies</p>
+  </div>
+ </div>
+
+ <div id="myListGrid" class="movie-grid"></div>
+
 </section>
 
 <section class="section" id="series">
-<div class="section-head"><h2>Explore Web Series</h2><small>Coming soon</small></div>
-<div class="series-box">
-<h3>Your next binge starts here.</h3>
-<p>The CineVerse series catalogue is being developed. Authorized series will appear here when added to the database.</p>
-</div>
+
+ <div class="section-heading">
+  <div>
+   <h2>Web Series</h2>
+   <p>Series, seasons and episodes</p>
+  </div>
+ </div>
+
+ <div class="empty">
+  <strong>Series Collection Coming Soon</strong>
+  <p>Our web series catalogue will appear here when authorized content is added.</p>
+ </div>
+
 </section>
 
+<section class="section" id="anime">
+
+ <div class="section-heading">
+  <div>
+   <h2>Anime Universe</h2>
+   <p>Explore animated stories</p>
+  </div>
+ </div>
+
+ <div class="empty">
+  <strong>Anime Collection Coming Soon</strong>
+  <p>Anime titles will appear here when their catalogue entries are added.</p>
+ </div>
+
+</section>
+
+<div class="promo">
+ <h2>Your Entertainment Universe</h2>
+ <p>
+  CineVerse brings movie discovery, series collections and authorized
+  streaming together in one place.
+ </p>
+</div>
+
+</main>
+
 <footer>
-<strong class="logo">CINE<span>VERSE</span></strong>
-<p>Every Story. One Universe.</p>
-<p>Streaming is available only for authorized content.</p>
-<p>© 2026 CineVerse. All rights reserved.</p>
+
+ <div>
+  <div class="logo">CINE<span>VERSE</span></div>
+  <p>Every Story. One Universe.</p>
+  <p>© 2026 CineVerse</p>
+ </div>
+
+ <div class="footer-links">
+  <a href="index.html">Home</a>
+  <a href="#movies">Movies</a>
+  <a href="#series">Series</a>
+  <a href="#anime">Anime</a>
+  <a href="#mylist">My List</a>
+ </div>
+
 </footer>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 
 <script>
-const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-let catalogue=[];
-let listMode=false;
-let watchlist=JSON.parse(localStorage.getItem("cineverse-list")||"[]");
+const client = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
 
-async function loadMovies(){
-const loading=document.getElementById("loading");
-loading.style.display="block";
+let allMovies = [];
+let currentFilter = "all";
+
+let watchlist = [];
 
 try{
-const {data,error}=await client.from("movies")
-.select("id,title,overview,poster_url,backdrop_url,release_year,language,rating")
-.order("release_year",{ascending:false});
-
-if(error)throw error;
-catalogue=data||[];
-loading.style.display="none";
-render();
-}catch(error){
-console.error(error);
-loading.textContent="Unable to load movies. Please check your database connection.";
-}
-}
-
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[char]);
+ watchlist = JSON.parse(localStorage.getItem("cineverse-list") || "[]");
+ if(!Array.isArray(watchlist)) watchlist = [];
+}catch{
+ watchlist = [];
 }
 
 function safeImageURL(value){
-try{
-const url=new URL(value);
-return ["https:","http:"].includes(url.protocol)?url.href:"";
-}catch{return "";}
+ try{
+  const url = new URL(value);
+  return url.protocol === "https:" ? url.href : "";
+ }catch{
+  return "";
+ }
 }
 
-/* Opens the dedicated movie details page */
-function openMovie(id){
-window.location.href="movie.html?id="+encodeURIComponent(id);
-}
-
-function render(){
-const query=document.getElementById("search").value.toLowerCase().trim();
-
-const items=catalogue.filter(movie=>{
-const title=(movie.title||"").toLowerCase();
-const overview=(movie.overview||"").toLowerCase();
-return (title.includes(query)||overview.includes(query))&&
-(!listMode||watchlist.includes(movie.id));
-});
-
-document.getElementById("movieHeading").textContent=listMode?"My Watchlist":"Trending Now";
-
-document.getElementById("movieGrid").innerHTML=items.map(movie=>{
-const poster=safeImageURL(movie.poster_url);
-const id=escapeHTML(movie.id);
-
-return `
-<article class="movie" role="link" tabindex="0"
-onclick="openMovie('${id}')"
-onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMovie('${id}')}">
-
-<div class="poster">
-${poster?`<img src="${escapeHTML(poster)}" alt="${escapeHTML(movie.title)} poster" loading="lazy" onerror="this.style.display='none'">`:`<div class="poster-fallback">🎬</div>`}
-<div class="poster-label">CINEVERSE</div>
-</div>
-
-<h3>${escapeHTML(movie.title)}</h3>
-<p>${escapeHTML(movie.release_year||"Year unknown")} · ${escapeHTML(movie.language||"Unknown")}${movie.rating!=null?" · ★ "+escapeHTML(movie.rating):""}</p>
-
-<div class="movie-actions">
-<button onclick="event.stopPropagation();openMovie('${id}')">Details</button>
-<button onclick="event.stopPropagation();toggleList('${id}')">${watchlist.includes(movie.id)?"✓ Saved":"+ My List"}</button>
-</div>
-</article>`;
-}).join("");
-
-document.getElementById("empty").style.display=items.length?"none":"block";
-}
-
-function toggleList(id){
-watchlist=watchlist.includes(id)?watchlist.filter(item=>item!==id):[...watchlist,id];
-localStorage.setItem("cineverse-list",JSON.stringify(watchlist));
-render();
-showMessage(watchlist.includes(id)?"Added to My List":"Removed from My List");
-}
-
-function showWatchlist(){
-listMode=true;
-document.getElementById("movies").scrollIntoView({behavior:"smooth"});
-render();
-}
-
-function filterGenre(genre,button){
-listMode=false;
-document.querySelectorAll(".genre").forEach(item=>item.classList.remove("active"));
-button.classList.add("active");
-if(genre!=="All")showMessage("Genre filtering will be connected with the database next.");
-render();
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
 }
 
 function showMessage(message){
-const toast=document.getElementById("toast");
-toast.textContent=message;
-toast.style.display="block";
-clearTimeout(showMessage.timer);
-showMessage.timer=setTimeout(()=>toast.style.display="none",3000);
+ const toast = document.getElementById("toast");
+ toast.textContent = message;
+ toast.style.display = "block";
+ setTimeout(()=>toast.style.display="none",2800);
 }
 
-document.getElementById("search").addEventListener("input",()=>{
-listMode=false;
-render();
+async function loadMovies(){
+
+ const status = document.getElementById("movieStatus");
+
+ const {data,error} = await client
+  .from("movies")
+  .select("id,title,overview,poster_url,backdrop_url,release_year,language,rating,status")
+  .eq("status","published")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  console.error(error);
+  status.textContent = "Unable to load movies. Please check Supabase connection and permissions.";
+  return;
+ }
+
+ allMovies = data || [];
+
+ status.style.display = allMovies.length ? "none" : "block";
+
+ if(!allMovies.length){
+  status.innerHTML = `
+   <div class="empty">
+    <strong>No published movies yet</strong>
+    <p>Authorized movie titles will appear here when added to CineVerse.</p>
+   </div>`;
+ }
+
+ renderMovies();
+ renderMyList();
+
+}
+
+function createMovieCard(movie){
+
+ const poster = safeImageURL(movie.poster_url);
+
+ const card = document.createElement("article");
+ card.className = "movie-card";
+
+ const imageArea = document.createElement("div");
+ imageArea.className = "poster-wrap";
+
+ if(poster){
+  const img = document.createElement("img");
+  img.src = poster;
+  img.alt = movie.title;
+  img.loading = "lazy";
+  img.onerror = ()=>{
+   imageArea.innerHTML = "";
+   const placeholder = document.createElement("div");
+   placeholder.className = "poster-placeholder";
+   placeholder.textContent = movie.title;
+   imageArea.appendChild(placeholder);
+  };
+  imageArea.appendChild(img);
+ }else{
+  const placeholder = document.createElement("div");
+  placeholder.className = "poster-placeholder";
+  placeholder.textContent = movie.title;
+  imageArea.appendChild(placeholder);
+ }
+
+ if(movie.rating != null){
+  const rating = document.createElement("span");
+  rating.className = "rating";
+  rating.textContent = "★ " + movie.rating;
+  imageArea.appendChild(rating);
+ }
+
+ const info = document.createElement("div");
+ info.className = "card-info";
+
+ const title = document.createElement("h3");
+ title.textContent = movie.title;
+
+ const meta = document.createElement("div");
+ meta.className = "card-meta";
+ meta.textContent = [
+  movie.release_year,
+  movie.language
+ ].filter(Boolean).join(" • ");
+
+ const buttons = document.createElement("div");
+ buttons.className = "card-buttons";
+
+ const details = document.createElement("button");
+ details.className = "details-btn";
+ details.textContent = "Details";
+ details.addEventListener("click",()=>{
+  location.href = "movie.html?id=" + encodeURIComponent(movie.id);
+ });
+
+ const save = document.createElement("button");
+ save.className = "list-btn";
+ save.textContent = watchlist.includes(movie.id) ? "✓ Saved" : "+ List";
+ save.addEventListener("click",()=>{
+  toggleWatchlist(movie.id);
+ });
+
+ buttons.append(details,save);
+ info.append(title,meta,buttons);
+ card.append(imageArea,info);
+
+ card.addEventListener("click",event=>{
+  if(event.target.closest("button")) return;
+  location.href = "movie.html?id=" + encodeURIComponent(movie.id);
+ });
+
+ return card;
+}
+
+function renderMovies(){
+
+ const grid = document.getElementById("movieGrid");
+ const search = document.getElementById("searchInput").value
+  .trim().toLowerCase();
+
+ let filtered = allMovies.filter(movie=>{
+
+  const matchesSearch =
+   !search ||
+   (movie.title || "").toLowerCase().includes(search) ||
+   (movie.overview || "").toLowerCase().includes(search);
+
+  let matchesCategory = true;
+
+  if(currentFilter === "Hindi" || currentFilter === "English"){
+   matchesCategory =
+    (movie.language || "").toLowerCase() === currentFilter.toLowerCase();
+  }
+
+  if(currentFilter === "South"){
+   matchesCategory =
+    /south|tamil|telugu|malayalam|kannada/i.test(
+     (movie.language || "") + " " + (movie.title || "")
+    );
+  }
+
+  if(currentFilter === "Anime"){
+   matchesCategory = /anime/i.test(movie.title || "");
+  }
+
+  if(currentFilter === "Series"){
+   matchesCategory = false;
+  }
+
+  return matchesSearch && matchesCategory;
+
+ });
+
+ grid.replaceChildren();
+
+ if(!filtered.length){
+  const empty = document.createElement("div");
+  empty.className = "empty";
+  empty.style.gridColumn = "1 / -1";
+  empty.innerHTML = "<strong>No matching movies</strong><p>Try another search or category.</p>";
+  grid.appendChild(empty);
+  return;
+ }
+
+ filtered.forEach(movie=>grid.appendChild(createMovieCard(movie)));
+
+}
+
+function toggleWatchlist(id){
+
+ watchlist = watchlist.includes(id)
+  ? watchlist.filter(item=>item !== id)
+  : [...watchlist,id];
+
+ localStorage.setItem("cineverse-list",JSON.stringify(watchlist));
+
+ renderMovies();
+ renderMyList();
+
+ showMessage(
+  watchlist.includes(id) ? "Added to My List!" : "Removed from My List!"
+ );
+
+}
+
+function renderMyList(){
+
+ const grid = document.getElementById("myListGrid");
+
+ const saved = allMovies.filter(movie=>watchlist.includes(movie.id));
+
+ grid.replaceChildren();
+
+ if(!saved.length){
+  const empty = document.createElement("div");
+  empty.className = "empty";
+  empty.style.gridColumn = "1 / -1";
+  empty.innerHTML = "<strong>Your list is empty</strong><p>Save movies to see them here.</p>";
+  grid.appendChild(empty);
+  return;
+ }
+
+ saved.forEach(movie=>grid.appendChild(createMovieCard(movie)));
+
+}
+
+document.getElementById("searchInput").addEventListener("input",renderMovies);
+
+document.querySelectorAll(".category").forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  document.querySelectorAll(".category").forEach(item=>{
+   item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  currentFilter = button.dataset.filter;
+
+  renderMovies();
+
+ });
+
 });
 
 loadMovies();
+
 </script>
+
 </body>
 </html>
