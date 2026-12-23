@@ -4,152 +4,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Watch | CineVerse</title>
 <link rel="stylesheet" href="css/style.css">
 
 <style>
-.watch-page {
-  max-width:1250px;
-  margin:auto;
-  padding:110px 24px 60px;
-}
-.watch-header { margin-bottom:22px; }
-.watch-header h1 { font-size:28px; margin-bottom:8px; }
-.watch-header p { color:#939bad; font-size:13px; }
-
-.player-box {
-  width:100%;
-  aspect-ratio:16/9;
-  background:#03040a;
-  border:1px solid #28243b;
-  border-radius:16px;
-  overflow:hidden;
-  position:relative;
-}
-.player-box video,
-.player-box iframe {
-  width:100%;
-  height:100%;
-  display:block;
-  border:0;
-  background:#03040a;
-}
-.player-placeholder {
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  gap:12px;
-  background:radial-gradient(circle,#19152d,#03040a);
-  color:#c8bbff;
-  text-align:center;
-  padding:20px;
-  z-index:2;
-}
-.player-placeholder span { font-size:48px; }
-.player-placeholder p { color:#939bad; font-size:13px; }
-
-.watch-info { margin-top:25px; }
-.watch-info h2 { font-size:25px; margin-bottom:10px; }
-.watch-meta { color:#a89bff; font-size:13px; margin-bottom:15px; }
-.watch-overview {
-  color:#a8afbf;
-  font-size:14px;
-  line-height:1.8;
-  max-width:850px;
-}
-.watch-back {
-  display:inline-block;
-  margin-top:25px;
-  color:#c8bbff;
-  text-decoration:none;
-  font-size:13px;
-}
-.episode-area { margin-top:22px; }
-.episode-area select {
-  background:#171426;
-  color:white;
-  border:1px solid #49405f;
-  padding:12px;
-  border-radius:8px;
-  max-width:100%;
-}
-.player-error {
-  color:#ffaaaa;
-  font-size:13px;
-  margin-top:12px;
-}
-@media(max-width:600px) {
-  .watch-page { padding:100px 15px 40px; }
-  .watch-header h1 { font-size:23px; }
-  .watch-info h2 { font-size:21px; }
-  .player-box { border-radius:10px; }
-}
+.watch-page{max-width:1250px;margin:auto;padding:110px 24px 60px}
+.watch-header{margin-bottom:22px}
+.watch-header h1{font-size:28px;margin-bottom:8px}
+.watch-header p{color:#939bad;font-size:13px}
+.player-box{width:100%;aspect-ratio:16/9;background:#03040a;border:1px solid #28243b;border-radius:16px;overflow:hidden;position:relative}
+.player-box video,.player-box iframe{width:100%;height:100%;display:block;border:0;background:#03040a}
+.player-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:radial-gradient(circle,#19152d,#03040a);color:#c8bbff;text-align:center;padding:20px;z-index:2}
+.player-placeholder span{font-size:48px}
+.player-placeholder p{color:#939bad;font-size:13px}
+.watch-info{margin-top:25px}
+.watch-info h2{font-size:25px;margin-bottom:10px}
+.watch-meta{color:#a89bff;font-size:13px;margin-bottom:15px}
+.watch-overview{color:#a8afbf;font-size:14px;line-height:1.8;max-width:850px}
+.watch-back{display:inline-block;margin-top:25px;color:#c8bbff;text-decoration:none;font-size:13px}
+.episode-area{margin-top:22px}
+.episode-area select{background:#171426;color:white;border:1px solid #49405f;padding:12px;border-radius:8px;max-width:100%}
+.player-error{color:#ffaaaa;font-size:13px;margin-top:12px}
+@media(max-width:600px){.watch-page{padding:100px 15px 40px}.watch-header h1{font-size:23px}.watch-info h2{font-size:21px}.player-box{border-radius:10px}}
 </style>
 </head>
 
 <body>
-
 <main class="watch-page">
 
-  <div class="watch-header">
-    <h1 id="watch-title">Now Watching</h1>
-    <p>CineVerse · Premium Entertainment</p>
-  </div>
+<div class="watch-header">
+<h1 id="watch-title">Now Watching</h1>
+<p>CineVerse · Premium Entertainment</p>
+</div>
 
-  <div class="player-box" id="player-box">
-    <video id="cine-video" controls playsinline preload="metadata"
-      style="display:none"></video>
+<div class="player-box">
+<video id="cine-video" controls playsinline preload="metadata" style="display:none"></video>
 
-    <iframe id="cine-frame"
-      title="CineVerse Video Player"
-      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-      allowfullscreen
-      referrerpolicy="strict-origin-when-cross-origin"
-      style="display:none">
-    </iframe>
+<iframe id="cine-frame"
+title="CineVerse Video Player"
+allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+allowfullscreen
+referrerpolicy="strict-origin-when-cross-origin"
+style="display:none">
+</iframe>
 
-    <div class="player-placeholder" id="player-placeholder">
-      <span>▶</span>
-      <strong>CineVerse Player</strong>
-      <p id="player-message">Loading video source...</p>
-    </div>
-  </div>
+<div class="player-placeholder" id="player-placeholder">
+<span>▶</span>
+<strong>CineVerse Player</strong>
+<p id="player-message">Loading video source...</p>
+</div>
+</div>
 
-  <div id="player-error" class="player-error"></div>
+<div id="player-error" class="player-error"></div>
 
-  <section class="episode-area" id="episode-area" hidden>
-    <label for="episode-select">Select Episode</label>
-    <br><br>
-    <select id="episode-select"></select>
-  </section>
+<section class="episode-area" id="episode-area" hidden>
+<label for="episode-select">Select Episode</label>
+<br><br>
+<select id="episode-select"></select>
+</section>
 
-  <section class="watch-info">
-    <h2 id="movie-title">Movie Title</h2>
-    <div class="watch-meta" id="movie-meta">CineVerse</div>
-    <p class="watch-overview" id="movie-overview">
-      Enjoy your entertainment experience on CineVerse.
-    </p>
-    <a href="index.html" class="watch-back">← Back to Home</a>
-  </section>
-
+<section class="watch-info">
+<h2 id="movie-title">Movie Title</h2>
+<div class="watch-meta" id="movie-meta">CineVerse</div>
+<p class="watch-overview" id="movie-overview">
+Enjoy your entertainment experience on CineVerse.
+</p>
+<a href="index.html" class="watch-back">← Back to Home</a>
+</section>
 </main>
 
-<!-- HLS playback support -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
 <script>
 const params = new URLSearchParams(location.search);
-
 const requestedTitle = params.get("title") || "Unknown Title";
 const requestedId = params.get("id");
 const requestedEpisode = params.get("episode");
 
 const $ = id => document.getElementById(id);
-
 const video = $("cine-video");
 const frame = $("cine-frame");
 const placeholder = $("player-placeholder");
@@ -157,7 +89,6 @@ const message = $("player-message");
 const errorBox = $("player-error");
 
 let hlsInstance = null;
-let currentItem = null;
 
 function showMessage(text) {
   placeholder.style.display = "flex";
@@ -195,19 +126,16 @@ function findItem(list) {
 }
 
 async function getContent() {
-  // Admin panel data from this browser
   try {
     const saved = JSON.parse(
       localStorage.getItem("cineverse_admin_content") || "[]"
     );
-
     const match = findItem(saved);
     if (match) return match;
-  } catch (e) {
+  } catch(e) {
     console.warn("Local content unavailable", e);
   }
 
-  // Published website content
   try {
     const response = await fetch("js/content.json", {
       cache: "no-store"
@@ -217,7 +145,7 @@ async function getContent() {
       const data = await response.json();
       return findItem(data);
     }
-  } catch (e) {
+  } catch(e) {
     console.warn("Published content unavailable", e);
   }
 
@@ -229,15 +157,14 @@ function youtubeEmbed(url) {
     const u = new URL(url);
     let id = "";
 
-    if (u.hostname.includes("youtu.be")) {
+    if (u.hostname === "youtu.be") {
       id = u.pathname.slice(1);
     } else if (
-      u.hostname.includes("youtube.com") ||
-      u.hostname.includes("youtube-nocookie.com")
+      u.hostname === "youtube.com" ||
+      u.hostname === "www.youtube.com" ||
+      u.hostname === "m.youtube.com"
     ) {
-      if (u.pathname.includes("/embed/")) {
-        return url;
-      }
+      if (u.pathname.startsWith("/embed/")) return url;
       id = u.searchParams.get("v") || "";
     }
 
@@ -245,7 +172,7 @@ function youtubeEmbed(url) {
       return "https://www.youtube-nocookie.com/embed/" +
         encodeURIComponent(id);
     }
-  } catch (e) {}
+  } catch(e) {}
 
   return null;
 }
@@ -262,20 +189,22 @@ function playSource(source) {
 
   try {
     url = new URL(source.trim());
-  } catch (e) {
+  } catch(e) {
     showMessage("Invalid video URL.");
     return;
   }
 
   if (url.protocol !== "https:" && url.protocol !== "http:") {
-    showMessage("Only HTTP and HTTPS video URLs are supported.");
+    showMessage("Only HTTP and HTTPS URLs are supported.");
     return;
   }
 
   const cleanURL = url.href;
+  const host = url.hostname.toLowerCase();
+
+  // YouTube
   const youtube = youtubeEmbed(cleanURL);
 
-  // YouTube video
   if (youtube) {
     frame.src = youtube;
     frame.style.display = "block";
@@ -283,7 +212,24 @@ function playSource(source) {
     return;
   }
 
-  // HLS stream
+  // Approved external embed providers only
+  const approvedEmbedHosts = [
+    "player.vimeo.com",
+    "archive.org"
+  ];
+
+  const isApprovedEmbed = approvedEmbedHosts.some(
+    allowed => host === allowed
+  );
+
+  if (isApprovedEmbed) {
+    frame.src = cleanURL;
+    frame.style.display = "block";
+    hideMessage();
+    return;
+  }
+
+  // HLS
   if (url.pathname.toLowerCase().endsWith(".m3u8")) {
     video.style.display = "block";
 
@@ -311,26 +257,35 @@ function playSource(source) {
       return;
     }
 
-    showMessage("HLS playback is not supported by this browser.");
+    showMessage("HLS playback is not supported.");
     return;
   }
 
-  // Direct video URL or signed media URL.
-  // Server must return a browser-playable video response.
-  video.style.display = "block";
-  video.src = cleanURL;
-  hideMessage();
+  // Direct MP4 / WebM
+  const extension = url.pathname.toLowerCase();
 
-  video.onerror = () => {
-    showMessage(
-      "Video could not be played. The source may be blocked, expired, or unsupported."
-    );
-  };
+  if (extension.endsWith(".mp4") ||
+      extension.endsWith(".webm") ||
+      extension.endsWith(".ogg")) {
+
+    video.style.display = "block";
+    video.src = cleanURL;
+
+    video.oncanplay = hideMessage;
+
+    video.onerror = () => {
+      showMessage("Video could not be played. Check the source URL.");
+    };
+
+    return;
+  }
+
+  showMessage(
+    "Unsupported source. Use a direct MP4/WebM, HLS, or an approved embed URL."
+  );
 }
 
 function showItem(item) {
-  currentItem = item;
-
   $("watch-title").textContent = item.title || "Now Watching";
   $("movie-title").textContent = item.title || "Unknown Title";
 
@@ -369,8 +324,7 @@ function showItem(item) {
     select.value = chosen >= 0 ? chosen : 0;
 
     select.onchange = () => {
-      const ep = episodes[Number(select.value)];
-      playSource(ep.video);
+      playSource(episodes[Number(select.value)]?.video);
     };
 
     playSource(episodes[Number(select.value)]?.video);
@@ -388,7 +342,7 @@ async function init() {
   if (!item) {
     $("watch-title").textContent = requestedTitle;
     $("movie-title").textContent = requestedTitle;
-    showMessage("Content not found. Check your published content.json.");
+    showMessage("Content not found. Check content.json.");
     return;
   }
 
@@ -397,6 +351,5 @@ async function init() {
 
 init();
 </script>
-
 </body>
 </html>
