@@ -54,35 +54,39 @@ function render() {
     list.sort((a, b) => getYear(a) - getYear(b));
   }
 
-  grid.innerHTML = list.map(movie => {
-    const title = safe(movie.title);
-    const genre = safe(movie.genre || "Movie");
-    const year = safe(movie.year || "N/A");
-    const rating = safe(movie.rating || "N/A");
-    const poster = safe(movie.poster || "");
 
-    return `
-      <article class="movie-card">
-        <div class="poster">
-          <img
-            src="${poster}"
-            alt="${title} poster"
-            loading="lazy"
-            onerror="this.style.display='none';this.parentElement.classList.add('poster-error')"
-          >
-          <span class="genre-tag">${genre.toUpperCase()}</span>
-          <span class="rating-tag">★ ${rating}</span>
-        </div>
+grid.innerHTML = list.map(movie => {
+  const title = safe(movie.title);
+  const genre = safe(movie.genre || "Movie");
+  const year = safe(movie.year || "N/A");
+  const rating = safe(movie.rating || "N/A");
+  const poster = safe(movie.poster || "");
+  const id = encodeURIComponent(movie.id || "");
 
-        <div class="movie-info">
-          <h3>${title}</h3>
-          <div class="movie-meta">
-            ${year} &nbsp; • &nbsp; ${genre}
-          </div>
+  return `
+    <a class="movie-card" href="movie.html?id=${id}">
+      <div class="poster">
+        <img
+          src="${poster}"
+          alt="${title} poster"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        >
+        <span class="genre-tag">${genre.toUpperCase()}</span>
+        <span class="rating-tag">★ ${rating}</span>
+      </div>
+
+      <div class="movie-info">
+        <h3>${title}</h3>
+        <div class="movie-meta">
+          ${year} &nbsp; • &nbsp; ${genre}
         </div>
-      </article>
-    `;
-  }).join("");
+        <span class="details-link">View Details →</span>
+      </div>
+    </a>
+  `;
+}).join("");
+
 
   count.textContent = `Showing ${list.length} of ${movies.length} titles`;
 
