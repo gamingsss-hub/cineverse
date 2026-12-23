@@ -39,36 +39,73 @@ const demo = {
 
 const imageBase = "https://image.tmdb.org/t/p/w500";
 
+
 function renderRow(id, items, typeName) {
   const el = document.getElementById(id);
   if (!el) return;
 
   el.innerHTML = items.map(([title,meta,poster,rating]) => `
-    <article class="poster-card" tabindex="0">
+    <article class="poster-card"
+      tabindex="0"
+      role="link"
+      data-title="${title}"
+      data-type="${typeName}">
+
       <div class="poster-art">
-        ${poster ? `
-          <img loading="lazy"
-            src="${imageBase + poster}"
-            alt="${title} poster"
-            onerror="this.style.display='none'">
-        ` : `
-          <div class="poster-placeholder">${title}</div>
-        `}
+        <img
+          loading="lazy"
+          src="${imageBase + poster}"
+          alt="${title} poster"
+          onerror="this.style.display='none'">
 
         <span class="poster-rating">★ ${rating}</span>
         <span class="poster-play">▶</span>
       </div>
+
       <h3>${title}</h3>
       <div class="card-meta">${meta}</div>
     </article>
   `).join("");
 }
 
+
 // Render all homepage sections
 renderRow("movie-row", demo.movies, "Movie");
 renderRow("series-row", demo.series, "Series");
 renderRow("anime-row", demo.anime, "Anime");
 renderRow("kdrama-row", demo.kdrama, "K-Drama");
+
+
+document.querySelectorAll(".poster-row").forEach(row => {
+
+  row.addEventListener("click", event => {
+
+    const card = event.target.closest(".poster-card");
+    if (!card) return;
+
+    const title = card.dataset.title;
+    const type = card.dataset.type;
+
+    const url = new URL("details.html", window.location.href);
+
+    url.searchParams.set("title", title);
+    url.searchParams.set("type", type);
+
+    window.location.href = url.href;
+
+  });
+
+  row.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      const card = event.target.closest(".poster-card");
+      if (card) {
+        event.preventDefault();
+        card.click();
+      }
+    }
+  });
+
+});
 
 // SEARCH SYSTEM
 const panel = document.getElementById("search-panel");
