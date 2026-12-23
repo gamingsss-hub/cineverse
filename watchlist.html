@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Watchlist | CineVerse</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .watchlist-page {
+      max-width: 1200px;
+      margin: auto;
+      padding: 110px 24px 50px;
+    }
+    .watchlist-heading {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .watchlist-subtitle {
+      color: #939bad;
+      margin-bottom: 30px;
+    }
+    .watchlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 22px;
+    }
+    .watch-card {
+      cursor: pointer;
+      min-width: 0;
+    }
+    .watch-card img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .watch-card h3 {
+      font-size: 15px;
+      margin: 10px 0 4px;
+    }
+    .watch-card p {
+      color: #939bad;
+      font-size: 12px;
+    }
+    .remove-btn {
+      margin-top: 9px;
+      padding: 8px 12px;
+      border: 1px solid #39334f;
+      border-radius: 8px;
+      background: #171323;
+      color: #d8ccff;
+      cursor: pointer;
+    }
+    .empty-state {
+      color: #939bad;
+      padding: 30px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="watchlist-page">
+    <h1 class="watchlist-heading">My Watchlist</h1>
+    <p class="watchlist-subtitle">Your saved movies, series and anime.</p>
+    <div class="watchlist-grid" id="watchlist-grid"></div>
+    <p class="empty-state" id="empty-state" hidden>
+      Your watchlist is empty. Add titles from their details page!
+    </p>
+  </main>
+
+  <script>
+    const grid = document.getElementById("watchlist-grid");
+    const empty = document.getElementById("empty-state");
+    const imageBase = "https://image.tmdb.org/t/p/w500";
+
+    function renderWatchlist() {
+      const saved = JSON.parse(
+        localStorage.getItem("cineverse-watchlist") || "[]"
+      );
+
+      grid.innerHTML = "";
+      empty.hidden = saved.length > 0;
+
+      saved.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "watch-card";
+
+        const poster = item.poster
+          ? imageBase + item.poster
+          : "";
+
+        card.innerHTML = `
+          <img src="${poster}" alt="${item.title}"
+               onerror="this.style.display='none'">
+          <h3></h3>
+          <p></p>
+          <button class="remove-btn">Remove</button>
+        `;
+
+        card.querySelector("h3").textContent = item.title || "Untitled";
+        card.querySelector("p").textContent = item.type || "Title";
+
+        card.addEventListener("click", (event) => {
+          if (event.target.closest(".remove-btn")) return;
+          window.location.href =
+            "details.html?title=" +
+            encodeURIComponent(item.title) +
+            "&type=" + encodeURIComponent(item.type || "Movie");
+        });
+
+        card.querySelector(".remove-btn").addEventListener("click", () => {
+          const updated = JSON.parse(
+            localStorage.getItem("cineverse-watchlist") || "[]"
+          );
+          updated.splice(index, 1);
+          localStorage.setItem("cineverse-watchlist", JSON.stringify(updated));
+          renderWatchlist();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    renderWatchlist();
+  </script>
+</body>
+</html>
