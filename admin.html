@@ -5,18 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CineVerse | Admin Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--panel:#111522;--border:#252b3d;--muted:#9299ad;--accent:#8b5cf6}
 body{font-family:'DM Sans',sans-serif;background:#090b12;color:#f5f6ff;min-height:100vh}
-:root{--panel:#111522;--border:#252b3d;--muted:#9299ad;--accent:#8b5cf6;--cyan:#22d3ee}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#0d101a;border-right:1px solid var(--border);padding:28px 18px;flex-shrink:0}
-.logo{font:800 23px Manrope;margin-bottom:38px}
+.sidebar{width:245px;background:#0d101a;border-right:1px solid var(--border);padding:25px 18px;flex-shrink:0}
+.logo{font:800 23px Manrope;margin-bottom:35px}
 .logo span{color:#9b7bff}
-.side-label{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin:25px 12px 12px}
+.side-label{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin:20px 12px 12px}
 .nav{display:block;width:100%;padding:13px 14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#b8bfd1;text-align:left;font-size:14px;cursor:pointer}
 .nav.active,.nav:hover{background:#211a3b;color:#c4aaff}
 .main{flex:1;padding:32px;min-width:0}
@@ -24,12 +23,12 @@ body{font-family:'DM Sans',sans-serif;background:#090b12;color:#f5f6ff;min-heigh
 h1{font:800 27px Manrope}
 .sub{color:var(--muted);font-size:13px;margin-top:6px}
 .status{font-size:12px;color:#8ee9c4;background:#123126;padding:9px 13px;border-radius:30px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:20px}
 .stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px}
 .stat small{color:var(--muted)}
 .stat strong{display:block;font:800 29px Manrope;margin-top:12px}
 .panel{margin-bottom:22px}
-.panel h2{font:700 18px Manrope;margin-bottom:20px}
+.panel h2{font:700 18px Manrope;margin-bottom:12px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:8px}
 .field.full{grid-column:1/-1}
@@ -41,7 +40,7 @@ textarea{min-height:95px;resize:vertical}
 .btn{padding:12px 19px;border:0;border-radius:9px;background:linear-gradient(110deg,#7954ee,#a855f7);color:white;font-weight:700;cursor:pointer}
 .btn.secondary{background:#252b3d}
 .btn.danger{background:#51202c}
-.btn.edit-btn{background:#29204b;color:#d5c4ff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 .content-list{display:grid;gap:12px;margin-top:18px}
 .item{display:flex;align-items:center;gap:14px;background:#0b0f19;border:1px solid var(--border);padding:12px;border-radius:12px}
 .item img{width:54px;height:75px;object-fit:cover;border-radius:7px;background:#222}
@@ -50,8 +49,8 @@ textarea{min-height:95px;resize:vertical}
 .item-info small{color:var(--muted)}
 .item-actions{display:flex;gap:8px;flex-wrap:wrap}
 .item button{padding:9px 12px;border:0;border-radius:7px;cursor:pointer;font-weight:600}
-.item .edit-btn{background:#29204b;color:#d5c4ff}
-.item .delete-btn{background:#51202c;color:#ffc4ce}
+.edit-btn{background:#29204b;color:#d5c4ff}
+.delete-btn{background:#51202c;color:#ffc4ce}
 .empty{color:var(--muted);font-size:13px;padding:15px 0}
 .notice{font-size:12px;color:#b7bfd0;line-height:1.7;margin-top:14px}
 .library-toolbar{display:grid;grid-template-columns:1fr 190px;gap:12px;margin-top:20px}
@@ -60,6 +59,10 @@ textarea{min-height:95px;resize:vertical}
 .preview-box span{font-size:12px;color:var(--muted)}
 .edit-label{color:#c4aaff;font-size:12px;margin-bottom:12px}
 .form-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bulk-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:15px;padding:14px;margin-top:15px;background:#0b0f19;border:1px solid var(--border);border-radius:12px}
+.select-all{display:flex;align-items:center;gap:8px;cursor:pointer}
+.select-all input,.item-select{width:auto;accent-color:#8b5cf6}
+#selected-count{color:var(--muted);font-size:13px}
 .cancel-edit{display:none}
 [hidden]{display:none!important}
 @media(max-width:750px){
@@ -82,7 +85,6 @@ textarea{min-height:95px;resize:vertical}
 
 <body>
 <div class="layout">
-
 <aside class="sidebar">
 <div class="logo">Cine<span>Verse</span></div>
 <div class="side-label">MANAGEMENT</div>
@@ -92,7 +94,6 @@ textarea{min-height:95px;resize:vertical}
 </aside>
 
 <main class="main">
-
 <header class="top">
 <div>
 <h1 id="page-title">Dashboard</h1>
@@ -115,28 +116,29 @@ textarea{min-height:95px;resize:vertical}
 <button class="btn" onclick="showSection('add')">＋ Add New Content</button>
 <button class="btn secondary" onclick="showSection('library')">View Library</button>
 </div>
-<p class="notice">Content is saved in this browser. Export JSON and manually publish it to your GitHub repository to update the public website.</p>
+<p class="notice">Export your library and publish the JSON to GitHub to update your public website.</p>
+</div>
+
+<div class="panel">
+<h2>Category Overview</h2>
+<div id="category-stats" class="notice"></div>
 </div>
 </section>
 
 <section id="add" hidden>
 <div class="panel">
-
 <div class="form-heading">
 <h2 id="form-heading">Add New Content</h2>
 <button type="button" class="btn secondary cancel-edit" id="cancel-edit" onclick="cancelEditing()">Cancel Edit</button>
 </div>
-
-<p class="edit-label" id="edit-label" hidden>Editing existing content. Your original content ID will be preserved.</p>
+<p class="edit-label" id="edit-label" hidden>Editing existing content. Original ID will be preserved.</p>
 
 <form id="content-form">
 <div class="form-grid">
-
 <div class="field">
 <label>Content Title *</label>
 <input id="title" required placeholder="Enter title">
 </div>
-
 <div class="field">
 <label>Category *</label>
 <select id="category" required>
@@ -146,17 +148,14 @@ textarea{min-height:95px;resize:vertical}
 <option value="K-Drama">K-Drama</option>
 </select>
 </div>
-
 <div class="field">
 <label>Release Year</label>
 <input id="year" type="number" min="1900" max="2100" placeholder="2026">
 </div>
-
 <div class="field">
 <label>Rating</label>
 <input id="rating" type="number" min="0" max="10" step="0.1" placeholder="8.5">
 </div>
-
 <div class="field full">
 <label>Poster Image URL</label>
 <input id="poster" type="url" placeholder="https://example.com/poster.jpg">
@@ -165,30 +164,24 @@ textarea{min-height:95px;resize:vertical}
 <span id="preview-message">Poster preview will appear here.</span>
 </div>
 </div>
-
 <div class="field full">
 <label>Genre</label>
 <input id="genre" placeholder="Action / Drama / Sci-Fi">
 </div>
-
 <div class="field full">
 <label>Description</label>
 <textarea id="description" placeholder="Write a short description..."></textarea>
 </div>
-
 <div class="field full">
 <label>Authorized Video URL</label>
 <input id="video" type="url" placeholder="https://your-authorized-video-source">
 </div>
-
 </div>
-
 <div class="actions">
 <button class="btn" type="submit" id="save-button">Save Content</button>
 <button class="btn secondary" type="reset">Clear Form</button>
 </div>
 </form>
-
 <p class="notice">Only add video sources you own or are licensed to distribute.</p>
 </div>
 </section>
@@ -196,7 +189,7 @@ textarea{min-height:95px;resize:vertical}
 <section id="library" hidden>
 <div class="panel">
 <h2>Content Library</h2>
-<p class="sub">Search, filter, edit, delete and export your content.</p>
+<p class="sub">Search, filter, edit, select and delete content.</p>
 
 <div class="actions">
 <button class="btn" onclick="exportLibrary()">↓ Export Library (JSON)</button>
@@ -204,7 +197,6 @@ textarea{min-height:95px;resize:vertical}
 
 <div class="library-toolbar">
 <input type="search" id="library-search" placeholder="🔍 Search titles..." oninput="renderLibrary()">
-
 <select id="category-filter" onchange="renderLibrary()">
 <option value="All">All Categories</option>
 <option value="Movie">Movies</option>
@@ -215,25 +207,19 @@ textarea{min-height:95px;resize:vertical}
 </div>
 
 <div id="result-count" class="notice"></div>
- 
+
 <div class="bulk-toolbar">
-  <label class="select-all">
-    <input type="checkbox" id="select-all" onchange="toggleSelectAll(this.checked)">
-    Select All
-  </label>
-
-  <span id="selected-count">0 selected</span>
-
-  <button class="btn danger" id="bulk-delete-btn"
-    onclick="bulkDelete()" disabled>
-    Delete Selected
-  </button>
+<label class="select-all">
+<input type="checkbox" id="select-all" onchange="toggleSelectAll(this.checked)">
+Select All
+</label>
+<span id="selected-count">0 selected</span>
+<button class="btn danger" id="bulk-delete-btn" onclick="bulkDelete()" disabled>Delete Selected</button>
 </div>
 
 <div id="content-list" class="content-list"></div>
 </div>
 </section>
-
 </main>
 </div>
 
@@ -245,30 +231,11 @@ function getContent(){
 try{
 const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
 return Array.isArray(data)?data:[];
-}catch(error){
-return [];
-}
+}catch(error){return [];}
 }
 
 function saveContent(data){
 localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-}
-
-function showSection(section,button){
-["dashboard","add","library"].forEach(id=>{
-document.getElementById(id).hidden=id!==section;
-});
-
-document.getElementById("page-title").textContent=
-section==="add"?"Add Content":
-section==="library"?"Content Library":"Dashboard";
-
-document.querySelectorAll(".nav").forEach(nav=>nav.classList.remove("active"));
-
-if(button)button.classList.add("active");
-
-if(section==="library")renderLibrary();
-updateStats();
 }
 
 function escapeHTML(value){
@@ -277,15 +244,23 @@ return String(value??"").replace(/[&<>"']/g,char=>({
 })[char]);
 }
 
-function validId(item){
-return String(item.id);
+function validId(item){return String(item.id);}
+
+function showSection(section,button){
+["dashboard","add","library"].forEach(id=>{
+document.getElementById(id).hidden=id!==section;
+});
+document.getElementById("page-title").textContent=
+section==="add"?"Add Content":section==="library"?"Content Library":"Dashboard";
+document.querySelectorAll(".nav").forEach(nav=>nav.classList.remove("active"));
+if(button)button.classList.add("active");
+if(section==="library")renderLibrary();
+updateStats();
 }
 
 document.getElementById("content-form").addEventListener("submit",function(e){
 e.preventDefault();
-
 const data=getContent();
-
 const item={
 id:editingId!==null?editingId:Date.now(),
 title:document.getElementById("title").value.trim(),
@@ -297,172 +272,104 @@ genre:document.getElementById("genre").value.trim(),
 description:document.getElementById("description").value.trim(),
 video:document.getElementById("video").value.trim()
 };
-
-if(!item.title){
-alert("Please enter a title.");
-return;
-}
-
+if(!item.title)return alert("Please enter a title.");
 try{
 if(editingId!==null){
 const index=data.findIndex(x=>validId(x)===String(editingId));
-
-if(index===-1){
-alert("Content not found. Please refresh and try again.");
-return;
-}
-
+if(index===-1)return alert("Content not found.");
 data[index]=item;
-saveContent(data);
-alert("Content updated successfully!");
 }else{
 data.push(item);
-saveContent(data);
-alert("Content saved successfully!");
 }
-
+saveContent(data);
+alert(editingId!==null?"Content updated successfully!":"Content saved successfully!");
 resetEditor();
 updateStats();
 renderLibrary();
-
-}catch(error){
-alert("Could not save. Browser storage may be full.");
-}
+}catch(error){alert("Could not save. Browser storage may be full.");}
 });
 
-
 function renderLibrary(){
-  const list=document.getElementById("content-list");
-  const data=getContent();
+const list=document.getElementById("content-list");
+const data=getContent();
+const search=document.getElementById("library-search").value.trim().toLowerCase();
+const category=document.getElementById("category-filter").value;
 
-  const search=document.getElementById("library-search").value.trim().toLowerCase();
-  const category=document.getElementById("category-filter").value;
+const filtered=data.filter(item=>
+String(item.title||"").toLowerCase().includes(search)&&
+(category==="All"||item.category===category)
+);
 
-  const filtered=data.filter(item=>{
-    const matchesTitle=String(item.title||"").toLowerCase().includes(search);
-    const matchesCategory=category==="All"||item.category===category;
-    return matchesTitle&&matchesCategory;
-  });
+document.getElementById("result-count").textContent=
+"Showing "+filtered.length+" of "+data.length+" items";
 
-  document.getElementById("result-count").textContent=
-    "Showing "+filtered.length+" of "+data.length+" items";
+list.innerHTML=filtered.length?filtered.map(item=>`
+<div class="item">
+<input type="checkbox" class="item-select" data-id="${escapeHTML(validId(item))}" onchange="updateBulkControls()" aria-label="Select content">
+<img src="${escapeHTML(item.poster||"")}" alt="Poster" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2254%22 height=%2275%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22white%22 font-size=%229%22 text-anchor=%22middle%22 dy=%22.3em%22%3ENo Poster%3C/text%3E%3C/svg%3E'">
+<div class="item-info">
+<strong>${escapeHTML(item.title||"Untitled")}</strong>
+<small>${escapeHTML(item.category||"Uncategorised")} · ${escapeHTML(item.year||"Year N/A")} · Rating: ${escapeHTML(item.rating||"N/A")}</small>
+</div>
+<div class="item-actions">
+<button class="edit-btn" onclick="editContent('${escapeHTML(validId(item))}')">✎ Edit</button>
+<button class="delete-btn" onclick="deleteContent('${escapeHTML(validId(item))}')">Delete</button>
+</div>
+</div>`).join(""):'<p class="empty">No matching content found.</p>';
 
-  if(!filtered.length){
-    list.innerHTML='<p class="empty">No matching content found.</p>';
-    updateBulkControls();
-    return;
-  }
-
-  list.innerHTML=filtered.map(item=>`
-    <div class="item">
-      <input
-        type="checkbox"
-        class="item-select"
-        data-id="${escapeHTML(validId(item))}"
-        onchange="updateBulkControls()"
-        aria-label="Select ${escapeHTML(item.title||'content')}"
-      >
-
-      <img src="${escapeHTML(item.poster||'')}" alt=""
-        onerror="this.style.visibility='hidden'">
-
-      <div class="item-info">
-        <strong>${escapeHTML(item.title||"Untitled")}</strong>
-        <small>
-          ${escapeHTML(item.category||"Uncategorised")}
-          · ${escapeHTML(item.year||"Year N/A")}
-          · Rating: ${escapeHTML(item.rating||"N/A")}
-        </small>
-      </div>
-
-      <div class="item-actions">
-        <button class="edit-btn"
-          onclick="editContent('${escapeHTML(validId(item))}')">✎ Edit</button>
-
-        <button class="delete-btn"
-          onclick="deleteContent('${escapeHTML(validId(item))}')">Delete</button>
-      </div>
-    </div>
-  `).join("");
-
-  updateBulkControls();
+updateBulkControls();
 }
 
 function toggleSelectAll(checked){
-  document.querySelectorAll(".item-select").forEach(box=>{
-    box.checked=checked;
-  });
-  updateBulkControls();
+document.querySelectorAll(".item-select").forEach(box=>box.checked=checked);
+updateBulkControls();
 }
 
 function updateBulkControls(){
-  const boxes=[...document.querySelectorAll(".item-select")];
-  const selected=boxes.filter(box=>box.checked).length;
-
-  document.getElementById("selected-count").textContent=
-    selected+" selected";
-
-  document.getElementById("bulk-delete-btn").disabled=selected===0;
-
-  const all=document.getElementById("select-all");
-  all.checked=boxes.length>0&&selected===boxes.length;
-  all.indeterminate=selected>0&&selected<boxes.length;
+const boxes=[...document.querySelectorAll(".item-select")];
+const selected=boxes.filter(box=>box.checked).length;
+document.getElementById("selected-count").textContent=selected+" selected";
+document.getElementById("bulk-delete-btn").disabled=selected===0;
+const all=document.getElementById("select-all");
+all.checked=boxes.length>0&&selected===boxes.length;
+all.indeterminate=selected>0&&selected<boxes.length;
 }
 
 function bulkDelete(){
-  const selected=[...document.querySelectorAll(".item-select:checked")]
-    .map(box=>box.dataset.id);
-
-  if(!selected.length)return;
-
-  if(!confirm("Delete "+selected.length+" selected items?"))return;
-
-  const data=getContent().filter(item=>
-    !selected.includes(validId(item))
-  );
-
-  saveContent(data);
-
-  if(editingId!==null&&selected.includes(String(editingId))){
-    resetEditor();
-  }
-
-  document.getElementById("select-all").checked=false;
-
-  renderLibrary();
-  updateStats();
-
-  alert(selected.length+" items deleted successfully!");
+const selected=[...document.querySelectorAll(".item-select:checked")].map(box=>box.dataset.id);
+if(!selected.length)return;
+if(!confirm("Delete "+selected.length+" selected items?"))return;
+const data=getContent().filter(item=>!selected.includes(validId(item)));
+saveContent(data);
+if(editingId!==null&&selected.includes(String(editingId)))resetEditor();
+renderLibrary();
+updateStats();
+alert(selected.length+" items deleted successfully!");
 }
-
 
 function editContent(id){
 const item=getContent().find(x=>validId(x)===String(id));
-
-if(!item){
-alert("Content not found.");
-return;
-}
-
+if(!item)return alert("Content not found.");
 editingId=item.id;
-
-document.getElementById("title").value=item.title||"";
-document.getElementById("category").value=item.category||"Movie";
-document.getElementById("year").value=item.year||"";
-document.getElementById("rating").value=item.rating||"";
-document.getElementById("poster").value=item.poster||"";
-document.getElementById("genre").value=item.genre||"";
-document.getElementById("description").value=item.description||"";
-document.getElementById("video").value=item.video||"";
-
+["title","category","year","rating","poster","genre","description","video"].forEach(key=>{
+document.getElementById(key).value=item[key]||"";
+});
 document.getElementById("form-heading").textContent="Edit Content";
 document.getElementById("save-button").textContent="Save Changes";
 document.getElementById("cancel-edit").style.display="inline-block";
 document.getElementById("edit-label").hidden=false;
-
 updatePosterPreview();
-
 showSection("add");
+}
+
+function resetEditor(){
+editingId=null;
+document.getElementById("content-form").reset();
+document.getElementById("form-heading").textContent="Add New Content";
+document.getElementById("save-button").textContent="Save Content";
+document.getElementById("cancel-edit").style.display="none";
+document.getElementById("edit-label").hidden=true;
+updatePosterPreview();
 }
 
 function cancelEditing(){
@@ -470,41 +377,25 @@ resetEditor();
 showSection("library");
 }
 
-function resetEditor(){
-editingId=null;
-
-document.getElementById("content-form").reset();
-document.getElementById("form-heading").textContent="Add New Content";
-document.getElementById("save-button").textContent="Save Content";
-document.getElementById("cancel-edit").style.display="none";
-document.getElementById("edit-label").hidden=true;
-
-updatePosterPreview();
-}
-
 function deleteContent(id){
-if(!confirm("Delete this content permanently from this browser?"))return;
-
-const data=getContent().filter(item=>validId(item)!==String(id));
-
-saveContent(data);
-
-if(editingId!==null&&String(editingId)===String(id)){
-resetEditor();
-}
-
+if(!confirm("Delete this content?"))return;
+saveContent(getContent().filter(item=>validId(item)!==String(id)));
+if(editingId!==null&&String(editingId)===String(id))resetEditor();
 renderLibrary();
 updateStats();
 }
 
 function updateStats(){
 const data=getContent();
-
 document.getElementById("total-count").textContent=data.length;
-document.getElementById("movie-count").textContent=
-data.filter(item=>item.category==="Movie").length;
-document.getElementById("other-count").textContent=
-data.filter(item=>item.category!=="Movie").length;
+document.getElementById("movie-count").textContent=data.filter(x=>x.category==="Movie").length;
+document.getElementById("other-count").textContent=data.filter(x=>x.category!=="Movie").length;
+
+const categories=["Movie","Series","Anime","K-Drama"];
+document.getElementById("category-stats").innerHTML=categories.map(category=>{
+const count=data.filter(item=>item.category===category).length;
+return `<div style="margin:9px 0">${escapeHTML(category)}: <strong>${count}</strong></div>`;
+}).join("");
 }
 
 function updatePosterPreview(){
@@ -512,94 +403,36 @@ const input=document.getElementById("poster");
 const preview=document.getElementById("poster-preview");
 const message=document.getElementById("preview-message");
 const url=input.value.trim();
-
-if(!url){
-preview.hidden=true;
-message.textContent="Poster preview will appear here.";
-return;
-}
-
-preview.src=url;
+if(!url){preview.hidden=true;message.textContent="Poster preview will appear here.";return;}
 preview.hidden=false;
-message.textContent="Poster preview";
+preview.src=url;
+message.textContent="Loading poster...";
 preview.onerror=()=>{
 preview.hidden=true;
-message.textContent="Could not load poster image.";
+message.textContent="Poster could not be loaded. Check the URL.";
 };
+preview.onload=()=>{message.textContent="Poster preview loaded.";};
 }
 
 document.getElementById("poster").addEventListener("input",updatePosterPreview);
+document.getElementById("content-form").addEventListener("reset",()=>setTimeout(updatePosterPreview,0));
 
 function exportLibrary(){
 const data=getContent();
-
-if(!data.length){
-alert("Your library is empty. Add content before exporting.");
-return;
-}
-
-const json=JSON.stringify(data,null,2);
-const blob=new Blob([json],{type:"application/json"});
+if(!data.length)return alert("Your library is empty.");
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
 const url=URL.createObjectURL(blob);
 const link=document.createElement("a");
-
 link.href=url;
 link.download="content.json";
 document.body.appendChild(link);
 link.click();
 link.remove();
-
 setTimeout(()=>URL.revokeObjectURL(url),1000);
 alert("Library exported! Check your Downloads folder.");
 }
 
-document.getElementById("content-form").addEventListener("reset",()=>{
-setTimeout(updatePosterPreview,0);
-});
-
 updateStats();
-
- 
-.bulk-toolbar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 14px;
-  margin-top: 15px;
-  background: #0b0f19;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.select-all {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.select-all input {
-  width: auto;
-  accent-color: #8b5cf6;
-}
-
-#selected-count {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.bulk-toolbar .btn:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-.item-select {
-  width: auto;
-  accent-color: #8b5cf6;
-  flex-shrink: 0;
-}
-
 </script>
 </body>
 </html>
