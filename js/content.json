@@ -10,5 +10,116 @@
     "genre": "Action",
     "description": "Spider Man test entry",
     "video": ""
+  },
+
+  {
+    "id": "cv001",
+    "title": "Spider-Man: No Way Home",
+    "category": "Movie",
+    "year": "2021",
+    "rating": "8.2",
+    "genre": "Action, Adventure, Sci-Fi",
+    "poster": "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+    "description": "Peter Parker's identity is revealed, changing his life forever.",
+    "video": ""
+  },
+  {
+    "id": "cv002",
+    "title": "Avengers: Endgame",
+    "category": "Movie",
+    "year": "2019",
+    "rating": "8.4",
+    "genre": "Action, Adventure, Sci-Fi",
+    "poster": "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+    "description": "The Avengers unite for one final mission to restore the universe.",
+    "video": ""
+  },
+  {
+    "id": "cv003",
+    "title": "The Amazing Spider-Man",
+    "category": "Movie",
+    "year": "2012",
+    "rating": "6.9",
+    "genre": "Action, Adventure, Sci-Fi",
+    "poster": "https://image.tmdb.org/t/p/w500/f1T6w2z4x7JQx7w8JX2z6X7x8x.jpg",
+    "description": "Peter Parker discovers his powers and uncovers secrets about his family.",
+    "video": ""
+  },
+  {
+    "id": "cv004",
+    "title": "Batman Begins",
+    "category": "Movie",
+    "year": "2005",
+    "rating": "8.2",
+    "genre": "Action, Crime, Drama",
+    "poster": "https://image.tmdb.org/t/p/w500/1P3ZyEq02wcTMd3iE4ebtLvncvH.jpg",
+    "description": "Bruce Wayne begins his journey to become Gotham's protector.",
+    "video": ""
+  },
+  {
+    "id": "cv005",
+    "title": "Interstellar",
+    "category": "Movie",
+    "year": "2014",
+    "rating": "8.7",
+    "genre": "Adventure, Drama, Sci-Fi",
+    "poster": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    "description": "A team of explorers travels beyond this galaxy to find a future for humanity.",
+    "video": ""
+  },
+  {
+    "id": "cv006",
+    "title": "Inception",
+    "category": "Movie",
+    "year": "2010",
+    "rating": "8.8",
+    "genre": "Action, Sci-Fi, Thriller",
+    "poster": "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+    "description": "A skilled thief enters people's dreams to steal and plant ideas.",
+    "video": ""
+  },
+  {
+    "id": "cv007",
+    "title": "Venom",
+    "category": "Movie",
+    "year": "2018",
+    "rating": "6.8",
+    "genre": "Action, Sci-Fi",
+    "poster": "https://image.tmdb.org/t/p/w500/2uNW4WbgBXL25BAbXGLnLqX71Sw.jpg",
+    "description": "Eddie Brock becomes host to an unusual alien symbiote.",
+    "video": ""
+  },
+  {
+    "id": "cv008",
+    "title": "Doctor Strange",
+    "category": "Movie",
+    "year": "2016",
+    "rating": "7.5",
+    "genre": "Action, Adventure, Fantasy",
+    "poster": "https://image.tmdb.org/t/p/w500/uGBVj3bEbCoZbDjjl9wTx6g4xJ.jpg",
+    "description": "A surgeon discovers the hidden world of mystical arts.",
+    "video": ""
+  },
+  {
+    "id": "cv009",
+    "title": "Iron Man",
+    "category": "Movie",
+    "year": "2008",
+    "rating": "7.9",
+    "genre": "Action, Sci-Fi",
+    "poster": "https://image.tmdb.org/t/p/w500/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
+    "description": "Tony Stark builds an advanced suit that changes his life.",
+    "video": ""
+  },
+  {
+    "id": "cv010",
+    "title": "Jurassic World",
+    "category": "Movie",
+    "year": "2015",
+    "rating": "6.9",
+    "genre": "Action, Adventure, Sci-Fi",
+    "poster": "https://image.tmdb.org/t/p/w500/rhr4y79GpxQF9IsfJItRXVaoGs4.jpg",
+    "description": "A dinosaur theme park faces chaos when a new creature escapes.",
+    "video": ""
   }
-]
+
