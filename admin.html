@@ -58,6 +58,67 @@ textarea{min-height:95px;resize:vertical}
 .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
 .top{align-items:flex-start;flex-direction:column}
 }
+
+/* CineVerse Admin 2.0 */
+.library-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.item-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.item button.edit-btn {
+  background: #29204b;
+  color: #d5c4ff;
+}
+
+.item button.delete-btn {
+  background: #51202c;
+  color: #ffc4ce;
+}
+
+.preview-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 12px;
+}
+
+.preview-box img {
+  width: 85px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #222;
+}
+
+.edit-label {
+  color: #c4aaff;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+@media(max-width:600px) {
+  .library-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .item-actions {
+    width: 100%;
+  }
+}
+
 </style>
 </head>
 <body>
