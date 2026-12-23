@@ -49,53 +49,62 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// Convert Admin Panel content into homepage card format
+function normalizeCategory(category) {
+  return String(category || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]/g, "");
+}
+
 function addAdminContent(items) {
   if (!Array.isArray(items)) return;
 
   items.forEach(item => {
-    if (!item || !item.title) return;
+    if (!item || !String(item.title || "").trim()) return;
 
-    const category = String(item.category || "").toLowerCase();
+    const category = normalizeCategory(item.category);
 
-    let target;
+    const categoryMap = {
+      movie: demo.movies,
+      movies: demo.movies,
+      series: demo.series,
+      tvseries: demo.series,
+      anime: demo.anime,
+      kdrama: demo.kdrama
+    };
 
-    if (category === "movie") target = demo.movies;
-    else if (category === "series") target = demo.series;
-    else if (category === "anime") target = demo.anime;
-    else if (category === "k-drama" || category === "kdrama") {
-      target = demo.kdrama;
+    const target = categoryMap[category];
+
+    if (!target) {
+      console.warn("Unsupported category:", item.category);
+      return;
     }
 
-    if (!target) return;
+    const title = String(item.title).trim();
 
-    // Avoid duplicate entries with the same title
     const exists = target.some(entry =>
-      entry[0].toLowerCase() === String(item.title).toLowerCase()
+      entry[0].toLowerCase() === title.toLowerCase()
     );
 
     if (exists) return;
 
-    const meta = [
-      item.year || "Year N/A",
-      item.genre || "Uncategorized"
-    ].join(" · ");
-
     target.push([
-      String(item.title),
-      meta,
+      title,
+      `${item.year || "Year N/A"} · ${item.genre || "Uncategorized"}`,
       String(item.poster || ""),
       String(item.rating || "N/A")
     ]);
   });
 }
 
-// Render homepage rows
 function renderRow(id, items, typeName) {
   const el = document.getElementById(id);
-  if (!el) return;
+  if (!el) {
+    console.warn("Row element not found:", id);
+    return;
+  }
 
-  el.innerHTML = items.map(([title,meta,poster,rating]) => {
+  el.innerHTML = items.map(([title, meta, poster, rating]) => {
     const imageURL = poster
       ? (poster.startsWith("http") ? poster : imageBase + poster)
       : "";
@@ -109,8 +118,7 @@ function renderRow(id, items, typeName) {
 
         <div class="poster-art">
           ${imageURL ? `
-            <img
-              loading="lazy"
+            <img loading="lazy"
               src="${escapeHTML(imageURL)}"
               alt="${escapeHTML(title)} poster"
               onerror="this.style.display='none'">
@@ -134,10 +142,8 @@ function renderAllRows() {
   renderRow("kdrama-row", demo.kdrama, "K-Drama");
 }
 
-// Poster navigation
 function setupPosterNavigation() {
   document.querySelectorAll(".poster-row").forEach(row => {
-
     row.addEventListener("click", event => {
       const card = event.target.closest(".poster-card");
       if (!card) return;
@@ -158,23 +164,19 @@ function setupPosterNavigation() {
         }
       }
     });
-
   });
 }
 
-// Search system
 function setupSearch() {
   const panel = document.getElementById("search-panel");
   const searchInput = document.getElementById("site-search");
   const searchResults = document.getElementById("search-results");
-
   const searchToggle = document.getElementById("search-toggle");
   const searchClose = document.getElementById("search-close");
 
   if (searchToggle && panel) {
     searchToggle.addEventListener("click", () => {
       panel.classList.toggle("open");
-
       if (panel.classList.contains("open") && searchInput) {
         searchInput.focus();
       }
@@ -227,7 +229,6 @@ function setupSearch() {
   });
 }
 
-// Mobile menu
 function setupMobileMenu() {
   const menuToggle = document.getElementById("menu-toggle");
   const mainNav = document.getElementById("main-nav");
@@ -245,35 +246,34 @@ function setupMobileMenu() {
   }
 }
 
-// Load exported Admin Panel library
 async function loadAdminContent() {
   try {
-    const response = await fetch("js/content.json", {
+    const response = await fetch("/cineverse/js/content.json", {
       cache: "no-store"
     });
 
     if (!response.ok) {
-      throw new Error("Could not load content.json");
+      throw new Error(`HTTP ${response.status}`);
     }
 
     const content = await response.json();
 
     if (!Array.isArray(content)) {
-      throw new Error("Invalid content.json format");
+      throw new Error("content.json must contain an array");
     }
 
     addAdminContent(content);
 
-    console.log("CineVerse Admin Content Loaded:", content.length);
+    console.log("CineVerse content loaded:", content.length);
+    console.log("Anime library:", demo.anime);
 
   } catch (error) {
-    console.warn("Admin content could not be loaded:", error);
+    console.error("CineVerse loading error:", error);
   }
 
   renderAllRows();
 }
 
-// Start website
 async function initCineVerse() {
   await loadAdminContent();
 
