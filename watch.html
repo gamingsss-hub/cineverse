@@ -6,136 +6,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Watch | CineVerse</title>
-
 <link rel="stylesheet" href="css/style.css">
 
 <style>
 .watch-page {
-  max-width: 1250px;
-  margin: auto;
-  padding: 110px 24px 60px;
+  max-width:1250px;
+  margin:auto;
+  padding:110px 24px 60px;
 }
-
-.watch-header {
-  margin-bottom: 22px;
-}
-
-.watch-header h1 {
-  font-size: 28px;
-  margin-bottom: 8px;
-}
-
-.watch-header p {
-  color: #939bad;
-  font-size: 13px;
-}
+.watch-header { margin-bottom:22px; }
+.watch-header h1 { font-size:28px; margin-bottom:8px; }
+.watch-header p { color:#939bad; font-size:13px; }
 
 .player-box {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #03040a;
-  border: 1px solid #28243b;
-  border-radius: 16px;
-  overflow: hidden;
-  position: relative;
+  width:100%;
+  aspect-ratio:16/9;
+  background:#03040a;
+  border:1px solid #28243b;
+  border-radius:16px;
+  overflow:hidden;
+  position:relative;
 }
-
-.player-box video {
-  .player-frame {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  background: #03040a;
+.player-box video,
+.player-box iframe {
+  width:100%;
+  height:100%;
+  display:block;
+  border:0;
+  background:#03040a;
 }
-
-.player-frame iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
-}
-
-.player-box {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  position: relative;
-}
-  width: 100%;
-  height: 100%;
-  display: block;
-  background: #03040a;
-}
-
 .player-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 12px;
-  background: radial-gradient(circle, #19152d, #03040a);
-  color: #c8bbff;
-  text-align: center;
-  padding: 20px;
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:12px;
+  background:radial-gradient(circle,#19152d,#03040a);
+  color:#c8bbff;
+  text-align:center;
+  padding:20px;
+  z-index:2;
 }
+.player-placeholder span { font-size:48px; }
+.player-placeholder p { color:#939bad; font-size:13px; }
 
-.player-placeholder span {
-  font-size: 48px;
-}
-
-.player-placeholder p {
-  color: #939bad;
-  font-size: 13px;
-}
-
-.watch-info {
-  margin-top: 25px;
-}
-
-.watch-info h2 {
-  font-size: 25px;
-  margin-bottom: 10px;
-}
-
-.watch-meta {
-  color: #a89bff;
-  font-size: 13px;
-  margin-bottom: 15px;
-}
-
+.watch-info { margin-top:25px; }
+.watch-info h2 { font-size:25px; margin-bottom:10px; }
+.watch-meta { color:#a89bff; font-size:13px; margin-bottom:15px; }
 .watch-overview {
-  color: #a8afbf;
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 850px;
+  color:#a8afbf;
+  font-size:14px;
+  line-height:1.8;
+  max-width:850px;
 }
-
 .watch-back {
-  display: inline-block;
-  margin-top: 25px;
-  color: #c8bbff;
-  text-decoration: none;
-  font-size: 13px;
+  display:inline-block;
+  margin-top:25px;
+  color:#c8bbff;
+  text-decoration:none;
+  font-size:13px;
 }
-
+.episode-area { margin-top:22px; }
+.episode-area select {
+  background:#171426;
+  color:white;
+  border:1px solid #49405f;
+  padding:12px;
+  border-radius:8px;
+  max-width:100%;
+}
+.player-error {
+  color:#ffaaaa;
+  font-size:13px;
+  margin-top:12px;
+}
 @media(max-width:600px) {
-  .watch-page {
-    padding: 100px 15px 40px;
-  }
-
-  .watch-header h1 {
-    font-size: 23px;
-  }
-
-  .watch-info h2 {
-    font-size: 21px;
-  }
-
-  .player-box {
-    border-radius: 10px;
-  }
+  .watch-page { padding:100px 15px 40px; }
+  .watch-header h1 { font-size:23px; }
+  .watch-info h2 { font-size:21px; }
+  .player-box { border-radius:10px; }
 }
 </style>
 </head>
@@ -150,76 +101,302 @@
   </div>
 
   <div class="player-box" id="player-box">
+    <video id="cine-video" controls playsinline preload="metadata"
+      style="display:none"></video>
 
-  <div class="player-frame">
-  <iframe
-    id="cine-player"
-    src=""
-    title="CineVerse Official Trailer"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
-</div>
+    <iframe id="cine-frame"
+      title="CineVerse Video Player"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+      style="display:none">
+    </iframe>
 
     <div class="player-placeholder" id="player-placeholder">
       <span>▶</span>
       <strong>CineVerse Player</strong>
-      <p>Video source will appear here when available.</p>
+      <p id="player-message">Loading video source...</p>
     </div>
-
   </div>
 
+  <div id="player-error" class="player-error"></div>
+
+  <section class="episode-area" id="episode-area" hidden>
+    <label for="episode-select">Select Episode</label>
+    <br><br>
+    <select id="episode-select"></select>
+  </section>
+
   <section class="watch-info">
-
     <h2 id="movie-title">Movie Title</h2>
-
-    <div class="watch-meta" id="movie-meta">
-      CineVerse Original
-    </div>
-
+    <div class="watch-meta" id="movie-meta">CineVerse</div>
     <p class="watch-overview" id="movie-overview">
       Enjoy your entertainment experience on CineVerse.
     </p>
-
-    <a href="index.html" class="watch-back">
-      ← Back to Home
-    </a>
-
+    <a href="index.html" class="watch-back">← Back to Home</a>
   </section>
 
 </main>
 
+<!-- HLS playback support -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
 <script>
-const params = new URLSearchParams(window.location.search);
-const title = params.get("title") || "Unknown Title";
+const params = new URLSearchParams(location.search);
 
-const trailers = {
-  "Inception": "z75o-F6ja2I",
-  "Interstellar": "zSWdZVtXT7E",
-  "Dune: Part Two": "Way9Dexny3w"
-};
+const requestedTitle = params.get("title") || "Unknown Title";
+const requestedId = params.get("id");
+const requestedEpisode = params.get("episode");
 
-const player = document.getElementById("cine-player");
-const placeholder = document.querySelector(".player-placeholder");
+const $ = id => document.getElementById(id);
 
-const trailerId = trailers[title];
+const video = $("cine-video");
+const frame = $("cine-frame");
+const placeholder = $("player-placeholder");
+const message = $("player-message");
+const errorBox = $("player-error");
 
-if (trailerId && player) {
-  player.src = `https://www.youtube-nocookie.com/embed/${trailerId}?rel=0`;
+let hlsInstance = null;
+let currentItem = null;
 
-  if (placeholder) {
-    placeholder.style.display = "none";
+function showMessage(text) {
+  placeholder.style.display = "flex";
+  message.textContent = text;
+}
+
+function hideMessage() {
+  placeholder.style.display = "none";
+}
+
+function resetPlayer() {
+  if (hlsInstance) {
+    hlsInstance.destroy();
+    hlsInstance = null;
   }
-} else {
-  if (player) player.removeAttribute("src");
 
-  if (placeholder) {
-    placeholder.style.display = "flex";
-    placeholder.textContent = "Official trailer is not available yet.";
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  video.style.display = "none";
+
+  frame.src = "about:blank";
+  frame.style.display = "none";
+
+  errorBox.textContent = "";
+}
+
+function findItem(list) {
+  if (!Array.isArray(list)) return null;
+
+  return list.find(item =>
+    (requestedId && String(item.id) === String(requestedId)) ||
+    String(item.title || "").toLowerCase() === requestedTitle.toLowerCase()
+  ) || null;
+}
+
+async function getContent() {
+  // Admin panel data from this browser
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("cineverse_admin_content") || "[]"
+    );
+
+    const match = findItem(saved);
+    if (match) return match;
+  } catch (e) {
+    console.warn("Local content unavailable", e);
+  }
+
+  // Published website content
+  try {
+    const response = await fetch("js/content.json", {
+      cache: "no-store"
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      return findItem(data);
+    }
+  } catch (e) {
+    console.warn("Published content unavailable", e);
+  }
+
+  return null;
+}
+
+function youtubeEmbed(url) {
+  try {
+    const u = new URL(url);
+    let id = "";
+
+    if (u.hostname.includes("youtu.be")) {
+      id = u.pathname.slice(1);
+    } else if (
+      u.hostname.includes("youtube.com") ||
+      u.hostname.includes("youtube-nocookie.com")
+    ) {
+      if (u.pathname.includes("/embed/")) {
+        return url;
+      }
+      id = u.searchParams.get("v") || "";
+    }
+
+    if (id) {
+      return "https://www.youtube-nocookie.com/embed/" +
+        encodeURIComponent(id);
+    }
+  } catch (e) {}
+
+  return null;
+}
+
+function playSource(source) {
+  resetPlayer();
+
+  if (!source || typeof source !== "string") {
+    showMessage("No video source has been added yet.");
+    return;
+  }
+
+  let url;
+
+  try {
+    url = new URL(source.trim());
+  } catch (e) {
+    showMessage("Invalid video URL.");
+    return;
+  }
+
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    showMessage("Only HTTP and HTTPS video URLs are supported.");
+    return;
+  }
+
+  const cleanURL = url.href;
+  const youtube = youtubeEmbed(cleanURL);
+
+  // YouTube video
+  if (youtube) {
+    frame.src = youtube;
+    frame.style.display = "block";
+    hideMessage();
+    return;
+  }
+
+  // HLS stream
+  if (url.pathname.toLowerCase().endsWith(".m3u8")) {
+    video.style.display = "block";
+
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = cleanURL;
+      hideMessage();
+      video.play().catch(() => {});
+      return;
+    }
+
+    if (window.Hls && Hls.isSupported()) {
+      hlsInstance = new Hls();
+      hlsInstance.loadSource(cleanURL);
+      hlsInstance.attachMedia(video);
+
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        hideMessage();
+      });
+
+      hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+        if (data.fatal) {
+          showMessage("This HLS source could not be played.");
+        }
+      });
+      return;
+    }
+
+    showMessage("HLS playback is not supported by this browser.");
+    return;
+  }
+
+  // Direct video URL or signed media URL.
+  // Server must return a browser-playable video response.
+  video.style.display = "block";
+  video.src = cleanURL;
+  hideMessage();
+
+  video.onerror = () => {
+    showMessage(
+      "Video could not be played. The source may be blocked, expired, or unsupported."
+    );
+  };
+}
+
+function showItem(item) {
+  currentItem = item;
+
+  $("watch-title").textContent = item.title || "Now Watching";
+  $("movie-title").textContent = item.title || "Unknown Title";
+
+  $("movie-meta").textContent = [
+    item.year,
+    item.category,
+    item.genre,
+    item.rating ? "★ " + item.rating : ""
+  ].filter(Boolean).join(" · ");
+
+  $("movie-overview").textContent =
+    item.description || "Enjoy your entertainment experience on CineVerse.";
+
+  const episodes = Array.isArray(item.episodes) ? item.episodes : [];
+
+  if (episodes.length) {
+    $("episode-area").hidden = false;
+
+    const select = $("episode-select");
+    select.innerHTML = "";
+
+    episodes.forEach((ep, index) => {
+      const option = document.createElement("option");
+      option.value = index;
+      option.textContent =
+        "Season " + (ep.season || 1) +
+        " · Episode " + (ep.episode || index + 1) +
+        (ep.title ? " · " + ep.title : "");
+      select.appendChild(option);
+    });
+
+    const chosen = episodes.findIndex(ep =>
+      String(ep.episode) === String(requestedEpisode)
+    );
+
+    select.value = chosen >= 0 ? chosen : 0;
+
+    select.onchange = () => {
+      const ep = episodes[Number(select.value)];
+      playSource(ep.video);
+    };
+
+    playSource(episodes[Number(select.value)]?.video);
+  } else {
+    $("episode-area").hidden = true;
+    playSource(item.video);
   }
 }
+
+async function init() {
+  showMessage("Loading CineVerse content...");
+
+  const item = await getContent();
+
+  if (!item) {
+    $("watch-title").textContent = requestedTitle;
+    $("movie-title").textContent = requestedTitle;
+    showMessage("Content not found. Check your published content.json.");
+    return;
+  }
+
+  showItem(item);
+}
+
+init();
 </script>
+
 </body>
 </html>
