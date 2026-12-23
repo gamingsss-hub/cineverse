@@ -255,6 +255,35 @@ player.addEventListener("error", () => {
 });
 
 </script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const title = params.get("title") || "Unknown Title";
 
+const trailers = {
+  "Inception": "z75o-F6ja2I",
+  "Interstellar": "zSWdZVtXT7E",
+  "Dune: Part Two": "Way9Dexny3w"
+};
+
+const player = document.getElementById("cine-player");
+const placeholder = document.querySelector(".player-placeholder");
+
+const trailerId = trailers[title];
+
+if (trailerId && player) {
+  player.src = `https://www.youtube-nocookie.com/embed/${trailerId}?rel=0`;
+
+  if (placeholder) {
+    placeholder.style.display = "none";
+  }
+} else {
+  if (player) player.removeAttribute("src");
+
+  if (placeholder) {
+    placeholder.style.display = "flex";
+    placeholder.textContent = "Official trailer is not available yet.";
+  }
+}
+</script>
 </body>
 </html>
