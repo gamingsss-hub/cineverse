@@ -215,6 +215,21 @@ textarea{min-height:95px;resize:vertical}
 </div>
 
 <div id="result-count" class="notice"></div>
+ 
+<div class="bulk-toolbar">
+  <label class="select-all">
+    <input type="checkbox" id="select-all" onchange="toggleSelectAll(this.checked)">
+    Select All
+  </label>
+
+  <span id="selected-count">0 selected</span>
+
+  <button class="btn danger" id="bulk-delete-btn"
+    onclick="bulkDelete()" disabled>
+    Delete Selected
+  </button>
+</div>
+
 <div id="content-list" class="content-list"></div>
 </div>
 </section>
