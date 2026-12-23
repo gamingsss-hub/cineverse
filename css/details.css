@@ -1,0 +1,133 @@
+.detail-hero {
+  position: relative;
+  min-height: 580px;
+  padding: 130px 7% 70px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 40%, #25204b 0%, transparent 40%),
+    linear-gradient(120deg, #090b12, #111522);
+}
+
+.detail-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #090b12 5%, rgba(9,11,18,.85) 55%, transparent),
+    linear-gradient(0deg, #090b12, transparent);
+  pointer-events: none;
+}
+
+.detail-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 55px;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.detail-poster {
+  width: 290px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px #0009;
+  border: 1px solid #ffffff20;
+}
+
+.detail-poster img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.detail-info {
+  max-width: 650px;
+}
+
+.detail-info h1 {
+  font-size: clamp(36px, 5vw, 65px);
+  line-height: 1.1;
+  margin: 15px 0;
+  color: #fff;
+  font-family: 'Manrope', sans-serif;
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #aeb6c8;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+.detail-meta span {
+  padding: 7px 12px;
+  background: #ffffff0d;
+  border: 1px solid #ffffff12;
+  border-radius: 7px;
+}
+
+.detail-info p {
+  color: #aeb6c8;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.detail-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.detail-buttons button {
+  border: 0;
+  padding: 13px 23px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.primary-btn {
+  color: #fff;
+  background: linear-gradient(110deg, #7655ed, #3478f6);
+}
+
+.secondary-btn {
+  color: #fff;
+  background: #ffffff12;
+  border: 1px solid #ffffff25 !important;
+}
+
+.detail-buttons button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
+
+@media (max-width: 700px) {
+  .detail-hero {
+    padding: 110px 6% 50px;
+  }
+
+  .detail-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .detail-poster {
+    width: 190px;
+  }
+
+  .detail-info h1 {
+    font-size: 38px;
+  }
+}
