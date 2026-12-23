@@ -5,6 +5,7 @@ const title = params.get("title") || "Unknown Title";
 const type = params.get("type") || "Movie";
 
 const imageBase = "https://image.tmdb.org/t/p/w500";
+const placeholder = "https://placehold.co/500x750/171d2c/a89bff?text=CineVerse";
 
 // COMPLETE CINEVERSE LIBRARY
 const library = {
@@ -186,6 +187,7 @@ const library = {
 // FIND SELECTED TITLE
 const item = library[title];
 
+// PAGE ELEMENTS
 const poster = document.getElementById("detail-poster");
 const heading = document.getElementById("detail-title");
 const year = document.getElementById("detail-year");
@@ -207,12 +209,7 @@ if (item) {
   typeElement.textContent = type;
 
   poster.alt = title + " poster";
-
-  if (item.poster) {
-    poster.src = imageBase + item.poster;
-  } else {
-    poster.src = "https://placehold.co/500x750/171d2c/a89bff?text=CineVerse";
-  }
+  poster.src = item.poster ? imageBase + item.poster : placeholder;
 
 } else {
 
@@ -222,54 +219,136 @@ if (item) {
   genre.textContent = type;
   overview.textContent = "Information about this title will be added soon.";
 
-  poster.src = "https://placehold.co/500x750/171d2c/a89bff?text=CineVerse";
+  poster.src = placeholder;
 }
 
-// WATCHLIST
+// ==================================
+// WATCHLIST SYSTEM
+// ==================================
+
+const STORAGE_KEY = "cineverse-watchlist";
+
+function getWatchlist() {
+
+  try {
+
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    if (!Array.isArray(saved)) return [];
+
+    // Convert old string-based data into objects
+    return saved.map(entry => {
+
+      if (typeof entry === "string") {
+
+        const oldItem = library[entry];
+
+        return {
+          title: entry,
+          type: "Movie",
+          poster: oldItem?.poster || "",
+          rating: oldItem?.rating || "",
+          year: oldItem?.year || ""
+        };
+
+      }
+
+      return entry;
+
+    }).filter(entry => entry && typeof entry.title === "string");
+
+  } catch (error) {
+
+    console.error("Watchlist loading error:", error);
+    return [];
+
+  }
+
+}
+
+function saveWatchlist() {
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(watchlist)
+  );
+
+}
+
+let watchlist = getWatchlist();
+
+// Save migrated data in new format
+saveWatchlist();
+
 const listBtn = document.getElementById("list-btn");
+
+function isInWatchlist() {
+
+  return watchlist.some(entry =>
+    entry.title === title && entry.type === type
+  );
+
+}
+
+function updateButton() {
+
+  if (!listBtn) return;
+
+  if (isInWatchlist()) {
+
+    listBtn.textContent = "✓ Added to My List";
+    listBtn.classList.add("added");
+
+  } else {
+
+    listBtn.textContent = "＋ My List";
+    listBtn.classList.remove("added");
+
+  }
+
+}
+
+updateButton();
 
 if (listBtn) {
 
-  let watchlist = [];
-
-  try {
-    watchlist = JSON.parse(
-      localStorage.getItem("cineverse-watchlist") || "[]"
-    );
-
-    if (!Array.isArray(watchlist)) watchlist = [];
-
-  } catch {
-    watchlist = [];
-  }
-
-  function updateButton() {
-    listBtn.textContent = watchlist.includes(title)
-      ? "✓ Added to My List"
-      : "＋ My List";
-  }
-
-  updateButton();
-
   listBtn.addEventListener("click", () => {
 
-    if (watchlist.includes(title)) {
-      watchlist = watchlist.filter(x => x !== title);
+    if (isInWatchlist()) {
+
+      watchlist = watchlist.filter(entry =>
+        !(entry.title === title && entry.type === type)
+      );
+
     } else {
-      watchlist.push(title);
+
+      const newItem = {
+
+        title: title,
+        type: type,
+        poster: item?.poster || "",
+        rating: item?.rating || "",
+        year: item?.year || ""
+
+      };
+
+      watchlist.push(newItem);
+
     }
 
-    localStorage.setItem(
-      "cineverse-watchlist",
-      JSON.stringify(watchlist)
-    );
-
+    saveWatchlist();
     updateButton();
 
   });
+
 }
 
+// ==================================
 // SIMILAR TITLES
+// ==================================
+
 const similarRow = document.getElementById("similar-row");
 
 if (similarRow && item) {
@@ -284,6 +363,7 @@ if (similarRow && item) {
     .slice(0, 6);
 
   similarRow.innerHTML = similar.map(([name, data]) => `
+
     <article class="poster-card"
       tabindex="0"
       role="link"
@@ -291,33 +371,47 @@ if (similarRow && item) {
       data-type="${type}">
 
       <div class="poster-art">
+
         <img
-          src="${data.poster ? imageBase + data.poster : 'https://placehold.co/500x750/171d2c/a89bff?text=CineVerse'}"
+          src="${data.poster ? imageBase + data.poster : placeholder}"
           alt="${name} poster"
           loading="lazy">
 
         <span class="poster-rating">★ ${data.rating}</span>
         <span class="poster-play">▶</span>
+
       </div>
 
       <h3>${name}</h3>
       <div class="card-meta">${data.year} · ${data.genre}</div>
+
     </article>
+
   `).join("");
 
   similarRow.addEventListener("click", event => {
+
     const card = event.target.closest(".poster-card");
+
     if (!card) return;
 
     const url = new URL("details.html", window.location.href);
+
     url.searchParams.set("title", card.dataset.title);
     url.searchParams.set("type", card.dataset.type);
 
     window.location.href = url.href;
+
   });
+
 }
 
+// ==================================
 // TRAILER BUTTON
+// ==================================
+
 document.getElementById("watch-btn")?.addEventListener("click", () => {
+
   alert("Trailer link will be added soon!");
+
 });
