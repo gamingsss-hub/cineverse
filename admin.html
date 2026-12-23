@@ -3,91 +3,67 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CineVerse | Admin Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineVerse | Admin Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--panel:#111522;--border:#252b3d;--muted:#9299ad;--accent:#8b5cf6}
-body{font-family:'DM Sans',sans-serif;background:#090b12;color:#f5f6ff;min-height:100vh}
+:root{--bg:#090b12;--panel:#111522;--border:#252b3d;--muted:#9299ad;--accent:#8b5cf6}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:#f5f6ff;min-height:100vh}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#0d101a;border-right:1px solid var(--border);padding:25px 18px;flex-shrink:0}
-.logo{font:800 23px Manrope;margin-bottom:35px}
-.logo span{color:#9b7bff}
-.side-label{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin:20px 12px 12px}
-.nav{display:block;width:100%;padding:13px 14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#b8bfd1;text-align:left;font-size:14px;cursor:pointer}
+.sidebar{width:235px;background:#0d101a;border-right:1px solid var(--border);padding:24px 16px;flex-shrink:0}
+.logo{font:800 23px Manrope;margin-bottom:30px}.logo span{color:#9b7bff}
+.nav{display:block;width:100%;padding:13px;margin:5px 0;border:0;border-radius:9px;background:transparent;color:#b8bfd1;text-align:left;cursor:pointer}
 .nav.active,.nav:hover{background:#211a3b;color:#c4aaff}
-.main{flex:1;padding:32px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
-h1{font:800 27px Manrope}
-.sub{color:var(--muted);font-size:13px;margin-top:6px}
-.status{font-size:12px;color:#8ee9c4;background:#123126;padding:9px 13px;border-radius:30px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:20px}
-.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font:800 29px Manrope;margin-top:12px}
-.panel{margin-bottom:22px}
-.panel h2{font:700 18px Manrope;margin-bottom:12px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{display:flex;flex-direction:column;gap:8px}
-.field.full{grid-column:1/-1}
+.main{flex:1;padding:30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+h1{font:800 27px Manrope}.sub,small{color:var(--muted)}
+.panel,.stat{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:20px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
+.stat strong{display:block;font:800 28px Manrope;margin-top:10px}
+h2{font:700 18px Manrope;margin-bottom:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}
 label{font-size:12px;color:#b7bfd0}
-input,select,textarea{width:100%;padding:13px;background:#090d17;border:1px solid #30374b;border-radius:9px;color:white;font:14px 'DM Sans';outline:none}
+input,select,textarea{width:100%;padding:12px;background:#090d17;border:1px solid #30374b;border-radius:9px;color:white;font:14px 'DM Sans';outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-textarea{min-height:95px;resize:vertical}
-.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.btn{padding:12px 19px;border:0;border-radius:9px;background:linear-gradient(110deg,#7954ee,#a855f7);color:white;font-weight:700;cursor:pointer}
-.btn.secondary{background:#252b3d}
-.btn.danger{background:#51202c}
+textarea{min-height:85px;resize:vertical}
+.btn{padding:11px 16px;border:0;border-radius:8px;background:linear-gradient(110deg,#7954ee,#a855f7);color:white;font-weight:700;cursor:pointer}
+.secondary{background:#252b3d}.danger{background:#51202c}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.content-list{display:grid;gap:12px;margin-top:18px}
-.item{display:flex;align-items:center;gap:14px;background:#0b0f19;border:1px solid var(--border);padding:12px;border-radius:12px}
-.item img{width:54px;height:75px;object-fit:cover;border-radius:7px;background:#222}
-.item-info{flex:1;min-width:0}
-.item-info strong{display:block;margin-bottom:5px;overflow-wrap:anywhere}
-.item-info small{color:var(--muted)}
-.item-actions{display:flex;gap:8px;flex-wrap:wrap}
-.item button{padding:9px 12px;border:0;border-radius:7px;cursor:pointer;font-weight:600}
-.edit-btn{background:#29204b;color:#d5c4ff}
-.delete-btn{background:#51202c;color:#ffc4ce}
-.empty{color:var(--muted);font-size:13px;padding:15px 0}
-.notice{font-size:12px;color:#b7bfd0;line-height:1.7;margin-top:14px}
-.library-toolbar{display:grid;grid-template-columns:1fr 190px;gap:12px;margin-top:20px}
-.preview-box{display:flex;align-items:center;gap:14px;margin-top:12px}
-.preview-box img{width:75px;height:105px;object-fit:cover;border-radius:8px;background:#222}
-.preview-box span{font-size:12px;color:var(--muted)}
-.edit-label{color:#c4aaff;font-size:12px;margin-bottom:12px}
-.form-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bulk-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:15px;padding:14px;margin-top:15px;background:#0b0f19;border:1px solid var(--border);border-radius:12px}
-.select-all{display:flex;align-items:center;gap:8px;cursor:pointer}
-.select-all input,.item-select{width:auto;accent-color:#8b5cf6}
-#selected-count{color:var(--muted);font-size:13px}
-.cancel-edit{display:none}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
 [hidden]{display:none!important}
+.notice{font-size:12px;color:#b7bfd0;line-height:1.7;margin-top:12px}
+.status{font-size:12px;color:#8ee9c4;background:#123126;padding:9px 13px;border-radius:30px}
+.preview{display:flex;align-items:center;gap:12px;margin-top:10px}
+.preview img{width:65px;height:90px;object-fit:cover;border-radius:7px}
+.episode-card,.item{display:flex;align-items:center;gap:12px;background:#0b0f19;border:1px solid var(--border);padding:12px;border-radius:10px;margin-top:10px}
+.episode-card>div,.item-info{flex:1;min-width:0}
+.episode-card strong,.item-info strong{display:block;overflow-wrap:anywhere;margin-bottom:5px}
+.episode-card small,.item-info small{font-size:12px}
+.item img{width:48px;height:68px;object-fit:cover;border-radius:6px}
+.item-actions{display:flex;gap:7px;flex-wrap:wrap}
+.item button{padding:8px 11px;border:0;border-radius:7px;cursor:pointer}
+.edit-btn{background:#29204b;color:#d5c4ff}.delete-btn{background:#51202c;color:#ffc4ce}
+.library-toolbar{display:grid;grid-template-columns:1fr 180px;gap:10px;margin-top:15px}
+.bulk-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:12px;background:#0b0f19;border:1px solid var(--border);border-radius:10px}
+.bulk-toolbar input,.item-select{width:auto;accent-color:#8b5cf6}
+#selected-count{font-size:12px;color:var(--muted)}
+.episode-form{padding:15px;margin-top:15px;border:1px solid var(--border);border-radius:12px;background:#0b0f19}
+.episode-form h3{font-size:15px;margin-bottom:12px}
 @media(max-width:750px){
-.layout{display:block}
-.sidebar{width:100%;padding:15px}
-.logo{margin-bottom:12px}
-.side-label{display:none}
-.nav{display:inline-block;width:auto;margin:3px;padding:10px}
-.main{padding:20px 14px}
-.stats{grid-template-columns:1fr}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.top{align-items:flex-start;flex-direction:column}
-.library-toolbar{grid-template-columns:1fr}
-.item{align-items:flex-start;flex-wrap:wrap}
-.item-actions{width:100%}
+.layout{display:block}.sidebar{width:100%;padding:14px}.logo{margin-bottom:10px}
+.nav{display:inline-block;width:auto;padding:10px}.main{padding:18px 12px}
+.stats{grid-template-columns:1fr}.form-grid,.library-toolbar{grid-template-columns:1fr}
+.full{grid-column:auto}.top{align-items:flex-start;flex-direction:column}
+.item{flex-wrap:wrap}.item-actions{width:100%}
 }
 </style>
 </head>
-
 <body>
 <div class="layout">
 <aside class="sidebar">
 <div class="logo">Cine<span>Verse</span></div>
-<div class="side-label">MANAGEMENT</div>
 <button class="nav active" onclick="showSection('dashboard',this)">▦ Dashboard</button>
 <button class="nav" onclick="showSection('add',this)">＋ Add Content</button>
 <button class="nav" onclick="showSection('library',this)">▤ Content Library</button>
@@ -95,10 +71,7 @@ textarea{min-height:95px;resize:vertical}
 
 <main class="main">
 <header class="top">
-<div>
-<h1 id="page-title">Dashboard</h1>
-<p class="sub">Manage your CineVerse content</p>
-</div>
+<div><h1 id="page-title">Dashboard</h1><p class="sub">CineVerse Content Management Studio</p></div>
 <div class="status">● Admin Workspace</div>
 </header>
 
@@ -108,31 +81,22 @@ textarea{min-height:95px;resize:vertical}
 <div class="stat"><small>Movies</small><strong id="movie-count">0</strong></div>
 <div class="stat"><small>Series & Other</small><strong id="other-count">0</strong></div>
 </div>
-
 <div class="panel">
 <h2>Welcome to CineVerse Admin</h2>
-<p class="sub">Manage titles you have permission to distribute.</p>
+<p class="sub">Add and manage your movie and episodic content.</p>
 <div class="actions">
-<button class="btn" onclick="showSection('add')">＋ Add New Content</button>
+<button class="btn" onclick="showSection('add')">＋ Add Content</button>
 <button class="btn secondary" onclick="showSection('library')">View Library</button>
 </div>
-<p class="notice">Export your library and publish the JSON to GitHub to update your public website.</p>
+<p class="notice">Content is stored in this browser. Export JSON and publish it to your GitHub repository to update the public website.</p>
 </div>
-
-<div class="panel">
-<h2>Category Overview</h2>
-<div id="category-stats" class="notice"></div>
-</div>
+<div class="panel"><h2>Category Overview</h2><div id="category-stats" class="notice"></div></div>
 </section>
 
 <section id="add" hidden>
 <div class="panel">
-<div class="form-heading">
 <h2 id="form-heading">Add New Content</h2>
-<button type="button" class="btn secondary cancel-edit" id="cancel-edit" onclick="cancelEditing()">Cancel Edit</button>
-</div>
-<p class="edit-label" id="edit-label" hidden>Editing existing content. Original ID will be preserved.</p>
-
+<p id="edit-label" class="notice" hidden>Editing existing content. Its original ID will be preserved.</p>
 <form id="content-form">
 <div class="form-grid">
 <div class="field">
@@ -141,7 +105,7 @@ textarea{min-height:95px;resize:vertical}
 </div>
 <div class="field">
 <label>Category *</label>
-<select id="category" required>
+<select id="category">
 <option value="Movie">Movie</option>
 <option value="Series">Web Series</option>
 <option value="Anime">Anime</option>
@@ -154,49 +118,72 @@ textarea{min-height:95px;resize:vertical}
 </div>
 <div class="field">
 <label>Rating</label>
-<input id="rating" type="number" min="0" max="10" step="0.1" placeholder="8.5">
+<input id="rating" type="number" min="0" max="10" step=".1" placeholder="8.5">
 </div>
 <div class="field full">
 <label>Poster Image URL</label>
 <input id="poster" type="url" placeholder="https://example.com/poster.jpg">
-<div class="preview-box">
-<img id="poster-preview" alt="Poster preview" hidden>
-<span id="preview-message">Poster preview will appear here.</span>
-</div>
+<div class="preview"><img id="poster-preview" hidden alt="Poster preview"><span id="preview-message" class="notice">Poster preview will appear here.</span></div>
 </div>
 <div class="field full">
 <label>Genre</label>
-<input id="genre" placeholder="Action / Drama / Sci-Fi">
+<input id="genre" placeholder="Action, Drama, Sci-Fi">
 </div>
 <div class="field full">
 <label>Description</label>
 <textarea id="description" placeholder="Write a short description..."></textarea>
 </div>
+</div>
+
+<div id="movie-video-field" class="field" style="margin-top:15px">
+<label>Movie Video URL</label>
+<input id="video" type="url" placeholder="Direct MP4 or supported video URL">
+</div>
+
+<div id="episode-manager" hidden>
+<div class="episode-form">
+<h3>＋ Add Season / Episode</h3>
+<div class="form-grid">
+<div class="field">
+<label>Season Number</label>
+<input id="ep-season" type="number" min="1" value="1">
+</div>
+<div class="field">
+<label>Episode Number</label>
+<input id="ep-number" type="number" min="1" value="1">
+</div>
 <div class="field full">
-<label>Authorized Video URL</label>
-<input id="video" type="url" placeholder="https://your-authorized-video-source">
+<label>Episode Title</label>
+<input id="ep-title" placeholder="Episode title">
+</div>
+<div class="field full">
+<label>Episode Video URL</label>
+<input id="ep-video" type="url" placeholder="Direct MP4 or supported video URL">
 </div>
 </div>
+<button type="button" class="btn" style="margin-top:12px" onclick="addEpisode()">＋ Add Episode to List</button>
+</div>
+<h3 style="margin-top:18px">Episode List</h3>
+<div id="episode-list"></div>
+<p class="notice">Episodes are saved inside this series/anime/K-Drama entry. Add each episode separately.</p>
+</div>
+
 <div class="actions">
 <button class="btn" type="submit" id="save-button">Save Content</button>
 <button class="btn secondary" type="reset">Clear Form</button>
+<button class="btn secondary" type="button" id="cancel-edit" onclick="resetEditor();showSection('library')" hidden>Cancel Edit</button>
 </div>
 </form>
-<p class="notice">Only add video sources you own or are licensed to distribute.</p>
+<p class="notice">Only use video sources you own or are permitted to distribute, or videos officially available for embedding.</p>
 </div>
 </section>
 
 <section id="library" hidden>
 <div class="panel">
 <h2>Content Library</h2>
-<p class="sub">Search, filter, edit, select and delete content.</p>
-
-<div class="actions">
-<button class="btn" onclick="exportLibrary()">↓ Export Library (JSON)</button>
-</div>
-
+<div class="actions"><button class="btn" onclick="exportLibrary()">↓ Export Library (JSON)</button></div>
 <div class="library-toolbar">
-<input type="search" id="library-search" placeholder="🔍 Search titles..." oninput="renderLibrary()">
+<input id="library-search" type="search" placeholder="Search titles..." oninput="renderLibrary()">
 <select id="category-filter" onchange="renderLibrary()">
 <option value="All">All Categories</option>
 <option value="Movie">Movies</option>
@@ -205,19 +192,13 @@ textarea{min-height:95px;resize:vertical}
 <option value="K-Drama">K-Drama</option>
 </select>
 </div>
-
 <div id="result-count" class="notice"></div>
-
 <div class="bulk-toolbar">
-<label class="select-all">
-<input type="checkbox" id="select-all" onchange="toggleSelectAll(this.checked)">
-Select All
-</label>
+<label><input type="checkbox" id="select-all" onchange="toggleSelectAll(this.checked)"> Select All</label>
 <span id="selected-count">0 selected</span>
 <button class="btn danger" id="bulk-delete-btn" onclick="bulkDelete()" disabled>Delete Selected</button>
 </div>
-
-<div id="content-list" class="content-list"></div>
+<div id="content-list"></div>
 </div>
 </section>
 </main>
@@ -226,213 +207,171 @@ Select All
 <script>
 const STORAGE_KEY="cineverse_admin_content";
 let editingId=null;
+let draftEpisodes=[];
 
+const $=id=>document.getElementById(id);
 function getContent(){
-try{
-const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
-return Array.isArray(data)?data:[];
-}catch(error){return [];}
+try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));return Array.isArray(data)?data:[]}
+catch(e){return []}
 }
-
-function saveContent(data){
-localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+function saveContent(data){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
+function escapeHTML(v){
+return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
 }
-
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[char]);
-}
-
-function validId(item){return String(item.id);}
-
+function validId(item){return String(item.id)}
 function showSection(section,button){
-["dashboard","add","library"].forEach(id=>{
-document.getElementById(id).hidden=id!==section;
-});
-document.getElementById("page-title").textContent=
-section==="add"?"Add Content":section==="library"?"Content Library":"Dashboard";
-document.querySelectorAll(".nav").forEach(nav=>nav.classList.remove("active"));
+["dashboard","add","library"].forEach(id=>$(id).hidden=id!==section);
+$("page-title").textContent=section==="add"?"Add Content":section==="library"?"Content Library":"Dashboard";
+document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
 if(button)button.classList.add("active");
 if(section==="library")renderLibrary();
 updateStats();
 }
+function updateCategoryFields(){
+const episodic=$("category").value!=="Movie";
+$("episode-manager").hidden=!episodic;
+$("movie-video-field").hidden=episodic;
+}
+$("category").addEventListener("change",updateCategoryFields);
 
-document.getElementById("content-form").addEventListener("submit",function(e){
+function renderEpisodes(){
+$("episode-list").innerHTML=draftEpisodes.length?draftEpisodes.map((ep,i)=>`
+<div class="episode-card">
+<div><strong>S${escapeHTML(ep.season)} · E${escapeHTML(ep.episode)} — ${escapeHTML(ep.title||"Untitled Episode")}</strong>
+<small>${ep.video?"Video URL added":"No video URL added"}</small></div>
+<button type="button" class="btn danger" onclick="removeEpisode(${i})">Remove</button>
+</div>`).join(""):'<p class="notice">No episodes added yet.</p>';
+}
+function addEpisode(){
+const season=Number($("ep-season").value),episode=Number($("ep-number").value);
+const title=$("ep-title").value.trim(),video=$("ep-video").value.trim();
+if(!season||!episode)return alert("Enter season and episode numbers.");
+if(draftEpisodes.some(e=>Number(e.season)===season&&Number(e.episode)===episode))return alert("This episode number already exists in that season.");
+draftEpisodes.push({season,episode,title,video});
+draftEpisodes.sort((a,b)=>a.season-b.season||a.episode-b.episode);
+$("ep-title").value="";$("ep-video").value="";
+$("ep-number").value=episode+1;
+renderEpisodes();
+}
+function removeEpisode(index){draftEpisodes.splice(index,1);renderEpisodes()}
+
+$("content-form").addEventListener("submit",e=>{
 e.preventDefault();
 const data=getContent();
+const category=$("category").value;
 const item={
 id:editingId!==null?editingId:Date.now(),
-title:document.getElementById("title").value.trim(),
-category:document.getElementById("category").value,
-year:document.getElementById("year").value,
-rating:document.getElementById("rating").value,
-poster:document.getElementById("poster").value.trim(),
-genre:document.getElementById("genre").value.trim(),
-description:document.getElementById("description").value.trim(),
-video:document.getElementById("video").value.trim()
+title:$("title").value.trim(),
+category,
+year:$("year").value,
+rating:$("rating").value,
+poster:$("poster").value.trim(),
+genre:$("genre").value.trim(),
+description:$("description").value.trim(),
+video:category==="Movie"?$("video").value.trim():"",
+episodes:category==="Movie"?[]:draftEpisodes
 };
 if(!item.title)return alert("Please enter a title.");
+if(category!=="Movie"&&!item.episodes.length&&!confirm("No episodes added. Save this title anyway?"))return;
 try{
 if(editingId!==null){
 const index=data.findIndex(x=>validId(x)===String(editingId));
-if(index===-1)return alert("Content not found.");
+if(index<0)return alert("Content not found.");
 data[index]=item;
-}else{
-data.push(item);
-}
+}else data.push(item);
 saveContent(data);
-alert(editingId!==null?"Content updated successfully!":"Content saved successfully!");
-resetEditor();
-updateStats();
-renderLibrary();
-}catch(error){alert("Could not save. Browser storage may be full.");}
+alert(editingId!==null?"Content updated!":"Content saved!");
+resetEditor();updateStats();renderLibrary();
+}catch(err){alert("Could not save. Browser storage may be full.")}
 });
 
 function renderLibrary(){
-const list=document.getElementById("content-list");
-const data=getContent();
-const search=document.getElementById("library-search").value.trim().toLowerCase();
-const category=document.getElementById("category-filter").value;
-
-const filtered=data.filter(item=>
-String(item.title||"").toLowerCase().includes(search)&&
-(category==="All"||item.category===category)
-);
-
-document.getElementById("result-count").textContent=
-"Showing "+filtered.length+" of "+data.length+" items";
-
-list.innerHTML=filtered.length?filtered.map(item=>`
+const data=getContent(),search=$("library-search").value.trim().toLowerCase(),cat=$("category-filter").value;
+const filtered=data.filter(x=>String(x.title||"").toLowerCase().includes(search)&&(cat==="All"||x.category===cat));
+$("result-count").textContent=`Showing ${filtered.length} of ${data.length} items`;
+$("content-list").innerHTML=filtered.length?filtered.map(item=>`
 <div class="item">
-<input type="checkbox" class="item-select" data-id="${escapeHTML(validId(item))}" onchange="updateBulkControls()" aria-label="Select content">
-<img src="${escapeHTML(item.poster||"")}" alt="Poster" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2254%22 height=%2275%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22white%22 font-size=%229%22 text-anchor=%22middle%22 dy=%22.3em%22%3ENo Poster%3C/text%3E%3C/svg%3E'">
+<input type="checkbox" class="item-select" data-id="${escapeHTML(validId(item))}" onchange="updateBulkControls()">
+<img src="${escapeHTML(item.poster||"")}" alt="Poster" onerror="this.style.visibility='hidden'">
 <div class="item-info">
 <strong>${escapeHTML(item.title||"Untitled")}</strong>
-<small>${escapeHTML(item.category||"Uncategorised")} · ${escapeHTML(item.year||"Year N/A")} · Rating: ${escapeHTML(item.rating||"N/A")}</small>
+<small>${escapeHTML(item.category||"Other")} · ${escapeHTML(item.year||"Year N/A")} · Rating ${escapeHTML(item.rating||"N/A")} · ${(item.episodes||[]).length} episodes</small>
 </div>
 <div class="item-actions">
-<button class="edit-btn" onclick="editContent('${escapeHTML(validId(item))}')">✎ Edit</button>
+<button class="edit-btn" onclick="editContent('${escapeHTML(validId(item))}')">Edit</button>
 <button class="delete-btn" onclick="deleteContent('${escapeHTML(validId(item))}')">Delete</button>
 </div>
-</div>`).join(""):'<p class="empty">No matching content found.</p>';
-
+</div>`).join(""):'<p class="notice">No matching content found.</p>';
 updateBulkControls();
 }
-
 function toggleSelectAll(checked){
-document.querySelectorAll(".item-select").forEach(box=>box.checked=checked);
-updateBulkControls();
+document.querySelectorAll(".item-select").forEach(b=>b.checked=checked);updateBulkControls();
 }
-
 function updateBulkControls(){
-const boxes=[...document.querySelectorAll(".item-select")];
-const selected=boxes.filter(box=>box.checked).length;
-document.getElementById("selected-count").textContent=selected+" selected";
-document.getElementById("bulk-delete-btn").disabled=selected===0;
-const all=document.getElementById("select-all");
-all.checked=boxes.length>0&&selected===boxes.length;
-all.indeterminate=selected>0&&selected<boxes.length;
+const boxes=[...document.querySelectorAll(".item-select")],selected=boxes.filter(b=>b.checked).length;
+$("selected-count").textContent=selected+" selected";
+$("bulk-delete-btn").disabled=!selected;
+$("select-all").checked=boxes.length>0&&selected===boxes.length;
+$("select-all").indeterminate=selected>0&&selected<boxes.length;
 }
-
 function bulkDelete(){
-const selected=[...document.querySelectorAll(".item-select:checked")].map(box=>box.dataset.id);
-if(!selected.length)return;
-if(!confirm("Delete "+selected.length+" selected items?"))return;
-const data=getContent().filter(item=>!selected.includes(validId(item)));
-saveContent(data);
-if(editingId!==null&&selected.includes(String(editingId)))resetEditor();
-renderLibrary();
-updateStats();
-alert(selected.length+" items deleted successfully!");
+const ids=[...document.querySelectorAll(".item-select:checked")].map(b=>b.dataset.id);
+if(!ids.length||!confirm("Delete "+ids.length+" selected items?"))return;
+saveContent(getContent().filter(x=>!ids.includes(validId(x))));
+if(ids.includes(String(editingId)))resetEditor();
+renderLibrary();updateStats();
 }
-
 function editContent(id){
 const item=getContent().find(x=>validId(x)===String(id));
 if(!item)return alert("Content not found.");
 editingId=item.id;
-["title","category","year","rating","poster","genre","description","video"].forEach(key=>{
-document.getElementById(key).value=item[key]||"";
-});
-document.getElementById("form-heading").textContent="Edit Content";
-document.getElementById("save-button").textContent="Save Changes";
-document.getElementById("cancel-edit").style.display="inline-block";
-document.getElementById("edit-label").hidden=false;
-updatePosterPreview();
-showSection("add");
+["title","category","year","rating","poster","genre","description","video"].forEach(k=>$(k).value=item[k]??"");
+draftEpisodes=Array.isArray(item.episodes)?item.episodes.map(e=>({...e})):[];
+$("form-heading").textContent="Edit Content";
+$("save-button").textContent="Save Changes";
+$("cancel-edit").hidden=false;$("edit-label").hidden=false;
+updateCategoryFields();updatePosterPreview();renderEpisodes();showSection("add");
 }
-
 function resetEditor(){
-editingId=null;
-document.getElementById("content-form").reset();
-document.getElementById("form-heading").textContent="Add New Content";
-document.getElementById("save-button").textContent="Save Content";
-document.getElementById("cancel-edit").style.display="none";
-document.getElementById("edit-label").hidden=true;
-updatePosterPreview();
+editingId=null;draftEpisodes=[];
+$("content-form").reset();
+$("form-heading").textContent="Add New Content";
+$("save-button").textContent="Save Content";
+$("cancel-edit").hidden=true;$("edit-label").hidden=true;
+updateCategoryFields();updatePosterPreview();renderEpisodes();
 }
-
-function cancelEditing(){
-resetEditor();
-showSection("library");
-}
-
 function deleteContent(id){
 if(!confirm("Delete this content?"))return;
-saveContent(getContent().filter(item=>validId(item)!==String(id)));
-if(editingId!==null&&String(editingId)===String(id))resetEditor();
-renderLibrary();
-updateStats();
+saveContent(getContent().filter(x=>validId(x)!==String(id)));
+renderLibrary();updateStats();
 }
-
 function updateStats(){
-const data=getContent();
-document.getElementById("total-count").textContent=data.length;
-document.getElementById("movie-count").textContent=data.filter(x=>x.category==="Movie").length;
-document.getElementById("other-count").textContent=data.filter(x=>x.category!=="Movie").length;
-
-const categories=["Movie","Series","Anime","K-Drama"];
-document.getElementById("category-stats").innerHTML=categories.map(category=>{
-const count=data.filter(item=>item.category===category).length;
-return `<div style="margin:9px 0">${escapeHTML(category)}: <strong>${count}</strong></div>`;
-}).join("");
+const d=getContent();
+$("total-count").textContent=d.length;
+$("movie-count").textContent=d.filter(x=>x.category==="Movie").length;
+$("other-count").textContent=d.length-Number($("movie-count").textContent);
+$("category-stats").innerHTML=["Movie","Series","Anime","K-Drama"].map(c=>
+`<div style="margin:8px 0">${c}: <strong>${d.filter(x=>x.category===c).length}</strong></div>`).join("");
 }
-
 function updatePosterPreview(){
-const input=document.getElementById("poster");
-const preview=document.getElementById("poster-preview");
-const message=document.getElementById("preview-message");
-const url=input.value.trim();
-if(!url){preview.hidden=true;message.textContent="Poster preview will appear here.";return;}
-preview.hidden=false;
-preview.src=url;
-message.textContent="Loading poster...";
-preview.onerror=()=>{
-preview.hidden=true;
-message.textContent="Poster could not be loaded. Check the URL.";
-};
-preview.onload=()=>{message.textContent="Poster preview loaded.";};
+const url=$("poster").value.trim(),img=$("poster-preview"),msg=$("preview-message");
+if(!url){img.hidden=true;msg.textContent="Poster preview will appear here.";return}
+img.hidden=false;img.src=url;msg.textContent="Loading poster...";
+img.onload=()=>msg.textContent="Poster preview loaded.";
+img.onerror=()=>{img.hidden=true;msg.textContent="Poster could not be loaded. Check URL."};
 }
-
-document.getElementById("poster").addEventListener("input",updatePosterPreview);
-document.getElementById("content-form").addEventListener("reset",()=>setTimeout(updatePosterPreview,0));
-
+$("poster").addEventListener("input",updatePosterPreview);
+$("content-form").addEventListener("reset",()=>setTimeout(updatePosterPreview,0));
 function exportLibrary(){
 const data=getContent();
 if(!data.length)return alert("Your library is empty.");
 const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const link=document.createElement("a");
-link.href=url;
-link.download="content.json";
-document.body.appendChild(link);
-link.click();
-link.remove();
+const url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="content.json";document.body.appendChild(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(url),1000);
-alert("Library exported! Check your Downloads folder.");
+alert("Exported! Check your Downloads folder.");
 }
-
-updateStats();
+updateCategoryFields();renderEpisodes();updateStats();
 </script>
 </body>
 </html>
