@@ -217,7 +217,24 @@ textarea{min-height:95px;resize:vertical}
 <button class="btn" onclick="exportLibrary()">↓ Export Library (JSON)</button>
 </div>
 <p class="notice">The exported file can later replace js/content.json in your GitHub repository.</p>
-<div id="content-list" class="content-list"></div>
+<div class="library-toolbar">
+  <input
+    type="search"
+    id="library-search"
+    placeholder="🔍 Search movies, series..."
+    oninput="renderLibrary()"
+  >
+
+  <select id="category-filter" onchange="renderLibrary()">
+    <option value="All">All Categories</option>
+    <option value="Movie">Movies</option>
+    <option value="Series">Web Series</option>
+    <option value="Anime">Anime</option>
+    <option value="K-Drama">K-Drama</option>
+  </select>
+</div>
+
+<div id="content-list"></div>
 </div>
 </section>
 </main>
