@@ -39,163 +39,247 @@ const demo = {
 
 const imageBase = "https://image.tmdb.org/t/p/w500";
 
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
 
+// Convert Admin Panel content into homepage card format
+function addAdminContent(items) {
+  if (!Array.isArray(items)) return;
+
+  items.forEach(item => {
+    if (!item || !item.title) return;
+
+    const category = String(item.category || "").toLowerCase();
+
+    let target;
+
+    if (category === "movie") target = demo.movies;
+    else if (category === "series") target = demo.series;
+    else if (category === "anime") target = demo.anime;
+    else if (category === "k-drama" || category === "kdrama") {
+      target = demo.kdrama;
+    }
+
+    if (!target) return;
+
+    // Avoid duplicate entries with the same title
+    const exists = target.some(entry =>
+      entry[0].toLowerCase() === String(item.title).toLowerCase()
+    );
+
+    if (exists) return;
+
+    const meta = [
+      item.year || "Year N/A",
+      item.genre || "Uncategorized"
+    ].join(" · ");
+
+    target.push([
+      String(item.title),
+      meta,
+      String(item.poster || ""),
+      String(item.rating || "N/A")
+    ]);
+  });
+}
+
+// Render homepage rows
 function renderRow(id, items, typeName) {
   const el = document.getElementById(id);
   if (!el) return;
 
-  el.innerHTML = items.map(([title,meta,poster,rating]) => `
-    <article class="poster-card"
-      tabindex="0"
-      role="link"
-      data-title="${title}"
-      data-type="${typeName}">
+  el.innerHTML = items.map(([title,meta,poster,rating]) => {
+    const imageURL = poster
+      ? (poster.startsWith("http") ? poster : imageBase + poster)
+      : "";
 
-      <div class="poster-art">
-        <img
-          loading="lazy"
-          src="${imageBase + poster}"
-          alt="${title} poster"
-          onerror="this.style.display='none'">
+    return `
+      <article class="poster-card"
+        tabindex="0"
+        role="link"
+        data-title="${escapeHTML(title)}"
+        data-type="${escapeHTML(typeName)}">
 
-        <span class="poster-rating">★ ${rating}</span>
-        <span class="poster-play">▶</span>
-      </div>
+        <div class="poster-art">
+          ${imageURL ? `
+            <img
+              loading="lazy"
+              src="${escapeHTML(imageURL)}"
+              alt="${escapeHTML(title)} poster"
+              onerror="this.style.display='none'">
+          ` : ""}
 
-      <h3>${title}</h3>
-      <div class="card-meta">${meta}</div>
-    </article>
-  `).join("");
+          <span class="poster-rating">★ ${escapeHTML(rating)}</span>
+          <span class="poster-play">▶</span>
+        </div>
+
+        <h3>${escapeHTML(title)}</h3>
+        <div class="card-meta">${escapeHTML(meta)}</div>
+      </article>
+    `;
+  }).join("");
 }
 
+function renderAllRows() {
+  renderRow("movie-row", demo.movies, "Movie");
+  renderRow("series-row", demo.series, "Series");
+  renderRow("anime-row", demo.anime, "Anime");
+  renderRow("kdrama-row", demo.kdrama, "K-Drama");
+}
 
-// Render all homepage sections
-renderRow("movie-row", demo.movies, "Movie");
-renderRow("series-row", demo.series, "Series");
-renderRow("anime-row", demo.anime, "Anime");
-renderRow("kdrama-row", demo.kdrama, "K-Drama");
+// Poster navigation
+function setupPosterNavigation() {
+  document.querySelectorAll(".poster-row").forEach(row => {
 
-
-document.querySelectorAll(".poster-row").forEach(row => {
-
-  row.addEventListener("click", event => {
-
-    const card = event.target.closest(".poster-card");
-    if (!card) return;
-
-    const title = card.dataset.title;
-    const type = card.dataset.type;
-
-    const url = new URL("details.html", window.location.href);
-
-    url.searchParams.set("title", title);
-    url.searchParams.set("type", type);
-
-    window.location.href = url.href;
-
-  });
-
-  row.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
+    row.addEventListener("click", event => {
       const card = event.target.closest(".poster-card");
-      if (card) {
-        event.preventDefault();
-        card.click();
-      }
-    }
-  });
+      if (!card) return;
 
-});
+      const url = new URL("details.html", window.location.href);
+      url.searchParams.set("title", card.dataset.title);
+      url.searchParams.set("type", card.dataset.type);
 
-// SEARCH SYSTEM
-const panel = document.getElementById("search-panel");
-const searchInput = document.getElementById("site-search");
-
-const searchResults = document.getElementById("search-results");
-
-const all = [
-  ...demo.movies.map(x => ({
-    title:x[0], type:"Movie", url:"movies.html"
-  })),
-
-  ...demo.series.map(x => ({
-    title:x[0], type:"Series", url:"series.html"
-  })),
-
-  ...demo.anime.map(x => ({
-    title:x[0], type:"Anime", url:"anime.html"
-  })),
-
-  ...demo.kdrama.map(x => ({
-    title:x[0], type:"K-Drama", url:"series.html"
-  }))
-];
-
-const searchToggle = document.getElementById("search-toggle");
-const searchClose = document.getElementById("search-close");
-
-if (searchToggle && panel) {
-  searchToggle.addEventListener("click", () => {
-    panel.classList.toggle("open");
-
-    if (panel.classList.contains("open")) {
-      searchInput.focus();
-    }
-  });
-}
-
-if (searchClose && panel) {
-  searchClose.addEventListener("click", () => {
-    panel.classList.remove("open");
-  });
-}
-
-if (searchInput && searchResults) {
-
-  searchInput.addEventListener("input", () => {
-
-    const q = searchInput.value.trim().toLowerCase();
-
-    if (!q) {
-      searchResults.innerHTML = "";
-      return;
-    }
-
-    const results = all.filter(x =>
-      x.title.toLowerCase().includes(q) ||
-      x.type.toLowerCase().includes(q)
-    );
-
-    searchResults.innerHTML = results.length
-      ? results.map(x => `
-          <a class="search-result" href="${x.url}">
-            ${x.title}
-            <small>${x.type} ↗</small>
-          </a>
-        `).join("")
-      : `<span class="search-result">No matches found</span>`;
-  });
-}
-
-// MOBILE MENU
-const menuToggle = document.getElementById("menu-toggle");
-const mainNav = document.getElementById("main-nav");
-
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
-  });
-
-  mainNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
+      window.location.href = url.href;
     });
+
+    row.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        const card = event.target.closest(".poster-card");
+        if (card) {
+          event.preventDefault();
+          card.click();
+        }
+      }
+    });
+
   });
 }
 
-// Close search with Escape
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && panel) {
-    panel.classList.remove("open");
+// Search system
+function setupSearch() {
+  const panel = document.getElementById("search-panel");
+  const searchInput = document.getElementById("site-search");
+  const searchResults = document.getElementById("search-results");
+
+  const searchToggle = document.getElementById("search-toggle");
+  const searchClose = document.getElementById("search-close");
+
+  if (searchToggle && panel) {
+    searchToggle.addEventListener("click", () => {
+      panel.classList.toggle("open");
+
+      if (panel.classList.contains("open") && searchInput) {
+        searchInput.focus();
+      }
+    });
   }
-});
+
+  if (searchClose && panel) {
+    searchClose.addEventListener("click", () => {
+      panel.classList.remove("open");
+    });
+  }
+
+  if (searchInput && searchResults) {
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+
+      if (!q) {
+        searchResults.innerHTML = "";
+        return;
+      }
+
+      const all = [
+        ...demo.movies.map(x => ({title:x[0],type:"Movie"})),
+        ...demo.series.map(x => ({title:x[0],type:"Series"})),
+        ...demo.anime.map(x => ({title:x[0],type:"Anime"})),
+        ...demo.kdrama.map(x => ({title:x[0],type:"K-Drama"}))
+      ];
+
+      const results = all.filter(x =>
+        x.title.toLowerCase().includes(q) ||
+        x.type.toLowerCase().includes(q)
+      );
+
+      searchResults.innerHTML = results.length
+        ? results.map(x => `
+            <a class="search-result"
+              href="details.html?title=${encodeURIComponent(x.title)}&type=${encodeURIComponent(x.type)}">
+              ${escapeHTML(x.title)}
+              <small>${escapeHTML(x.type)} ↗</small>
+            </a>
+          `).join("")
+        : `<span class="search-result">No matches found</span>`;
+    });
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && panel) {
+      panel.classList.remove("open");
+    }
+  });
+}
+
+// Mobile menu
+function setupMobileMenu() {
+  const menuToggle = document.getElementById("menu-toggle");
+  const mainNav = document.getElementById("main-nav");
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      mainNav.classList.toggle("open");
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+      });
+    });
+  }
+}
+
+// Load exported Admin Panel library
+async function loadAdminContent() {
+  try {
+    const response = await fetch("js/content.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not load content.json");
+    }
+
+    const content = await response.json();
+
+    if (!Array.isArray(content)) {
+      throw new Error("Invalid content.json format");
+    }
+
+    addAdminContent(content);
+
+    console.log("CineVerse Admin Content Loaded:", content.length);
+
+  } catch (error) {
+    console.warn("Admin content could not be loaded:", error);
+  }
+
+  renderAllRows();
+}
+
+// Start website
+async function initCineVerse() {
+  await loadAdminContent();
+
+  setupPosterNavigation();
+  setupSearch();
+  setupMobileMenu();
+}
+
+initCineVerse();
