@@ -330,48 +330,111 @@ alert("Could not save. Browser storage may be full.");
 }
 });
 
+
 function renderLibrary(){
-const list=document.getElementById("content-list");
-const data=getContent();
+  const list=document.getElementById("content-list");
+  const data=getContent();
 
-const search=document.getElementById("library-search").value.trim().toLowerCase();
-const category=document.getElementById("category-filter").value;
+  const search=document.getElementById("library-search").value.trim().toLowerCase();
+  const category=document.getElementById("category-filter").value;
 
-const filtered=data.filter(item=>{
-const matchesTitle=String(item.title||"").toLowerCase().includes(search);
-const matchesCategory=category==="All"||item.category===category;
-return matchesTitle&&matchesCategory;
-});
+  const filtered=data.filter(item=>{
+    const matchesTitle=String(item.title||"").toLowerCase().includes(search);
+    const matchesCategory=category==="All"||item.category===category;
+    return matchesTitle&&matchesCategory;
+  });
 
-document.getElementById("result-count").textContent=
-"Showing "+filtered.length+" of "+data.length+" items";
+  document.getElementById("result-count").textContent=
+    "Showing "+filtered.length+" of "+data.length+" items";
 
-if(!filtered.length){
-list.innerHTML='<p class="empty">No matching content found.</p>';
-return;
+  if(!filtered.length){
+    list.innerHTML='<p class="empty">No matching content found.</p>';
+    updateBulkControls();
+    return;
+  }
+
+  list.innerHTML=filtered.map(item=>`
+    <div class="item">
+      <input
+        type="checkbox"
+        class="item-select"
+        data-id="${escapeHTML(validId(item))}"
+        onchange="updateBulkControls()"
+        aria-label="Select ${escapeHTML(item.title||'content')}"
+      >
+
+      <img src="${escapeHTML(item.poster||'')}" alt=""
+        onerror="this.style.visibility='hidden'">
+
+      <div class="item-info">
+        <strong>${escapeHTML(item.title||"Untitled")}</strong>
+        <small>
+          ${escapeHTML(item.category||"Uncategorised")}
+          · ${escapeHTML(item.year||"Year N/A")}
+          · Rating: ${escapeHTML(item.rating||"N/A")}
+        </small>
+      </div>
+
+      <div class="item-actions">
+        <button class="edit-btn"
+          onclick="editContent('${escapeHTML(validId(item))}')">✎ Edit</button>
+
+        <button class="delete-btn"
+          onclick="deleteContent('${escapeHTML(validId(item))}')">Delete</button>
+      </div>
+    </div>
+  `).join("");
+
+  updateBulkControls();
 }
 
-list.innerHTML=filtered.map(item=>`
-<div class="item">
-<img src="${escapeHTML(item.poster||'')}" alt=""
-onerror="this.style.visibility='hidden'">
-
-<div class="item-info">
-<strong>${escapeHTML(item.title||"Untitled")}</strong>
-<small>
-${escapeHTML(item.category||"Uncategorised")}
- · ${escapeHTML(item.year||"Year N/A")}
- · Rating: ${escapeHTML(item.rating||"N/A")}
-</small>
-</div>
-
-<div class="item-actions">
-<button class="edit-btn" onclick="editContent('${escapeHTML(validId(item))}')">✎ Edit</button>
-<button class="delete-btn" onclick="deleteContent('${escapeHTML(validId(item))}')">Delete</button>
-</div>
-</div>
-`).join("");
+function toggleSelectAll(checked){
+  document.querySelectorAll(".item-select").forEach(box=>{
+    box.checked=checked;
+  });
+  updateBulkControls();
 }
+
+function updateBulkControls(){
+  const boxes=[...document.querySelectorAll(".item-select")];
+  const selected=boxes.filter(box=>box.checked).length;
+
+  document.getElementById("selected-count").textContent=
+    selected+" selected";
+
+  document.getElementById("bulk-delete-btn").disabled=selected===0;
+
+  const all=document.getElementById("select-all");
+  all.checked=boxes.length>0&&selected===boxes.length;
+  all.indeterminate=selected>0&&selected<boxes.length;
+}
+
+function bulkDelete(){
+  const selected=[...document.querySelectorAll(".item-select:checked")]
+    .map(box=>box.dataset.id);
+
+  if(!selected.length)return;
+
+  if(!confirm("Delete "+selected.length+" selected items?"))return;
+
+  const data=getContent().filter(item=>
+    !selected.includes(validId(item))
+  );
+
+  saveContent(data);
+
+  if(editingId!==null&&selected.includes(String(editingId))){
+    resetEditor();
+  }
+
+  document.getElementById("select-all").checked=false;
+
+  renderLibrary();
+  updateStats();
+
+  alert(selected.length+" items deleted successfully!");
+}
+
 
 function editContent(id){
 const item=getContent().find(x=>validId(x)===String(id));
