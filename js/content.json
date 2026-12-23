@@ -121,5 +121,17 @@
     "poster": "https://image.tmdb.org/t/p/w500/rhr4y79GpxQF9IsfJItRXVaoGs4.jpg",
     "description": "A dinosaur theme park faces chaos when a new creature escapes.",
     "video": ""
+  },
+  {
+    "id": 1798038833786,
+    "title": "- Avatar: The Way of Water",
+    "category": "Movie",
+    "year": "2022",
+    "rating": "7.6",
+    "poster": "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+    "genre": "Sci-Fi, Adventure",
+    "description": "- Jake Sully and his family explore the oceans of Pandora.",
+    "video": "https://yupflix.org/vapi/go?k=VfKdUeRv2-5XU91sxmTnnukLOasruI6mJsCV2veVZzEBwxDdAO8w5sZeWY3kX-1Pq5D-dYp4sCOatyeG6GAVDZCWew9oeW2aNsBozxeUgn6OzFgeGoYLl6kltObXFfW3BBv9waaoGvUevy0kgW2KfbS_w47n5hRMcSWLBrTemD2gYxigkTFd0od05qpF6ZzD1MS7iiy0uj4iwrPP567jnF7Ccsyj23EbY954PkzjNV5DtGyT1EZuHtK0M5EfOumwsg&m=d"
   }
 ]
+
