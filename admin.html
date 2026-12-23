@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVerse | Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#090b12;color:#f5f6ff;min-height:100vh}
+:root{--panel:#111522;--border:#252b3d;--muted:#9299ad;--accent:#8b5cf6;--cyan:#22d3ee}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d101a;border-right:1px solid var(--border);padding:28px 18px;flex-shrink:0}
+.logo{font:800 23px Manrope;margin-bottom:38px}
+.logo span{color:#9b7bff}
+.side-label{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin:25px 12px 12px}
+.nav{display:block;width:100%;padding:13px 14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#b8bfd1;text-align:left;font-size:14px;cursor:pointer}
+.nav.active,.nav:hover{background:#211a3b;color:#c4aaff}
+.main{flex:1;padding:32px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+h1{font:800 27px Manrope}
+.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.status{font-size:12px;color:#8ee9c4;background:#123126;padding:9px 13px;border-radius:30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:25px}
+.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font:800 29px Manrope;margin-top:12px}
+.panel{margin-bottom:22px}
+.panel h2{font:700 18px Manrope;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:#b7bfd0}
+input,select,textarea{width:100%;padding:13px;background:#090d17;border:1px solid #30374b;border-radius:9px;color:white;font:14px 'DM Sans';outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:95px;resize:vertical}
+.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{padding:12px 19px;border:0;border-radius:9px;background:linear-gradient(110deg,#7954ee,#a855f7);color:white;font-weight:700;cursor:pointer}
+.btn.secondary{background:#252b3d}
+.btn.danger{background:#51202c}
+.content-list{display:grid;gap:12px}
+.item{display:flex;align-items:center;gap:14px;background:#0b0f19;border:1px solid var(--border);padding:12px;border-radius:12px}
+.item img{width:54px;height:75px;object-fit:cover;border-radius:7px;background:#222}
+.item-info{flex:1;min-width:0}
+.item-info strong{display:block;margin-bottom:5px}
+.item-info small{color:var(--muted)}
+.item button{padding:8px 11px;border:0;border-radius:7px;background:#51202c;color:#ffc4ce;cursor:pointer}
+.empty{color:var(--muted);font-size:13px;padding:15px 0}
+.notice{font-size:12px;color:#b7bfd0;line-height:1.7;margin-top:14px}
+@media(max-width:750px){
+ .layout{display:block}.sidebar{width:100%;padding:15px}
+ .logo{margin-bottom:12px}.side-label{display:none}
+ .nav{display:inline-block;width:auto;margin:3px;padding:10px}
+ .main{padding:20px 14px}.stats{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+ .top{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">Cine<span>Verse</span></div>
+  <div class="side-label">MANAGEMENT</div>
+  <button class="nav active" onclick="showSection('dashboard',this)">▦ Dashboard</button>
+  <button class="nav" onclick="showSection('add',this)">＋ Add Content</button>
+  <button class="nav" onclick="showSection('library',this)">▤ Content Library</button>
+</aside>
+
+<main class="main">
+  <header class="top">
+    <div>
+      <h1 id="page-title">Dashboard</h1>
+      <p class="sub">Manage your CineVerse content</p>
+    </div>
+    <div class="status">● Admin Workspace</div>
+  </header>
+
+  <section id="dashboard">
+    <div class="stats">
+      <div class="stat"><small>Total Content</small><strong id="total-count">0</strong></div>
+      <div class="stat"><small>Movies</small><strong id="movie-count">0</strong></div>
+      <div class="stat"><small>Series & Other</small><strong id="other-count">0</strong></div>
+    </div>
+    <div class="panel">
+      <h2>Welcome to CineVerse Admin</h2>
+      <p class="sub">Add and manage the titles you have permission to distribute.</p>
+      <div class="actions">
+        <button class="btn" onclick="showSection('add')">＋ Add New Content</button>
+        <button class="btn secondary" onclick="showSection('library')">View Library</button>
+      </div>
+      <p class="notice">Prototype storage: content is saved only in this browser. It will not automatically sync to other devices or update your public website yet.</p>
+    </div>
+  </section>
+
+  <section id="add" hidden>
+    <div class="panel">
+      <h2>Add New Content</h2>
+      <form id="content-form">
+        <div class="form-grid">
+
+          <div class="field">
+            <label>Content Title *</label>
+            <input id="title" required placeholder="Enter title">
+          </div>
+
+          <div class="field">
+            <label>Category *</label>
+            <select id="category" required>
+              <option value="Movie">Movie</option>
+              <option value="Series">Web Series</option>
+              <option value="Anime">Anime</option>
+              <option value="K-Drama">K-Drama</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Release Year</label>
+            <input id="year" type="number" min="1900" max="2100" placeholder="2026">
+          </div>
+
+          <div class="field">
+            <label>Rating</label>
+            <input id="rating" type="number" min="0" max="10" step="0.1" placeholder="8.5">
+          </div>
+
+          <div class="field full">
+            <label>Poster Image URL</label>
+            <input id="poster" type="url" placeholder="https://example.com/poster.jpg">
+          </div>
+
+          <div class="field full">
+            <label>Genre</label>
+            <input id="genre" placeholder="Action / Drama / Sci-Fi">
+          </div>
+
+          <div class="field full">
+            <label>Description</label>
+            <textarea id="description" placeholder="Write a short description..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Authorized Video URL</label>
+            <input id="video" type="url" placeholder="https://your-authorized-video-source">
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Save Content</button>
+          <button class="btn secondary" type="reset">Clear Form</button>
+        </div>
+      </form>
+      <p class="notice">Only add video sources you own or are licensed to distribute. This prototype stores a URL; it does not upload or host video files.</p>
+    </div>
+  </section>
+
+  <section id="library" hidden>
+    <div class="panel">
+      <h2>Content Library</h2>
+      <div id="content-list" class="content-list"></div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+const STORAGE_KEY = "cineverse_admin_content";
+
+function getContent(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  }catch(error){
+    return [];
+  }
+}
+
+function saveContent(data){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}
+
+function showSection(section,button){
+  ["dashboard","add","library"].forEach(id=>{
+    document.getElementById(id).hidden = id !== section;
+  });
+
+  document.getElementById("page-title").textContent =
+    section === "add" ? "Add Content" :
+    section === "library" ? "Content Library" : "Dashboard";
+
+  document.querySelectorAll(".nav").forEach(nav=>nav.classList.remove("active"));
+  if(button) button.classList.add("active");
+
+  if(section === "library") renderLibrary();
+  updateStats();
+}
+
+document.getElementById("content-form").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const item = {
+    id: Date.now(),
+    title: document.getElementById("title").value.trim(),
+    category: document.getElementById("category").value,
+    year: document.getElementById("year").value,
+    rating: document.getElementById("rating").value,
+    poster: document.getElementById("poster").value.trim(),
+    genre: document.getElementById("genre").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    video: document.getElementById("video").value.trim()
+  };
+
+  const data = getContent();
+  data.push(item);
+
+  try{
+    saveContent(data);
+    alert("Content saved successfully!");
+    this.reset();
+    updateStats();
+    renderLibrary();
+  }catch(error){
+    alert("Could not save. Browser storage may be full.");
+  }
+});
+
+function renderLibrary(){
+  const list = document.getElementById("content-list");
+  const data = getContent();
+
+  if(!data.length){
+    list.innerHTML = '<p class="empty">No content added yet. Click Add Content to begin.</p>';
+    return;
+  }
+
+  list.innerHTML = data.map(item=>`
+    <div class="item">
+      <img src="${escapeHTML(item.poster || '')}" alt=""
+        onerror="this.style.visibility='hidden'">
+      <div class="item-info">
+        <strong>${escapeHTML(item.title)}</strong>
+        <small>${escapeHTML(item.category)} · ${escapeHTML(item.year || "Year N/A")}</small>
+      </div>
+      <button onclick="deleteContent(${Number(item.id)})">Delete</button>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function deleteContent(id){
+  if(!confirm("Delete this content?")) return;
+  const data = getContent().filter(item=>item.id !== id);
+  saveContent(data);
+  renderLibrary();
+  updateStats();
+}
+
+function updateStats(){
+  const data = getContent();
+  document.getElementById("total-count").textContent = data.length;
+  document.getElementById("movie-count").textContent =
+    data.filter(item=>item.category==="Movie").length;
+  document.getElementById("other-count").textContent =
+    data.filter(item=>item.category!=="Movie").length;
+}
+
+updateStats();
+</script>
+</body>
+</html>
