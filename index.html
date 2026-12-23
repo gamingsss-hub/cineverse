@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>CineVerse — Movies, Series & Anime</title>
+  <meta name="description" content="Discover movies, web series, anime and dramas on CineVerse.">
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#home"><span class="logo-icon">C</span><span>CINE<span class="logo-accent">VERSE</span></span></a>
+    <nav class="main-nav" id="main-nav">
+      <a class="active" href="#home">Home</a>
+      <a href="#movies">Movies</a>
+      <a href="#series">Web Series</a>
+      <a href="#anime">Anime</a>
+      <a href="#categories">Categories</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="search-toggle" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      <a class="login-btn" href="#account">Sign in</a>
+      <button class="menu-btn" id="menu-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="search-panel">
+    <div class="search-wrap"><span>⌕</span><input id="site-search" type="search" placeholder="Search movies, series, anime..." autocomplete="off"><button id="search-close" aria-label="Close search">✕</button></div>
+    <p id="search-hint">Search the demo library by title or category.</p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-backdrop"></div>
+      <div class="hero-content">
+        <div class="hero-kicker"><span class="live-dot"></span> YOUR ENTERTAINMENT DESTINATION</div>
+        <h1>Every story.<br><em>One universe.</em></h1>
+        <p class="hero-description">Explore the worlds of cinema, binge-worthy series and anime adventures — all in one place.</p>
+        <div class="hero-buttons">
+          <a href="#movies" class="primary-btn"><span>▸</span> Explore movies</a>
+          <a href="#categories" class="secondary-btn">Browse categories</a>
+        </div>
+        <div class="hero-meta"><span>✦ Curated discovery</span><span>•</span><span>Movies · Series · Anime</span></div>
+      </div>
+      <div class="hero-side-label">DISCOVER WHAT'S NEXT <span>↗</span></div>
+      <div class="hero-pagination"><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="quick-categories" id="categories">
+      <a class="category-tile tile-movies" href="#movies"><span class="category-symbol">▣</span><span><b>Movies</b><small>Big screen stories</small></span><strong>↗</strong></a>
+      <a class="category-tile tile-series" href="#series"><span class="category-symbol">▤</span><span><b>Web Series</b><small>Stories that continue</small></span><strong>↗</strong></a>
+      <a class="category-tile tile-anime" href="#anime"><span class="category-symbol">✦</span><span><b>Anime</b><small>Beyond imagination</small></span><strong>↗</strong></a>
+      <a class="category-tile tile-drama" href="#series"><span class="category-symbol">♡</span><span><b>K-Drama</b><small>Feel every moment</small></span><strong>↗</strong></a>
+    </section>
+
+    <section class="content-section" id="movies">
+      <div class="section-top"><div><div class="eyebrow">HANDPICKED FOR YOU</div><h2>Popular <em>Movies</em></h2><p>Stories everyone's talking about.</p></div><a class="view-all" href="movies.html">View all <span>↗</span></a></div>
+      <div class="poster-row" id="movie-row"></div>
+    </section>
+
+    <section class="content-section" id="series">
+      <div class="section-top"><div><div class="eyebrow">YOUR NEXT BINGE</div><h2>Trending <em>Series</em></h2><p>One episode is never enough.</p></div><a class="view-all" href="series.html">View all <span>↗</span></a></div>
+      <div class="poster-row" id="series-row"></div>
+    </section>
+
+    <section class="content-section anime-section" id="anime">
+      <div class="section-top"><div><div class="eyebrow">ANOTHER WORLD AWAITS</div><h2>Explore <em>Anime</em></h2><p>Discover unforgettable animated worlds.</p></div><a class="view-all" href="anime.html">View all <span>↗</span></a></div>
+      <div class="poster-row" id="anime-row"></div>
+    </section>
+
+    <section class="wide-promo">
+      <div><div class="eyebrow">FIND YOUR NEXT FAVOURITE</div><h2>What are you<br>in the mood for?</h2><p>Browse by genre, language and the kind of story you love.</p><a href="#categories" class="primary-btn">Explore the library <span>↗</span></a></div>
+      <div class="genre-cloud"><span>Action</span><span>Romance</span><span>Thriller</span><span>Fantasy</span><span>Comedy</span><span>Sci-Fi</span><span>Adventure</span><span>Mystery</span></div>
+    </section>
+  </main>
+
+  <footer id="account"><a class="logo" href="#home"><span class="logo-icon">C</span><span>CINE<span class="logo-accent">VERSE</span></span></a><p>Discover your next story.</p><small>© 2026 CineVerse. Use only authorised content and artwork.</small></footer>
+</body>
+</html>
