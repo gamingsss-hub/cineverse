@@ -190,71 +190,7 @@
 
 </main>
 
-<script>
 
-const params = new URLSearchParams(window.location.search);
-
-const title = params.get("title") || "Unknown Title";
-const type = params.get("type") || "Movie";
-
-const movieLibrary = {
-
-  "Inception": {
-    year: "2010",
-    rating: "8.8",
-    genre: "Sci-Fi / Thriller",
-    overview: "A skilled thief enters people's dreams to steal secrets, but his latest mission challenges everything he knows."
-  },
-
-  "Interstellar": {
-    year: "2014",
-    rating: "8.7",
-    genre: "Sci-Fi / Drama",
-    overview: "A team of explorers travels beyond our galaxy in search of a future for humanity."
-  },
-
-  "Dune: Part Two": {
-    year: "2024",
-    rating: "8.5",
-    genre: "Adventure / Sci-Fi",
-    overview: "Paul Atreides joins the Fremen while facing his destiny on the desert planet Arrakis."
-  }
-
-};
-
-const item = movieLibrary[title];
-
-document.getElementById("watch-title").textContent = title;
-document.getElementById("movie-title").textContent = title;
-
-if (item) {
-
-  document.getElementById("movie-meta").textContent =
-    `${item.year} · ★ ${item.rating} · ${type} · ${item.genre}`;
-
-  document.getElementById("movie-overview").textContent =
-    item.overview;
-
-} else {
-
-  document.getElementById("movie-meta").textContent = type;
-
-}
-
-const player = document.getElementById("cine-player");
-const placeholder = document.getElementById("player-placeholder");
-
-// Hide placeholder when a playable video is loaded
-player.addEventListener("loadeddata", () => {
-  placeholder.style.display = "none";
-});
-
-// Show placeholder if video cannot load
-player.addEventListener("error", () => {
-  placeholder.style.display = "flex";
-});
-
-</script>
 <script>
 const params = new URLSearchParams(window.location.search);
 const title = params.get("title") || "Unknown Title";
