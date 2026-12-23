@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVerse | Anime Universe</title>
+<link rel="stylesheet" href="css/anime.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">CINE<span>VERSE</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="series.html">Series</a>
+        <a href="anime.html" class="active">Anime</a>
+    </nav>
+
+    <a href="#anime-list" class="watch-btn">Explore Anime</a>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">WELCOME TO ANIME WORLD</span>
+        <h1>Beyond Reality.<br>
+        <span>Beyond Imagination.</span></h1>
+
+        <p>
+        Explore legendary anime movies, exciting adventures,
+        unforgettable characters and amazing stories.
+        </p>
+
+        <a href="#anime-list" class="main-btn">Explore Collection →</a>
+    </div>
+    <div class="hero-circle">アニメ</div>
+</section>
+
+<section class="stats">
+    <div><h2>100+</h2><p>Anime Worlds</p></div>
+    <div><h2>10+</h2><p>Genres</p></div>
+    <div><h2>HD</h2><p>Discovery</p></div>
+</section>
+
+<section class="catalog" id="anime-list">
+
+    <div class="heading">
+        <div>
+            <span class="tag">DISCOVER YOUR NEXT FAVOURITE</span>
+            <h2>Explore Anime</h2>
+        </div>
+        <span id="total">12 Anime</span>
+    </div>
+
+    <div class="filters">
+        <input type="search" id="search" placeholder="Search anime...">
+
+        <select id="genre">
+            <option value="all">All Genres</option>
+            <option value="Action">Action</option>
+            <option value="Fantasy">Fantasy</option>
+            <option value="Romance">Romance</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+        </select>
+
+        <select id="type">
+            <option value="all">All Types</option>
+            <option value="Series">Series</option>
+            <option value="Movie">Movie</option>
+        </select>
+
+        <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="az">A to Z</option>
+            <option value="za">Z to A</option>
+        </select>
+    </div>
+
+    <div class="anime-grid" id="animeGrid"></div>
+
+    <div class="empty" id="empty" hidden>
+        <h2>No Anime Found</h2>
+        <p>Try another search.</p>
+    </div>
+
+</section>
+
+<footer>
+    <h2>CINEVERSE</h2>
+    <p>Your universe of entertainment.</p>
+    <p>© 2026 CineVerse</p>
+</footer>
+
+<script src="js/anime.js"></script>
+</body>
+</html>
