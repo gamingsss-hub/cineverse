@@ -410,8 +410,14 @@ if (similarRow && item) {
 // TRAILER BUTTON
 // ==================================
 
+// WATCH PAGE NAVIGATION
 document.getElementById("watch-btn")?.addEventListener("click", () => {
 
-  alert("Trailer link will be added soon!");
+  const url = new URL("watch.html", window.location.href);
+
+  url.searchParams.set("title", title);
+  url.searchParams.set("type", type);
+
+  window.location.href = url.href;
 
 });
