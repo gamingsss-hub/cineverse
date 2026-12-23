@@ -1,100 +1,99 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CineVerse | Anime Universe</title>
-<link rel="stylesheet" href="css/anime.css">
-</head>
-<body>
+document.addEventListener("DOMContentLoaded", function () {
 
-<header class="navbar">
-    <a href="index.html" class="logo">CINE<span>VERSE</span></a>
+const animeData = [
+["Attack on Titan","Series",2013,"9.1",["Action","Fantasy"],"巨人","#66445b","#18243a"],
+["Demon Slayer","Series",2019,"8.6",["Action","Fantasy"],"鬼滅","#b34d43","#30223b"],
+["Your Name","Movie",2016,"8.4",["Romance","Fantasy"],"君の名","#527fae","#bd779e"],
+["Jujutsu Kaisen","Series",2020,"8.5",["Action","Fantasy"],"呪術","#493a80","#16172c"],
+["Spirited Away","Movie",2001,"8.6",["Adventure","Fantasy"],"千と千","#408a78","#1d3442"],
+["One Punch Man","Series",2015,"8.7",["Action","Comedy"],"一撃","#d28a52","#49334c"],
+["Weathering With You","Movie",2019,"7.5",["Romance","Fantasy"],"天気","#528bb9","#47527d"],
+["Haikyuu","Series",2014,"8.7",["Comedy","Adventure"],"排球","#d77b35","#2e4263"],
+["Death Note","Series",2006,"8.9",["Fantasy","Drama"],"DEATH","#46404c","#10131e"],
+["Suzume","Movie",2022,"7.6",["Adventure","Fantasy"],"すずめ","#5683a6","#b17c9c"],
+["Dr. Stone","Series",2019,"8.1",["Adventure","Sci-Fi"],"STONE","#5e9b8b","#344c63"],
+["Akira","Movie",1988,"8.0",["Action","Sci-Fi"],"アキラ","#bd554a","#25243d"]
+];
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="movies.html">Movies</a>
-        <a href="series.html">Series</a>
-        <a href="anime.html" class="active">Anime</a>
-    </nav>
+const grid = document.getElementById("animeGrid");
+const search = document.getElementById("search");
+const genre = document.getElementById("genre");
+const type = document.getElementById("type");
+const sort = document.getElementById("sort");
+const total = document.getElementById("total");
+const empty = document.getElementById("empty");
 
-    <a href="#anime-list" class="watch-btn">Explore Anime</a>
-</header>
+if (!grid || !search || !genre || !type || !sort) {
+    console.error("Anime page HTML IDs are missing.");
+    return;
+}
 
-<section class="hero">
-    <div class="hero-content">
-        <span class="tag">WELCOME TO ANIME WORLD</span>
-        <h1>Beyond Reality.<br>
-        <span>Beyond Imagination.</span></h1>
+function renderAnime() {
 
-        <p>
-        Explore legendary anime movies, exciting adventures,
-        unforgettable characters and amazing stories.
-        </p>
+let results = animeData.filter(a => {
+return (
+a[0].toLowerCase().includes(search.value.toLowerCase()) &&
+(genre.value === "all" || a[4].includes(genre.value)) &&
+(type.value === "all" || a[1] === type.value)
+);
+});
 
-        <a href="#anime-list" class="main-btn">Explore Collection →</a>
-    </div>
-    <div class="hero-circle">アニメ</div>
-</section>
+if (sort.value === "az") {
+results.sort((a,b) => a[0].localeCompare(b[0]));
+}
 
-<section class="stats">
-    <div><h2>100+</h2><p>Anime Worlds</p></div>
-    <div><h2>10+</h2><p>Genres</p></div>
-    <div><h2>HD</h2><p>Discovery</p></div>
-</section>
+if (sort.value === "za") {
+results.sort((a,b) => b[0].localeCompare(a[0]));
+}
 
-<section class="catalog" id="anime-list">
+grid.innerHTML = results.map(a => `
+<article class="anime-card">
 
-    <div class="heading">
-        <div>
-            <span class="tag">DISCOVER YOUR NEXT FAVOURITE</span>
-            <h2>Explore Anime</h2>
-        </div>
-        <span id="total">12 Anime</span>
-    </div>
+<div class="poster" style="--c1:${a[6]};--c2:${a[7]}">
+<div class="poster-symbol">${a[5]}</div>
+<span>${a[1]}</span>
+</div>
 
-    <div class="filters">
-        <input type="search" id="search" placeholder="Search anime...">
+<div class="info">
+<h3>${a[0]}</h3>
+<p class="meta">${a[2]} • ${a[1]}</p>
+<p class="genres">${a[4].join(" • ")}</p>
+<p class="rating">★ ${a[3]}/10</p>
 
-        <select id="genre">
-            <option value="all">All Genres</option>
-            <option value="Action">Action</option>
-            <option value="Fantasy">Fantasy</option>
-            <option value="Romance">Romance</option>
-            <option value="Adventure">Adventure</option>
-            <option value="Comedy">Comedy</option>
-            <option value="Sci-Fi">Sci-Fi</option>
-        </select>
+<div class="actions">
+<button class="details" data-title="${a[0]}">Details</button>
+<button class="watchlist">＋ Watchlist</button>
+</div>
+</div>
 
-        <select id="type">
-            <option value="all">All Types</option>
-            <option value="Series">Series</option>
-            <option value="Movie">Movie</option>
-        </select>
+</article>
+`).join("");
 
-        <select id="sort">
-            <option value="featured">Featured</option>
-            <option value="az">A to Z</option>
-            <option value="za">Z to A</option>
-        </select>
-    </div>
+total.textContent = results.length + " Anime";
+if (empty) empty.hidden = results.length > 0;
+}
 
-    <div class="anime-grid" id="animeGrid"></div>
+grid.addEventListener("click", function(e) {
+const details = e.target.closest(".details");
+const watch = e.target.closest(".watchlist");
 
-    <div class="empty" id="empty" hidden>
-        <h2>No Anime Found</h2>
-        <p>Try another search.</p>
-    </div>
+if (details) {
+const a = animeData.find(x => x[0] === details.dataset.title);
+alert("Anime: " + a[0] + "\nType: " + a[1] + "\nYear: " + a[2] + "\nRating: " + a[3]);
+}
 
-</section>
+if (watch) {
+watch.textContent = "✓ Added";
+watch.disabled = true;
+}
+});
 
-<footer>
-    <h2>CINEVERSE</h2>
-    <p>Your universe of entertainment.</p>
-    <p>© 2026 CineVerse</p>
-</footer>
+[search, genre, type, sort].forEach(el => {
+el.addEventListener("input", renderAnime);
+el.addEventListener("change", renderAnime);
+});
 
-<script src="js/anime.js"></script>
-</body>
-</html>
+renderAnime();
+
+});
