@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Watch | CineVerse</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.watch-page {
+  max-width: 1250px;
+  margin: auto;
+  padding: 110px 24px 60px;
+}
+
+.watch-header {
+  margin-bottom: 22px;
+}
+
+.watch-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.watch-header p {
+  color: #939bad;
+  font-size: 13px;
+}
+
+.player-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #03040a;
+  border: 1px solid #28243b;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.player-box video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #03040a;
+}
+
+.player-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  background: radial-gradient(circle, #19152d, #03040a);
+  color: #c8bbff;
+  text-align: center;
+  padding: 20px;
+}
+
+.player-placeholder span {
+  font-size: 48px;
+}
+
+.player-placeholder p {
+  color: #939bad;
+  font-size: 13px;
+}
+
+.watch-info {
+  margin-top: 25px;
+}
+
+.watch-info h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.watch-meta {
+  color: #a89bff;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.watch-overview {
+  color: #a8afbf;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 850px;
+}
+
+.watch-back {
+  display: inline-block;
+  margin-top: 25px;
+  color: #c8bbff;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .watch-page {
+    padding: 100px 15px 40px;
+  }
+
+  .watch-header h1 {
+    font-size: 23px;
+  }
+
+  .watch-info h2 {
+    font-size: 21px;
+  }
+
+  .player-box {
+    border-radius: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="watch-page">
+
+  <div class="watch-header">
+    <h1 id="watch-title">Now Watching</h1>
+    <p>CineVerse · Premium Entertainment</p>
+  </div>
+
+  <div class="player-box" id="player-box">
+
+    <video
+      id="cine-player"
+      controls
+      playsinline
+      preload="metadata">
+    </video>
+
+    <div class="player-placeholder" id="player-placeholder">
+      <span>▶</span>
+      <strong>CineVerse Player</strong>
+      <p>Video source will appear here when available.</p>
+    </div>
+
+  </div>
+
+  <section class="watch-info">
+
+    <h2 id="movie-title">Movie Title</h2>
+
+    <div class="watch-meta" id="movie-meta">
+      CineVerse Original
+    </div>
+
+    <p class="watch-overview" id="movie-overview">
+      Enjoy your entertainment experience on CineVerse.
+    </p>
+
+    <a href="index.html" class="watch-back">
+      ← Back to Home
+    </a>
+
+  </section>
+
+</main>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const title = params.get("title") || "Unknown Title";
+const type = params.get("type") || "Movie";
+
+const movieLibrary = {
+
+  "Inception": {
+    year: "2010",
+    rating: "8.8",
+    genre: "Sci-Fi / Thriller",
+    overview: "A skilled thief enters people's dreams to steal secrets, but his latest mission challenges everything he knows."
+  },
+
+  "Interstellar": {
+    year: "2014",
+    rating: "8.7",
+    genre: "Sci-Fi / Drama",
+    overview: "A team of explorers travels beyond our galaxy in search of a future for humanity."
+  },
+
+  "Dune: Part Two": {
+    year: "2024",
+    rating: "8.5",
+    genre: "Adventure / Sci-Fi",
+    overview: "Paul Atreides joins the Fremen while facing his destiny on the desert planet Arrakis."
+  }
+
+};
+
+const item = movieLibrary[title];
+
+document.getElementById("watch-title").textContent = title;
+document.getElementById("movie-title").textContent = title;
+
+if (item) {
+
+  document.getElementById("movie-meta").textContent =
+    `${item.year} · ★ ${item.rating} · ${type} · ${item.genre}`;
+
+  document.getElementById("movie-overview").textContent =
+    item.overview;
+
+} else {
+
+  document.getElementById("movie-meta").textContent = type;
+
+}
+
+const player = document.getElementById("cine-player");
+const placeholder = document.getElementById("player-placeholder");
+
+// Hide placeholder when a playable video is loaded
+player.addEventListener("loadeddata", () => {
+  placeholder.style.display = "none";
+});
+
+// Show placeholder if video cannot load
+player.addEventListener("error", () => {
+  placeholder.style.display = "flex";
+});
+
+</script>
+
+</body>
+</html>
